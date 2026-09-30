@@ -1,0 +1,76 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0A1628">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Movimiento de inventario"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/sessionStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Esperando sesión autenticada del móvil"
+            android:textColor="#FFB300"
+            android:textSize="12sp" />
+
+        <EditText
+            android:id="@+id/productIdInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="ID de producto"
+            android:hintTextColor="#90A4AE"
+            android:inputType="number"
+            android:textColor="#FFFFFF" />
+
+        <RadioGroup
+            android:id="@+id/movementType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <RadioButton android:id="@+id/entryType" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="Entrada" android:textColor="#FFFFFF" />
+            <RadioButton android:id="@+id/exitType" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Salida" android:textColor="#FFFFFF" />
+        </RadioGroup>
+
+        <EditText
+            android:id="@+id/quantityInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Cantidad (admite decimales)"
+            android:hintTextColor="#90A4AE"
+            android:inputType="numberDecimal|numberSigned"
+            android:textColor="#FFFFFF" />
+
+        <EditText
+            android:id="@+id/notesInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Nota opcional"
+            android:hintTextColor="#90A4AE"
+            android:inputType="textCapSentences|textMultiLine"
+            android:textColor="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/confirmationText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
+
+        <Button android:id="@+id/previewMovementButton" style="@style/WearButton" android:text="Revisar movimiento" />
+        <Button android:id="@+id/confirmMovementButton" style="@style/WearButton" android:enabled="false" android:text="Confirmar y registrar" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,43 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0A1628">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Diagnóstico del reloj"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/hardwareStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Comprobando capacidades…"
+            android:textColor="#90A4AE"
+            android:textSize="12sp" />
+
+        <Button android:id="@+id/vibrateButton" style="@style/WearButton" android:text="Probar vibración (500 ms)" />
+        <Button android:id="@+id/audioButton" style="@style/WearButton" android:text="Probar audio" />
+        <Button android:id="@+id/voiceButton" style="@style/WearButton" android:text="Buscar por voz" />
+        <Button android:id="@+id/sensorButton" style="@style/WearButton" android:text="Iniciar lectura del acelerómetro" />
+        <Button android:id="@+id/connectionButton" style="@style/WearButton" android:text="Enviar prueba al teléfono" />
+
+        <TextView
+            android:id="@+id/connectionResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textColor="#42A5F5"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>
