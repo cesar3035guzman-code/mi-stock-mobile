@@ -1,27 +1,45 @@
-# Contrato de API del wearable
+# Contrato de API del smartwatch
 
-## Rutas referenciadas en el cliente móvil
+Basado en la *Documentación técnica de las APIs REST del sistema Mi-Stock* (equipo web). El reloj y la app móvil usan **las mismas rutas**; están centralizadas en `src/constants/api.js` (móvil) y `wear/app/.../ApiRoutes.kt` (reloj).
 
-Base: `MISTOCK_API_BASE_URL`, sin host asumido por defecto. Todos los requests requieren HTTPS, `Accept: application/json`, sucursal activa y `Authorization: Bearer <token>`.
+Base: la URL que la app móvil tiene configurada (`EXPO_PUBLIC_API_BASE_URL`) y que envía al reloj. Todas las peticiones llevan `Accept: application/json` y `Authorization: Bearer <token>`.
 
-| Método | Ruta | Uso/requisito | Estado |
+## Funciones del reloj
+
+| Función en el reloj | Método | Ruta (doc.) | Datos |
 |---|---|---|---|
-| GET | `/products?branch_id={id}&per_page=30&search={texto}` | Lista compacta y búsqueda | Ruta ya declarada en `src/constants/api.js`; forma de respuesta/paginación no verificada contra backend. |
-| GET | `/alerts?branch_id={id}` | Alertas de inventario | Ruta ya declarada; contrato de payload no verificado. |
-| GET | `/movements/history?branch_id={id}` | Historial de la sucursal | Ruta ya declarada; filtros adicionales no asumidos. |
-| POST | `/movements` | `product_id`, `branch_id`, `type` (`entrada`/`salida`), `quantity`, `notes` | Ruta y payload usados por el servicio móvil; backend no incluido. |
+| Productos y stock | GET | `/productos?sucursal_id=&limite=30` (8.8) | Respuesta `{ productos: [{ _id, nombre, codigo, stock, stock_minimo }] }` |
+| Buscar (texto o voz) | GET | `/productos/buscar?q=&sucursal_id=` (8.8) | Igual que arriba |
+| Registrar entrada | POST | `/inventario/entradas` (8.9, 9.4) | `{ producto_id, sucursal_id, cantidad, motivo, observaciones, origen: "smartwatch" }` + cabecera `Idempotency-Key` |
+| Registrar salida | POST | `/inventario/salidas` (8.9) | Igual que entrada |
+| Historial de la sucursal | GET | `/inventario/movimientos?sucursal_id=` (8.9) | `{ movimientos: [{ tipo, cantidad, motivo, fecha, producto_nombre?, stock_actual? }] }` |
+| Movimientos de un producto (kardex) | GET | `/inventario/kardex/{productoId}` (8.9) | Igual que historial |
+| Alertas de stock bajo | GET | `/notificaciones/no-leidas` (8.14) | `{ notificaciones: [{ _id, titulo, mensaje, fecha_creacion }] }` |
+| Marcar alerta leída | PATCH | `/notificaciones/{id}/leer` (8.14) | — |
 
-El login, `/auth/me`, refresco de token y `/branches` aparecen declarados en el cliente, pero el contexto móvil no invoca ni persiste credenciales/sucursal reales en el estado inspeccionado. El selector contiene sucursales de demo. El wearable no inventa una implementación de autenticación ni lista sucursales sin autorización.
+La app móvil además usa `POST /auth/login` (`{ correo, password }` → `{ usuario, token }`), `POST /auth/logout`, `GET /sucursales` y `GET /productos/{id}`.
 
-## Operaciones y errores
+### Supuestos que el backend real debe confirmar
 
-- No hay escritura offline ni reintento automático de POST. Se conserva cifrado un ID local y payload pendiente si la respuesta es incierta; hasta conciliarlo en el móvil, no se inicia otra operación equivalente.
-- Se envía `Idempotency-Key` con UUID, pero el backend no está disponible y no se afirma que lo respete. No es prueba de idempotencia por sí solo.
-- 401 sesión vencida; 403 permiso denegado; 409 conflicto; 422 validación; resto de respuestas no exitosas conservan estado no confirmado. Solo respuesta HTTP exitosa se presenta como registrada.
-- Debe comprobarse en servidor usuario, empresa, rol, sucursal, concurrencia y política de stock. No verificable desde este repositorio cliente.
+La documentación no fija estos detalles; están en un solo lugar para cambiarlos fácilmente (`QUERY` en `api.js` / constantes `Q_*` en `ApiRoutes.kt`):
 
-## Wearable Data Layer (no es la API de inventario)
+1. Nombre de los parámetros de filtro: `sucursal_id`, `q` (búsqueda), `codigo_barras`, `limite`.
+2. Las listas vienen en una clave con el nombre del recurso (`productos`, `movimientos`, `notificaciones`, `sucursales`) como en el ejemplo 9.3. Si vienen en `data` o como arreglo directo también funciona.
+3. `GET /productos` incluye `stock` (existencia en la sucursal pedida), como en el ejemplo 9.3.
+4. Respuesta de error con `mensaje` (y `errores` en 422) como en el ejemplo 9.6.
+5. `Idempotency-Key`: el reloj la envía; si el backend la ignora no pasa nada, pero respetarla evita movimientos duplicados cuando se pierde la respuesta.
 
-- Watch → phone: MessageClient path `/mistock/v1/ping`, JSON `{ "version": 1, "type": "ping", "messageId": "<uuid>" }`.
-- Phone → watch: `/mistock/v1/pong`, mismo identificador y `type: "pong"`.
-- Mensaje enviado y respuesta recibida se muestran por separado. El intercambio solo prueba conectividad y no actualiza inventario ni autoriza sesión.
+## Errores
+
+401 → el reloj borra su sesión y pide volver a iniciar en el teléfono. 403 permiso denegado. 409 existencia insuficiente. 422 validación (se muestra el `mensaje`). Si no llega respuesta al registrar un movimiento, **no se reintenta**: queda "pendiente" hasta que el operario revise el historial y lo descarte.
+
+## Wearable Data Layer (teléfono ↔ reloj)
+
+| Dirección | Tipo | Ruta | Contenido |
+|---|---|---|---|
+| Teléfono → reloj | DataItem | `/mistock/v1/session` | `access_token`, `api_base_url`, `branch_id`, `branch_name`, `user_name`, `user_email`, `updated_at` |
+| Teléfono → reloj | DataItem borrado | `/mistock/v1/session` | Logout o token vencido → el reloj borra su sesión |
+| Reloj → teléfono | Mensaje | `/mistock/v1/ping` | `{ version: 1, type: "ping", messageId }` (diagnóstico) |
+| Teléfono → reloj | Mensaje | `/mistock/v1/pong` | `{ version: 1, type: "pong", messageId }` |
+
+El Data Layer solo entrega datos entre apps con el mismo `applicationId` (`com.mistock.mobile`) **y el mismo certificado de firma**, y viaja cifrado entre los dispositivos emparejados (método *Data Layer token sharing* de la guía de autenticación de Wear OS). En el reloj el token se guarda cifrado con Android Keystore.

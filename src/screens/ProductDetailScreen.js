@@ -35,7 +35,7 @@ const ProductDetailScreen = ({ route, navigation }) => {
 
   const loadProduct = async (id) => {
     try {
-      const res = await inventoryService.getProductById(id);
+      const res = await inventoryService.getProductById(id, activeBranch?.id);
       setProduct(res.data);
     } catch {
       showToast('Error al cargar producto', 'error');
@@ -91,7 +91,7 @@ const ProductDetailScreen = ({ route, navigation }) => {
           <Text style={styles.cardTitle}>Información del producto</Text>
           <ROW label="Categoría" value={product.category} />
           <ROW label="Stock mínimo" value={product.min_stock} />
-          <ROW label="Ubicación" value={product.location ? `Pasillo ${product.location.aisle} · Anaquel ${product.location.shelf}` : null} highlight />
+          <ROW label="Ubicación" value={product.location_text || (product.location ? `Pasillo ${product.location.aisle} · Anaquel ${product.location.shelf}` : null)} highlight />
           <ROW label="Unidad" value={product.unit} />
           {product.description && <ROW label="Descripción" value={product.description} />}
         </View>

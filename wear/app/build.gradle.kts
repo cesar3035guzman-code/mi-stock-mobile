@@ -20,6 +20,21 @@ android {
         buildConfigField("String", "API_BASE_URL", "\"$configuredApiUrl\"")
     }
 
+    // El Wearable Data Layer solo comunica apps con el MISMO applicationId y certificado.
+    // La app Expo firma debug con android/app/debug.keystore, así que el reloj usa ese mismo.
+    // Para release, firma teléfono y reloj con tu keystore de producción (el mismo en ambos).
+    val phoneDebugKeystore = rootProject.file("../android/app/debug.keystore")
+    signingConfigs {
+        getByName("debug") {
+            if (phoneDebugKeystore.exists()) {
+                storeFile = phoneDebugKeystore
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
+    }
+
     buildFeatures {
         buildConfig = true
     }

@@ -23,21 +23,17 @@ const BranchSelectionScreen = () => {
   useEffect(() => { fetchBranches(); }, []);
 
   const fetchBranches = async () => {
-  try {
-    // MODO DEMO - sucursales de prueba
-    const demoBranches = [
-      { id: 1, name: 'Sucursal Centro', address: 'Av. Juárez 123, Centro', products_count: 48 },
-      { id: 2, name: 'Sucursal Norte', address: 'Blvd. Norte 456, Col. Linda Vista', products_count: 32 },
-      { id: 3, name: 'Sucursal Sur', address: 'Calle Sur 789, Col. Del Valle', products_count: 61 },
-    ];
-    setBranches(demoBranches);
-  } catch {
-    showToast('No se pudieron cargar las sucursales', 'error');
-  } finally {
-    setLoading(false);
-    setRefreshing(false);
-  }
-};
+    try {
+      // GET /sucursales (doc. sección 8.3)
+      const res = await branchService.getBranches();
+      setBranches(res.data);
+    } catch (err) {
+      showToast(err?.message || 'No se pudieron cargar las sucursales', 'error');
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  };
 
   const handleSelect = async (branch) => {
     setSelecting(branch.id);

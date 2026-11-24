@@ -54,6 +54,11 @@ const RegisterMovementScreen = ({ route, navigation }) => {
 
   const handleSubmit = async () => {
     if (!validate()) return;
+    if (!product?.id) {
+      showToast('Primero escanea o selecciona un producto', 'error');
+      navigation.navigate('ScanProduct');
+      return;
+    }
     setLoading(true);
     showLoader('Registrando movimiento...');
 

@@ -7,7 +7,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingStart="28dp"
+        android:paddingTop="48dp"
+        android:paddingEnd="28dp"
+        android:paddingBottom="48dp">
 
         <TextView
             android:layout_width="match_parent"
@@ -26,14 +29,14 @@
             android:textColor="#FFB300"
             android:textSize="12sp" />
 
-        <EditText
-            android:id="@+id/productIdInput"
+        <TextView
+            android:id="@+id/productName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="ID de producto"
-            android:hintTextColor="#90A4AE"
-            android:inputType="number"
-            android:textColor="#FFFFFF" />
+            android:layout_marginTop="8dp"
+            android:textColor="#42A5F5"
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
         <RadioGroup
             android:id="@+id/movementType"
@@ -44,21 +47,44 @@
             <RadioButton android:id="@+id/exitType" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Salida" android:textColor="#FFFFFF" />
         </RadioGroup>
 
-        <EditText
-            android:id="@+id/quantityInput"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Cantidad (admite decimales)"
-            android:hintTextColor="#90A4AE"
-            android:inputType="numberDecimal|numberSigned"
-            android:textColor="#FFFFFF" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/minusButton"
+                style="@style/WearButton"
+                android:layout_width="48dp"
+                android:text="−" />
+
+            <EditText
+                android:id="@+id/quantityInput"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:hint="Cantidad"
+                android:inputType="numberDecimal"
+                android:text="1"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#90A4AE"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/plusButton"
+                style="@style/WearButton"
+                android:layout_width="48dp"
+                android:text="+" />
+        </LinearLayout>
 
         <EditText
             android:id="@+id/notesInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Nota opcional"
-            android:hintTextColor="#90A4AE"
+            android:textColorHint="#90A4AE"
             android:inputType="textCapSentences|textMultiLine"
             android:textColor="#FFFFFF" />
 

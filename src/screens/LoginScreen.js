@@ -11,12 +11,14 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../context/AuthContext';
+import { useApp } from '../context/AppContext';
 import AppButton from '../components/AppButton';
 import AppInput from '../components/AppInput';
 import { COLORS, SIZES } from '../constants/theme';
 
 const LoginScreen = () => {
   const { login, rememberedEmail } = useAuth();
+  const { showToast } = useApp();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -37,13 +39,17 @@ const LoginScreen = () => {
     return Object.keys(errs).length === 0;
   };
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     if (!validate()) return;
     setLoading(true);
-    setTimeout(() => {
-      login(email);
+    try {
+      // POST /auth/login { correo, password } (doc. sección 8.1)
+      await login(email, password);
+      // La navegación la maneja RootNavigator (isAuthenticated === true)
+    } catch (err) {
+      showToast(err?.message || 'No se pudo iniciar sesión', 'error', 4000);
       setLoading(false);
-    }, 1000);
+    }
   };
 
   return (

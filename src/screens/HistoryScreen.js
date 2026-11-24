@@ -25,7 +25,7 @@ const HistoryScreen = ({ route }) => {
     try {
       const res = await inventoryService.getMovementHistory(
         activeBranch?.id,
-        productId ? { product_id: productId } : {}
+        productId ? { productId } : {}
       );
       setMovements(res.data?.data || res.data || []);
     } catch {

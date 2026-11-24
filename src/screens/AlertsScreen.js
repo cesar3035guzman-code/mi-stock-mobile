@@ -43,7 +43,8 @@ const AlertsScreen = ({ navigation }) => {
   };
 
   const renderAlert = ({ item }) => {
-    const isLow = item.current_stock <= item.min_stock;
+    const hasStock = item.current_stock !== undefined && item.current_stock !== null;
+    const isLow = !hasStock || item.current_stock <= item.min_stock;
     return (
       <View style={styles.alertCard}>
         <View style={[styles.alertIcon, { backgroundColor: `${isLow ? COLORS.danger : COLORS.warning}22` }]}>
@@ -51,13 +52,17 @@ const AlertsScreen = ({ navigation }) => {
         </View>
         <TouchableOpacity
           style={styles.alertContent}
-          onPress={() => navigation.navigate('ProductDetail', { productId: item.product_id })}
+          onPress={() => item.product_id && navigation.navigate('ProductDetail', { productId: item.product_id })}
         >
           <Text style={styles.alertProduct}>{item.product_name}</Text>
-          <Text style={styles.alertStock}>
-            Stock: <Text style={{ color: isLow ? COLORS.danger : COLORS.warning, fontWeight: '700' }}>{item.current_stock}</Text>
-            {' '}/ Mínimo: {item.min_stock}
-          </Text>
+          {hasStock ? (
+            <Text style={styles.alertStock}>
+              Stock: <Text style={{ color: isLow ? COLORS.danger : COLORS.warning, fontWeight: '700' }}>{item.current_stock}</Text>
+              {' '}/ Mínimo: {item.min_stock}
+            </Text>
+          ) : (
+            <Text style={styles.alertStock}>{item.message}</Text>
+          )}
           {item.location && (
             <Text style={styles.alertLocation}>
               <Ionicons name="location-outline" size={11} /> Pasillo {item.location.aisle} · Anaquel {item.location.shelf}

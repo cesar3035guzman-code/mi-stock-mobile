@@ -1,39 +1,52 @@
 # Mi-Stock Wear OS
 
-Módulo Android nativo independiente para Wear OS, junto a la app Expo existente. Usa Kotlin, layouts XML, los colores de marca disponibles y el `applicationId` Android existente `com.mistock.mobile`; no cambia el identificador de la app móvil. El modelo exacto del reloj no está documentado: se asume Wear OS 3+ (Android API 30+). No está confirmado para relojes Android con sistema propietario.
+App nativa (Kotlin) para relojes Wear OS 3+ (API 30+), compañera de la app móvil Expo. Usa el mismo `applicationId` (`com.mistock.mobile`) para poder hablar con el teléfono por el Wearable Data Layer.
 
-## Estado de integración
+## Cómo se conecta
 
-- Productos, alertas e historial llaman por HTTPS a rutas ya declaradas en `src/constants/api.js`, con sucursal y búsqueda/paginación cuando corresponda. La URL no tiene valor de respaldo: configurar `MISTOCK_API_BASE_URL` con el host real al compilar.
-- Las lecturas requieren sesión/sucursal cifradas en Android Keystore. La app móvil del repositorio no completa actualmente el login real, no recibe un token de autenticación y contiene sucursales de demostración. Por ello, el reloj muestra bloqueo de vinculación en vez de inventar credenciales o datos.
-- El POST de movimientos usa la ruta `/movements` y el payload móvil conocido; exige sesión/sucursal, revisión y confirmación. Guarda el identificador de la operación incierta y no reintenta a ciegas. El backend del repositorio no está incluido; su soporte para `Idempotency-Key`, reglas de stock, y conciliación no puede verificarse. Los errores y resultados desconocidos se muestran como tales.
-- La mensajería Wearable envía `/mistock/v1/ping` y recibe `/mistock/v1/pong`, payload JSON versión 1 y un identificador de correlación. El plugin Expo incorpora el servicio nativo de respuesta al Android generado, sin enviar secretos. Requiere mismo certificado/firma compatible e instalar la app móvil generada en teléfono y el APK en el reloj.
-- El almacenamiento de sesión está cifrado con Android Keystore, pero no hay código de transferencia de sesión instalado; no introducir el token manualmente ni habilitar operaciones hasta que se implemente un intercambio de sesión autenticado en el teléfono.
+```
+ Teléfono (Expo/React)                       Reloj (Kotlin)
+ ─────────────────────                       ──────────────
+ Login  POST /auth/login ──► token
+ Elegir sucursal (GET /sucursales)
+ AuthContext ─► modules/mistock-wear ──Data Layer──► WearMessageService
+            (token, sucursal, URL API)  /mistock/v1/session   └► SessionStore (cifrado)
+                                                                     │
+                     Backend Mi-Stock  ◄───── HTTPS + Bearer ────────┘
+          /productos  /inventario/entradas|salidas  /inventario/movimientos  /notificaciones
+```
+
+- Al iniciar sesión, elegir o cambiar sucursal, la app móvil publica la sesión; el reloj la recibe aunque esté apagado en ese momento (la toma al abrirse).
+- Al cerrar sesión en el teléfono, o si la API responde 401, el reloj pierde la sesión.
+- El reloj llama a la API directamente (por Wi-Fi o por el Bluetooth del teléfono), con las rutas de la documentación del equipo web. Ver `docs/smartwatch/API.md`.
+
+## Funciones
+
+Productos y stock (con búsqueda por texto o voz, y resaltado de stock bajo) · Registrar entrada / salida con revisión, confirmación, vibración y nuevo stock · Historial de la sucursal y kardex por producto · Alertas de stock bajo y marcarlas como leídas · Diagnóstico (vibración, audio, voz, acelerómetro, ping con el teléfono).
 
 ## Compilar
 
-Requisitos: Android Studio/SDK (API 35), JDK 17 y Gradle compatible con Android Gradle Plugin 8.7.3. Usa el Gradle Wrapper que Expo generó para la app acompañante desde la raíz del proyecto.
-
-Desde PowerShell, en la raíz:
+Desde la raíz del proyecto (usa el Gradle Wrapper del Android de Expo):
 
 ```powershell
-.\android\gradlew.bat -p wear assembleDebug -PMISTOCK_API_BASE_URL=https://<host-real>/api/v1/
+npm run wear:build
+# o: .\android\gradlew.bat -p wear assembleDebug
 ```
 
-El APK, si compila, queda en `wear/app/build/outputs/apk/debug/app-debug.apk`. No se generó ni verificó un APK durante esta integración. No uses un host ficticio en producción; configura HTTPS real. Cambios de `applicationId`, namespace y certificado deben conservar compatibilidad con `com.mistock.mobile` y sus variantes.
+APK: `wear/app/build/outputs/apk/debug/app-debug.apk`. No hace falta pasar la URL de la API: la envía el teléfono. (Opcional, como respaldo: `-PMISTOCK_API_BASE_URL=https://.../api/v1`).
 
-## Añadir el respondedor de teléfono
+**Firma:** el debug del reloj se firma con `android/app/debug.keystore`, el mismo que la app Expo; si no coinciden, el Data Layer no entrega nada. Para release firma ambas apps con el mismo keystore.
 
-Se añadió `plugins/with-mistock-wearable.js` en la configuración de Expo. El prebuild se ejecutó correctamente y generó Android en esta carpeta, copiando el listener ping/pong, declarando el servicio y añadiendo Google Play Services Wearable. En futuras regeneraciones, Expo vuelve a aplicar el plugin; revisa el diff generado antes de compilar.
+## Probar
 
-## Hardware
+1. `npm run mock` en la raíz → backend simulado en el puerto 3000 (usuario `operario@mistock.com` / `MiPassword123`).
+2. Crea `.env` desde `.env.example` con la IP de tu PC y ejecuta `npx expo run:android` (no Expo Go: el puente es código nativo).
+3. Empareja el reloj (o un emulador Wear OS con la app *Wear OS* del teléfono) e instala el APK: `adb -s <reloj> install -r wear/app/build/outputs/apk/debug/app-debug.apk`.
+4. En el teléfono: inicia sesión → elige sucursal. En Inicio aparece la tarjeta **Reloj** con el estado y un botón *Sincronizar*.
+5. En el reloj: debe mostrar tu nombre y sucursal; entra a *Productos y stock*, toca un producto → *Registrar salida*. El cambio aparece en el historial del teléfono.
 
-Diagnóstico ejecutable en dispositivo: vibración de 500 ms, tono del sistema, reconocimiento de voz disponible en el reloj y acelerómetro real con listener detenido al salir. No usa sensores de salud. El tono usa `ToneGenerator` del sistema, no un archivo de audio empaquetado.
+Probar el reloj solo (sin teléfono): en un emulador Wear OS con build debug, el botón **Simular sesión (debug)** apunta a `http://10.0.2.2:3000/api/v1` (el mock) con un token de prueba que solo acepta el mock.
 
-## Límites pendientes
+## Pendiente con el backend real
 
-1. Confirmar marca/modelo y si realmente usa Wear OS.
-2. Configurar URL de backend real y proporcionar backend/credenciales de desarrollo para probar contratos.
-3. Implementar transferencia de sesión autenticada desde la app móvil; no se transmite el JWT mediante Data Layer.
-4. Confirmar schema de respuestas/paginación, cantidad decimal/unidad y contrato de idempotencia/consulta de operaciones.
-5. Completar y probar instalación, firma compartida, emulador circular/cuadrado y emparejamiento real.
+Confirmar los supuestos listados en `docs/smartwatch/API.md` (nombres de parámetros, forma de las listas, `Idempotency-Key`) y configurar la URL HTTPS de producción.

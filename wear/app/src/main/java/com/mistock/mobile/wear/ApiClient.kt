@@ -3,79 +3,135 @@ package com.mistock.mobile.wear
 import android.content.Context
 import android.net.Uri
 import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.URL
 import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** Calls only API routes already present in the Mi-Stock mobile client. */
+/** Cliente HTTP del reloj. Usa el token, la sucursal y la URL que envió el teléfono. */
 object ApiClient {
     private val executor = Executors.newFixedThreadPool(2)
-    private const val TIMEOUT_MS = 15_000
+    private val JSON = "application/json; charset=utf-8".toMediaType()
+    private val http = OkHttpClient.Builder()
+        .connectTimeout(15, TimeUnit.SECONDS)
+        .readTimeout(15, TimeUnit.SECONDS)
+        .writeTimeout(15, TimeUnit.SECONDS)
+        // Un POST de inventario nunca se reintenta solo: evita movimientos duplicados.
+        .retryOnConnectionFailure(false)
+        .build()
 
     data class Result(val body: String, val status: Int)
+
+    /** Error HTTP con el código para que la pantalla decida qué hacer. */
+    class ApiException(val status: Int, message: String) : IOException(message)
 
     fun list(
         context: Context,
         path: String,
         params: Map<String, String> = emptyMap(),
         callback: (Result?, String?) -> Unit,
+    ) = request(context, "GET", path, params, null, emptyMap()) { result, error ->
+        callback(result, error?.message)
+    }
+
+    fun patch(context: Context, path: String, callback: (Result?, Exception?) -> Unit) =
+        request(context, "PATCH", path, emptyMap(), JSONObject(), emptyMap(), callback)
+
+    /** Ejecuta en segundo plano. El callback también corre en segundo plano: usa runOnUiThread. */
+    fun request(
+        context: Context,
+        method: String,
+        path: String,
+        params: Map<String, String>,
+        body: JSONObject?,
+        headers: Map<String, String>,
+        callback: (Result?, Exception?) -> Unit,
     ) {
+        val appContext = context.applicationContext
         executor.execute {
             try {
-                val prefs = SessionStore.preferences(context)
-                val token = prefs.getString("access_token", null)
-                val branchId = prefs.getString("branch_id", null)
-                if (token.isNullOrBlank() || branchId.isNullOrBlank()) {
-                    throw IOException("Vincula el reloj desde una sesión autenticada y una sucursal activa en el móvil.")
-                }
-                if (BuildConfig.API_BASE_URL.isBlank()) {
-                    throw IOException("Configura MISTOCK_API_BASE_URL con la URL real de la API.")
-                }
-                val query = LinkedHashMap(params)
-                query.putIfAbsent("branch_id", branchId)
-                val uri = Uri.parse(BuildConfig.API_BASE_URL.trimEnd('/') + path)
-                    .buildUpon()
-                    .also { builder -> query.forEach { (key, value) -> builder.appendQueryParameter(key, value) } }
-                    .build()
-                val connection = (URL(uri.toString()).openConnection() as HttpURLConnection).apply {
-                    requestMethod = "GET"
-                    connectTimeout = TIMEOUT_MS
-                    readTimeout = TIMEOUT_MS
-                    setRequestProperty("Accept", "application/json")
-                    setRequestProperty("Authorization", "Bearer $token")
-                }
-                try {
-                    val status = connection.responseCode
-                    val stream = if (status in 200..299) connection.inputStream else connection.errorStream
-                    val body = stream?.bufferedReader()?.use { it.readText() }.orEmpty()
-                    if (status == 401) throw IOException("La sesión venció. Vuelve a vincular el reloj desde el móvil.")
-                    if (status == 403) throw IOException("No tienes permiso para consultar estos datos.")
-                    if (status !in 200..299) throw IOException("La API respondió HTTP $status.")
-                    callback(Result(body, status), null)
-                } finally {
-                    connection.disconnect()
-                }
+                callback(execute(appContext, method, path, params, body, headers), null)
             } catch (error: Exception) {
-                callback(null, error.message ?: "No se pudo conectar con la API.")
+                callback(null, error)
             }
         }
     }
 
+    private fun execute(
+        context: Context,
+        method: String,
+        path: String,
+        params: Map<String, String>,
+        body: JSONObject?,
+        headers: Map<String, String>,
+    ): Result {
+        val token = SessionStore.token(context)
+        val branchId = SessionStore.branchId(context)
+        if (token == null || branchId == null) {
+            throw IOException("Inicia sesión y elige sucursal en la app Mi-Stock del teléfono.")
+        }
+        val base = SessionStore.apiBaseUrl(context)
+        if (base.isBlank()) throw IOException("El teléfono no envió la URL de la API.")
+
+        val query = LinkedHashMap(params)
+        if (method == "GET") query.putIfAbsent(ApiRoutes.Q_BRANCH, branchId)
+        val uri = Uri.parse(base + path).buildUpon()
+            .also { b -> query.forEach { (k, v) -> b.appendQueryParameter(k, v) } }
+            .build()
+
+        val requestBody = body?.toString()?.toRequestBody(JSON)
+            ?: if (method == "GET") null else ByteArray(0).toRequestBody(null)
+        val request = Request.Builder()
+            .url(uri.toString())
+            .method(method, requestBody)
+            .header("Accept", "application/json")
+            .header("Authorization", "Bearer $token")
+            .apply { headers.forEach { (k, v) -> header(k, v) } }
+            .build()
+
+        http.newCall(request).execute().use { response ->
+            val status = response.code
+            val text = response.body?.string().orEmpty()
+            if (!response.isSuccessful) {
+                val serverMessage = try { JSONObject(text).optString("mensaje", "") } catch (_: Exception) { "" }
+                if (status == 401) SessionStore.clear(context)
+                throw ApiException(status, when (status) {
+                    401 -> "La sesión venció. Vuelve a iniciar sesión en el teléfono."
+                    403 -> "No tienes permiso para esta operación."
+                    404 -> serverMessage.ifBlank { "Recurso no encontrado." }
+                    else -> serverMessage.ifBlank { "La API respondió HTTP $status." }
+                })
+            }
+            return Result(text, status)
+        }
+    }
+
+    /** Extrae el arreglo de {productos:[..]}, {notificaciones:[..]}, {data:[..]} o [..]. */
     fun parseList(body: String): List<JSONObject> {
         val trimmed = body.trim()
-        val payload: Any = if (trimmed.startsWith("[")) {
+        val array: JSONArray = if (trimmed.startsWith("[")) {
             JSONArray(trimmed)
         } else {
             val root = JSONObject(trimmed)
-            root.opt("data") ?: root.opt("results") ?: root
-        }
-        val array = when (payload) {
-            is JSONArray -> payload
-            is JSONObject -> payload.optJSONArray("data") ?: payload.optJSONArray("items") ?: JSONArray()
-            else -> JSONArray()
+            val preferred = listOf("productos", "notificaciones", "movimientos", "inventario", "data", "items", "results")
+                .firstNotNullOfOrNull { key ->
+                    root.optJSONArray(key) ?: root.optJSONObject(key)?.optJSONArray("data")
+                }
+            preferred ?: root.keys().asSequence().mapNotNull { root.optJSONArray(it) }.firstOrNull() ?: JSONArray()
         }
         return (0 until array.length()).mapNotNull { array.optJSONObject(it) }
     }
+
+    /** Primer valor no vacío entre varias claves (nombres de la documentación y alternativos). */
+    fun JSONObject.text(vararg keys: String): String =
+        keys.firstNotNullOfOrNull { key -> optString(key, "").takeIf { it.isNotBlank() && it != "null" } }.orEmpty()
+
+    fun JSONObject.value(vararg keys: String): Any? =
+        keys.firstNotNullOfOrNull { key -> opt(key)?.takeIf { it != JSONObject.NULL } }
+
+    fun JSONObject.id(): String = text("_id", "id")
 }

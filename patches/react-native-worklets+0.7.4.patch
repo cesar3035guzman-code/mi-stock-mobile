@@ -1,0 +1,16 @@
+diff --git a/node_modules/react-native-worklets/android/fix-prefab.gradle b/node_modules/react-native-worklets/android/fix-prefab.gradle
+index fcf502a..d2ee4bd 100644
+--- a/node_modules/react-native-worklets/android/fix-prefab.gradle
++++ b/node_modules/react-native-worklets/android/fix-prefab.gradle
+@@ -30,6 +30,11 @@ afterEvaluate {
+             return
+         }
+ 
++        // Newer Android Gradle Plugin versions removed applicationVariants/libraryVariants.
++        if (!proj.android.metaClass.respondsTo(proj.android, 'getApplicationVariants') && !proj.android.metaClass.respondsTo(proj.android, 'getLibraryVariants')) {
++            return
++        }
++
+         def variants = proj.android.hasProperty('applicationVariants') ? proj.android.applicationVariants : proj.android.libraryVariants
+         // Touch the prefab_config.json files to ensure that in ExternalNativeJsonGenerator.kt we will re-trigger the prefab CLI to
+         // generate a libnameConfig.cmake file that will contain our native library (.so).

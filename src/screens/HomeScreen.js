@@ -18,7 +18,8 @@ const ACTIONS = [
 ];
 
 const HomeScreen = ({ navigation }) => {
-  const { user, activeBranch, logout } = useAuth();
+  const { user, activeBranch, logout, changeBranch, watchStatus, syncWatch } = useAuth();
+  const [syncingWatch, setSyncingWatch] = useState(false);
   const [alerts, setAlerts] = useState([]);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -35,6 +36,21 @@ const HomeScreen = ({ navigation }) => {
       setRefreshing(false);
     }
   };
+
+  const handleSyncWatch = async () => {
+    setSyncingWatch(true);
+    await syncWatch();
+    setSyncingWatch(false);
+  };
+
+  const watchConnected = watchStatus.nodes.length > 0;
+  const watchLabel = watchStatus.error
+    ? watchStatus.error
+    : watchConnected
+      ? `${watchStatus.nodes.map((n) => n.displayName).join(', ')} · sesión enviada`
+      : watchStatus.synced
+        ? 'Sesión lista; el reloj la recibirá al conectarse'
+        : 'Sin sincronizar';
 
   const hour = new Date().getHours();
   const greeting = hour < 12 ? 'Buenos días' : hour < 18 ? 'Buenas tardes' : 'Buenas noches';
@@ -53,6 +69,10 @@ const HomeScreen = ({ navigation }) => {
             <Text style={styles.greeting}>{greeting},</Text>
             <Text style={styles.userName}>{user?.name || 'Operario'}</Text>
           </View>
+          <View style={styles.headerActions}>
+          <TouchableOpacity style={styles.alertBtn} onPress={logout}>
+            <Ionicons name="log-out-outline" size={22} color={COLORS.textPrimary} />
+          </TouchableOpacity>
           <TouchableOpacity style={styles.alertBtn} onPress={() => navigation.navigate('Alerts')}>
             <Ionicons name="notifications-outline" size={24} color={COLORS.textPrimary} />
             {alerts.length > 0 && (
@@ -61,14 +81,28 @@ const HomeScreen = ({ navigation }) => {
               </View>
             )}
           </TouchableOpacity>
+          </View>
         </View>
 
         {/* Sucursal activa */}
         <View style={styles.branchBanner}>
           <Ionicons name="business-outline" size={18} color={COLORS.primary} />
           <Text style={styles.branchText}>{activeBranch?.name || 'Sin sucursal'}</Text>
-          <TouchableOpacity onPress={logout}>
+          <TouchableOpacity onPress={changeBranch}>
             <Text style={styles.changeBranch}>Cambiar</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* Smartwatch */}
+        <View style={styles.branchBanner}>
+          <Ionicons
+            name="watch-outline"
+            size={18}
+            color={watchConnected ? COLORS.success : watchStatus.error ? COLORS.warning : COLORS.textMuted}
+          />
+          <Text style={styles.branchText} numberOfLines={2}>Reloj: {watchLabel}</Text>
+          <TouchableOpacity onPress={handleSyncWatch} disabled={syncingWatch}>
+            <Text style={styles.changeBranch}>{syncingWatch ? '...' : 'Sincronizar'}</Text>
           </TouchableOpacity>
         </View>
 
@@ -105,7 +139,9 @@ const HomeScreen = ({ navigation }) => {
                 <View style={styles.alertInfo}>
                   <Text style={styles.alertProduct}>{alert.product_name}</Text>
                   <Text style={styles.alertDetail}>
-                    Stock: {alert.current_stock} / Mínimo: {alert.min_stock}
+                    {alert.current_stock !== undefined && alert.current_stock !== null
+                      ? `Stock: ${alert.current_stock} / Mínimo: ${alert.min_stock}`
+                      : alert.message}
                   </Text>
                 </View>
               </View>
@@ -129,6 +165,7 @@ const styles = StyleSheet.create({
     paddingTop: SIZES.md,
     paddingBottom: SIZES.sm,
   },
+  headerActions: { flexDirection: 'row', gap: SIZES.sm },
   greeting: { fontSize: SIZES.fontSm, color: COLORS.textMuted },
   userName: { fontSize: SIZES.fontXl, fontWeight: '800', color: COLORS.textPrimary },
   alertBtn: {

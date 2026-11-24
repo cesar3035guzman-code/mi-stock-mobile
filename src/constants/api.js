@@ -1,36 +1,53 @@
 // src/constants/api.js
+// Rutas alineadas con la "Documentación técnica de las APIs REST del sistema Mi-Stock"
+// (sección 6.1: /api/v1/<recurso>). Estas mismas rutas las usa el smartwatch.
 
-export const API_BASE_URL = 'https://api.mi-stock.com/api/v1';
-// Para desarrollo local usa: 'http://192.168.x.x:8000/api/v1'
+// La URL se puede cambiar sin tocar código creando un archivo .env en la raíz:
+//   EXPO_PUBLIC_API_BASE_URL=http://192.168.1.50:3000/api/v1   (backend simulado en tu PC)
+// Emulador Android -> usa http://10.0.2.2:3000/api/v1
+export const API_BASE_URL = (
+  process.env.EXPO_PUBLIC_API_BASE_URL || 'https://api.mi-stock.com/api/v1'
+).replace(/\/+$/, '');
 
 export const ENDPOINTS = {
-  // Auth
+  // 8.1 Autenticación
   LOGIN: '/auth/login',
   LOGOUT: '/auth/logout',
-  ME: '/auth/me',
-  REFRESH_TOKEN: '/auth/refresh',
+  PROFILE: '/auth/perfil',
+  RECOVER_PASSWORD: '/auth/recuperar-password',
 
-  // Licencia
-  CHECK_LICENSE: '/license/check',
+  // 8.3 Sucursales
+  BRANCHES: '/sucursales',
+  BRANCH_BY_ID: (id) => `/sucursales/${id}`,
 
-  // Sucursales
-  BRANCHES: '/branches',
-  BRANCH_BY_ID: (id) => `/branches/${id}`,
+  // 8.8 Productos
+  PRODUCTS: '/productos',
+  PRODUCT_SEARCH: '/productos/buscar',
+  PRODUCT_BY_ID: (id) => `/productos/${id}`,
 
-  // Inventario
-  PRODUCTS: '/products',
-  PRODUCT_BY_ID: (id) => `/products/${id}`,
-  PRODUCT_BY_BARCODE: (code) => `/products/barcode/${code}`,
-  PRODUCT_STOCK: (id) => `/products/${id}/stock`,
+  // 8.9 Inventario
+  INVENTORY: '/inventario',
+  PRODUCT_STOCK: (productId) => `/inventario/${productId}`,
+  INVENTORY_ENTRY: '/inventario/entradas',
+  INVENTORY_EXIT: '/inventario/salidas',
+  MOVEMENTS: '/inventario/movimientos',
+  KARDEX: (productId) => `/inventario/kardex/${productId}`,
 
-  // Movimientos
-  MOVEMENTS: '/movements',
-  MOVEMENT_CREATE: '/movements',
-  MOVEMENT_HISTORY: '/movements/history',
+  // 8.14 Notificaciones (alertas de stock bajo)
+  NOTIFICATIONS: '/notificaciones',
+  NOTIFICATIONS_UNREAD: '/notificaciones/no-leidas',
+  NOTIFICATION_READ: (id) => `/notificaciones/${id}/leer`,
+  NOTIFICATIONS_READ_ALL: '/notificaciones/leer-todas',
+};
 
-  // Alertas
-  ALERTS: '/alerts',
-  ALERT_MARK_READ: (id) => `/alerts/${id}/read`,
+// Nombres de parámetros de consulta. Si el backend real usa otros, cámbialos aquí
+// (y en wear/app/.../ApiRoutes.kt para el reloj).
+export const QUERY = {
+  BRANCH: 'sucursal_id',
+  SEARCH: 'q',
+  BARCODE: 'codigo_barras',
+  PRODUCT: 'producto_id',
+  LIMIT: 'limite',
 };
 
 export const TIMEOUT = 15000; // 15 segundos
