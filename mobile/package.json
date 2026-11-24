@@ -8,8 +8,8 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "postinstall": "patch-package",
-    "mock": "node mock-server/server.js",
-    "wear:build": "cd android && gradlew -p ../wear assembleDebug"
+    "mock": "node ../mock-server/server.js",
+    "wear:build": "cd ../smartwatch && gradlew assembleDebug"
   },
   "dependencies": {
     "expo": "~54.0.0",

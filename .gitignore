@@ -1,39 +1,44 @@
-# Dependencies
+# Dependencias
 node_modules/
 
-# Expo
+# Expo (mobile/)
 .expo/
 dist/
 web-build/
 expo-env.d.ts
 
-# Native generated (reproducible via `expo prebuild`)
-/android/
-/ios/
+# Nativo generado por `expo prebuild` (reproducible)
+mobile/android/
+mobile/ios/
 
-# Wear OS build outputs
-wear/.gradle/
-wear/build/
-wear/app/build/
-wear/local.properties
-wear/*.iml
-wear/.idea/
+# Builds de Gradle (smartwatch/ y módulos nativos)
+.gradle/
+.kotlin/
+build/
+local.properties
+*.iml
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Pruebas manuales viejas del reloj (capturas y volcados de UI)
+smartwatch/mock-backend/
 
 # Logs
+*.log
+wear_build_log*.txt
 npm-debug.*
 yarn-debug.*
 yarn-error.*
 
-# macOS
+# Sistema
 .DS_Store
 
-# Env
+# Variables de entorno
 .env
 .env.local
-
-# Editor
-.vscode/*
-!.vscode/extensions.json
 
 # TypeScript
 *.tsbuildinfo

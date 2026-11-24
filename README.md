@@ -1,156 +1,36 @@
-# Mi-Stock Mobile 📦
+# Mi-Stock — app móvil y smartwatch
 
-App móvil del sistema de gestión de inventario Mi-Stock, construida con **Expo SDK 52 + React Native 0.76**.
+Proyecto final del equipo Grupo Lazarus (UTZMG, 9no cuatrimestre). Mi-Stock es un sistema SaaS de inventarios: la plataforma web (otro repositorio) administra el negocio, y este repositorio contiene las dos apps que usan los operarios. Las tres consumen la misma API REST (`/api/v1`) descrita en la documentación técnica de APIs del equipo.
 
----
+| Carpeta | Qué es | Tecnología | Responsable |
+| --- | --- | --- | --- |
+| [`mobile/`](mobile/) | App móvil para operarios: login, sucursal, escaneo, entradas y salidas, alertas, historial | Expo SDK 54, React Native | [Integrante 4] |
+| [`smartwatch/`](smartwatch/) | App Wear OS: stock, entradas y salidas, alertas, historial; recibe la sesión del móvil | Kotlin, Wear OS 3+ | [Integrante 5] |
+| [`mock-server/`](mock-server/) | Backend simulado con las rutas de la documentación, para probar sin el servidor real | Node.js (sin dependencias) | Compartido |
 
-## ⚙️ Requisitos previos
+## Cómo se conectan
 
-| Herramienta | Versión recomendada |
-|-------------|---------------------|
-| Node.js     | **20.x LTS**        |
-| npm         | 10.x (viene con Node 20) |
-| Expo CLI    | global o via npx    |
+1. El operario inicia sesión en la app móvil (`POST /auth/login`) y elige sucursal.
+2. La app móvil envía token, sucursal y URL de la API al reloj por el Wearable Data Layer (módulo `mobile/modules/mistock-wear`).
+3. El reloj llama directamente a la API con ese token. Lo que se registra en el reloj, el móvil o la web se ve en los tres, porque comparten el backend.
 
-### Instalar Node 20 con nvm-windows (Windows)
-```powershell
-# 1. Instala nvm-windows desde:
-# https://github.com/coreybutler/nvm-windows/releases
-# (descarga nvm-setup.exe)
+Las rutas están centralizadas en `mobile/src/constants/api.js` y `smartwatch/app/src/main/java/com/mistock/mobile/wear/ApiRoutes.kt`; si cambian, se cambian en ambos. Contrato completo: [smartwatch/docs/API.md](smartwatch/docs/API.md).
 
-# 2. Abre PowerShell como Administrador:
-nvm install 20
-nvm use 20
-node --version   # → v20.x.x
-```
-
----
-
-## 🚀 Instalación
+## Inicio rápido
 
 ```powershell
-# Clonar / entrar al proyecto
-cd mi-stock-mobile
+# Backend simulado (usuario operario@mistock.com / MiPassword123)
+node mock-server/server.js
 
-# LIMPIAR si ya tenías node_modules con errores:
-Remove-Item -Recurse -Force node_modules -ErrorAction SilentlyContinue
-Remove-Item -Force package-lock.json -ErrorAction SilentlyContinue
-npm cache clean --force
-
-# Instalar
+# App móvil
+cd mobile
 npm install
+copy .env.example .env   # pon la IP de tu PC
+npx expo run:android      # build nativo: el puente con el reloj no corre en Expo Go
 
-# Correr
-npx expo start --clear
+# Smartwatch
+cd smartwatch
+.\gradlew.bat assembleDebug
 ```
 
----
-
-## 📱 Correr en dispositivo
-
-```powershell
-# Android (con emulador o dispositivo conectado)
-npx expo start --android
-
-# iOS (solo Mac)
-npx expo start --ios
-
-# Web (para prueba rápida)
-npx expo start --web
-
-# Con Expo Go (escanea el QR con la app Expo Go)
-npx expo start --clear
-```
-
----
-
-## 📂 Estructura de carpetas
-
-```
-mi-stock-mobile/
-├── App.js                          # Entry point + Providers
-├── app.json                        # Configuración Expo
-├── babel.config.js
-├── package.json
-├── assets/                         # Imágenes, íconos
-└── src/
-    ├── constants/
-    │   ├── theme.js                # Colores, tamaños, sombras
-    │   └── api.js                  # URLs y endpoints
-    ├── context/
-    │   ├── AuthContext.js          # JWT, usuario, sucursal, rol
-    │   └── AppContext.js           # Loader global, Toast
-    ├── services/
-    │   ├── apiClient.js            # Axios con interceptors
-    │   ├── authService.js
-    │   ├── inventoryService.js
-    │   └── branchService.js
-    ├── navigation/
-    │   └── RootNavigator.js        # Auth / License / App stacks
-    ├── screens/
-    │   ├── LoginScreen.js
-    │   ├── LicenseCheckScreen.js
-    │   ├── BranchSelectionScreen.js
-    │   ├── HomeScreen.js
-    │   ├── ScanProductScreen.js    # expo-camera (CameraView)
-    │   ├── ProductDetailScreen.js
-    │   ├── RegisterMovementScreen.js
-    │   ├── AlertsScreen.js
-    │   └── HistoryScreen.js
-    └── components/
-        ├── AppButton.js
-        ├── AppInput.js
-        ├── GlobalLoader.js
-        └── Toast.js
-```
-
----
-
-## 🔧 Variables de entorno / Configuración
-
-Edita `src/constants/api.js` y cambia `API_BASE_URL`:
-
-```js
-// Producción
-export const API_BASE_URL = 'https://api.mi-stock.com/api/v1';
-
-// Desarrollo local (usa tu IP local, no localhost)
-export const API_BASE_URL = 'http://192.168.1.X:8000/api/v1';
-```
-
----
-
-## 📦 Dependencias clave
-
-| Librería | Uso |
-|----------|-----|
-| `expo ~52` | Framework base |
-| `expo-camera ~16` | Escaneo de barcode/QR (CameraView) |
-| `expo-secure-store` | Guardar JWT de forma segura |
-| `expo-notifications` | Notificaciones push |
-| `@react-navigation/native-stack` | Navegación |
-| `axios` | Cliente HTTP |
-| `@expo/vector-icons` | Íconos (Ionicons) |
-
----
-
-## ❌ Librerías que NO usar (incompatibles con Expo)
-
-- ~~`react-native-barcode-scanner-google`~~ → usar `expo-camera` (CameraView con `onBarcodeScanned`)
-- ~~`react-native-camera`~~ → deprecada
-
----
-
-## 🔐 Flujo de autenticación
-
-```
-Login → JWT guardado en SecureStore
-     → LicenseCheck (verifica con API)
-     → BranchSelection (elige sucursal)
-     → Home (operaciones de inventario)
-```
-
-El `RootNavigator` maneja la navegación automáticamente según el estado:
-- `!isAuthenticated` → LoginStack
-- `isAuthenticated && !hasBranch` → LicenseStack
-- `isAuthenticated && hasBranch` → AppStack
+Detalles en [mobile/README.md](mobile/README.md) y [smartwatch/README.md](smartwatch/README.md).

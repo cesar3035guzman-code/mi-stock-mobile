@@ -41,7 +41,7 @@ export const ENDPOINTS = {
 };
 
 // Nombres de parámetros de consulta. Si el backend real usa otros, cámbialos aquí
-// (y en wear/app/.../ApiRoutes.kt para el reloj).
+// (y en smartwatch/app/.../ApiRoutes.kt para el reloj).
 export const QUERY = {
   BRANCH: 'sucursal_id',
   SEARCH: 'q',

@@ -3,7 +3,8 @@
  * Implementa el subconjunto de la "Documentación técnica de las APIs REST del sistema Mi-Stock"
  * que usan la app móvil y el smartwatch.
  *
- *   node mock-server/server.js            -> http://0.0.0.0:3000/api/v1
+ *   node mock-server/server.js            -> http://0.0.0.0:3000/api/v1   (desde la raíz)
+ *   npm run mock                          (desde mobile/)
  *   PORT=4000 node mock-server/server.js
  *
  * Usuario de prueba:  operario@mistock.com / MiPassword123
