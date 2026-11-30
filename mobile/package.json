@@ -9,6 +9,7 @@
     "web": "expo start --web",
     "postinstall": "patch-package",
     "mock": "node ../mock-server/server.js",
+    "env:lan": "node scripts/set-lan-ip.js",
     "wear:build": "cd ../smartwatch && gradlew assembleDebug"
   },
   "dependencies": {

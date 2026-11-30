@@ -25,7 +25,7 @@ node mock-server/server.js
 # App móvil
 cd mobile
 npm install
-copy .env.example .env   # pon la IP de tu PC
+npm run env:lan          # crea .env con la IP de tu PC
 npx expo run:android      # build nativo: el puente con el reloj no corre en Expo Go
 
 # Smartwatch
@@ -34,3 +34,7 @@ cd smartwatch
 ```
 
 Detalles en [mobile/README.md](mobile/README.md) y [smartwatch/README.md](smartwatch/README.md).
+
+## Contribuir
+
+Antes de hacer cambios lee [CONTRIBUTING.md](CONTRIBUTING.md): se trabaja en ramas y se une a `master` con Pull Request.

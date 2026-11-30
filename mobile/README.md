@@ -46,21 +46,30 @@ npx expo start --clear
 
 ---
 
-## 📱 Correr en dispositivo
+## 📱 Probar en un teléfono Android (con el backend de prueba)
+
+El teléfono y la PC deben estar **en la misma red Wi‑Fi**. Si Windows pregunta por Node.js en el firewall, permite el acceso en **redes privadas**.
 
 ```powershell
-# Android (con emulador o dispositivo conectado)
-npx expo start --android
+cd mobile
 
-# iOS (solo Mac)
-npx expo start --ios
+# 1. Pon la IP actual de tu PC en .env (repítelo si cambias de red)
+npm run env:lan
 
-# Web (para prueba rápida)
-npx expo start --web
+# 2. Terminal 1: backend de prueba (usuario operario@mistock.com / MiPassword123)
+npm run mock
 
-# Con Expo Go (escanea el QR con la app Expo Go)
-npx expo start --clear
+# 3. Terminal 2: elige UNA opción
 ```
+
+| Opción | Comando | Cuándo usarla |
+|---|---|---|
+| **Expo Go** (rápida) | `npx expo start --lan --clear` y escanea el QR con la app Expo Go (Play Store) | Probar pantallas, login, inventario. La sincronización con el reloj **no** funciona aquí. |
+| **Build de desarrollo** (completa) | Activa *Depuración USB* en el teléfono, conéctalo y corre `npm run android` | Probar también la conexión con el smartwatch (incluye el módulo nativo `mistock-wear`). La primera vez tarda varios minutos. |
+
+Comprueba la conexión abriendo en el navegador del teléfono `http://<IP-de-tu-PC>:3000/api/v1/sucursales`: debe responder (un 401 es normal sin sesión).
+
+Otras opciones: `npx expo start --web` (prueba rápida en navegador). iOS solo con Expo Go en iPhone (el simulador requiere Mac).
 
 ---
 
