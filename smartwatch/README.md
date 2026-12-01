@@ -1,15 +1,15 @@
 # Mi-Stock Wear OS
 
-App nativa (Kotlin) para relojes Wear OS 3+ (API 30+), compañera de la app móvil Expo. Usa el mismo `applicationId` (`com.mistock.mobile`) para poder hablar con el teléfono por el Wearable Data Layer.
+App nativa (Kotlin) para relojes Wear OS 3+ (API 30+), compañera de la app móvil Android de `mobile/`. Usa el mismo `applicationId` (`com.mistock.mobile`) para poder hablar con el teléfono por el Wearable Data Layer.
 
 ## Cómo se conecta
 
 ```
- Teléfono (Expo/React)                       Reloj (Kotlin)
+ Teléfono (Android)                          Reloj (Kotlin)
  ─────────────────────                       ──────────────
  Login  POST /auth/login ──► token
  Elegir sucursal (GET /sucursales)
- AuthContext ─► modules/mistock-wear ──Data Layer──► WearMessageService
+ app.js ─► NativeBridge ─► WearSync ──Data Layer──► WearMessageService
             (token, sucursal, URL API)  /mistock/v1/session   └► SessionStore (cifrado)
                                                                      │
                      Backend Mi-Stock  ◄───── HTTPS + Bearer ────────┘
@@ -34,7 +34,7 @@ Proyecto Gradle independiente (trae su propio wrapper). Desde `smartwatch/`:
 
 APK: `smartwatch/app/build/outputs/apk/debug/app-debug.apk`. No hace falta pasar la URL de la API: la envía el teléfono. (Opcional, como respaldo: `-PMISTOCK_API_BASE_URL=https://.../api/v1`). Requiere JDK 17+ y el Android SDK (Android Studio crea `local.properties` al abrir la carpeta `smartwatch/`).
 
-**Firma:** el debug se firma con `app/debug.keystore`, el keystore debug público de React Native, el mismo con el que Expo firma la app móvil; si no coinciden, el Data Layer no entrega nada. Para release firma ambas apps con el mismo keystore de producción.
+**Firma:** el debug se firma con `app/debug.keystore`, el keystore debug público de React Native, el mismo con el que se firma la app móvil (`mobile/app/debug.keystore`); si no coinciden, el Data Layer no entrega nada. Para release firma ambas apps con el mismo keystore de producción.
 
 ## Probar
 

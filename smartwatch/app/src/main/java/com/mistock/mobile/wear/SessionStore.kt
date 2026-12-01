@@ -65,8 +65,6 @@ object SessionStore {
         notifyChanged(context)
     }
 
-    /** Debug: sesión de prueba contra el backend simulado (mock-server) desde el emulador. */
-
     fun clear(context: Context) {
         preferences(context).edit()
             .remove(KEY_TOKEN).remove(KEY_API_URL).remove(KEY_BRANCH_ID)

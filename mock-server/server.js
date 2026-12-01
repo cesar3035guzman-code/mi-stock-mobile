@@ -104,16 +104,44 @@ const coincide = (p, q) => {
   return [p.nombre, p.codigo, p.codigo_barras].some((v) => String(v || '').toLowerCase().includes(t));
 };
 
+const mensajeStock = (p, existencia) =>
+  `${p.nombre} tiene ${existencia} ${p.unidad_medida.toLowerCase()}(s); mínimo ${p.stock_minimo}.`;
+
+const alertaPendiente = (usuarioId, productoId, sucursalId) => notificaciones.find((n) => !n.leida
+  && n.usuario_id === usuarioId && n.referencia_id === productoId && n.sucursal_id === sucursalId);
+
+// Una sola alerta pendiente por producto y sucursal: si ya hay una sin leer, se actualiza.
 const generarAlertaSiBajo = (usuario, inv) => {
   const p = productos.find((x) => x._id === inv.producto_id);
   if (!p || inv.existencia > p.stock_minimo) return;
+  const pendiente = alertaPendiente(usuario._id, p._id, inv.sucursal_id);
+  if (pendiente) {
+    pendiente.existencia = inv.existencia;
+    pendiente.mensaje = mensajeStock(p, inv.existencia);
+    return;
+  }
   notificaciones.unshift({
     _id: oid(), empresa_id: EMPRESA_ID, usuario_id: usuario._id, tipo: 'inventario',
     titulo: 'Stock bajo',
-    mensaje: `${p.nombre} tiene ${inv.existencia} ${p.unidad_medida.toLowerCase()}(s); mínimo ${p.stock_minimo}.`,
+    mensaje: mensajeStock(p, inv.existencia),
     referencia_id: p._id, producto_nombre: p.nombre, existencia: inv.existencia, stock_minimo: p.stock_minimo,
     sucursal_id: inv.sucursal_id, ruta: '/inventario/productos', leida: false, fecha_creacion: now(),
   });
+};
+
+// Si una entrada deja el producto arriba del mínimo, su alerta pendiente se da por resuelta.
+const resolverAlertaSiRepuesto = (usuario, inv) => {
+  const p = productos.find((x) => x._id === inv.producto_id);
+  if (!p || inv.existencia <= p.stock_minimo) return;
+  const pendiente = alertaPendiente(usuario._id, p._id, inv.sucursal_id);
+  if (pendiente) pendiente.leida = true;
+};
+
+/** La alerta se entrega con la existencia de este momento, no la de cuando se creó. */
+const conExistenciaActual = (n) => {
+  const p = productos.find((x) => x._id === n.referencia_id);
+  const inv = p && n.sucursal_id ? stockDe(p._id, n.sucursal_id) : null;
+  return inv ? { ...n, existencia: inv.existencia, mensaje: mensajeStock(p, inv.existencia) } : n;
 };
 
 // Notificaciones iniciales para los productos que ya están bajos.
@@ -154,6 +182,7 @@ async function registrarMovimiento(req, res, usuario, tipo) {
   };
   movimientos.unshift(mov);
   if (tipo === 'salida') generarAlertaSiBajo(usuario, inv);
+  else resolverAlertaSiRepuesto(usuario, inv);
 
   const respuesta = { mensaje: `${tipo === 'entrada' ? 'Entrada' : 'Salida'} de inventario registrada correctamente`, movimiento: mov };
   if (key) idempotencia.set(key, respuesta);
@@ -263,7 +292,7 @@ const server = http.createServer(async (req, res) => {
     const lista = notificaciones.filter((n) => n.usuario_id === usuario._id
       && (route.endsWith('no-leidas') ? !n.leida : true)
       && (!sucursalId || !n.sucursal_id || n.sucursal_id === sucursalId));
-    return send(res, 200, { mensaje: 'Notificaciones consultadas', notificaciones: lista });
+    return send(res, 200, { mensaje: 'Notificaciones consultadas', notificaciones: lista.map(conExistenciaActual) });
   }
   if (req.method === 'PATCH' && route === '/notificaciones/leer-todas') {
     notificaciones.filter((n) => n.usuario_id === usuario._id).forEach((n) => { n.leida = true; });

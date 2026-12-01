@@ -30,7 +30,9 @@ abstract class InventoryListActivity : ComponentActivity() {
     protected abstract val titleText: String
     protected abstract fun endpoint(): String
     protected open val searchable = false
-    protected open fun params(search: String): Map<String, String> = mapOf(ApiRoutes.Q_LIMIT to "30")
+    /** Máximo de filas que se piden a la API (parámetro limite). */
+    protected open val limit = 30
+    protected open fun params(search: String): Map<String, String> = mapOf(ApiRoutes.Q_LIMIT to limit.toString())
     protected abstract fun describe(item: JSONObject): CharSequence
     protected open fun highlight(item: JSONObject): Boolean = false
     /** Fondo de cada fila: azul normal, rojo si highlight(); cada pantalla puede usar el suyo. */
@@ -87,8 +89,12 @@ abstract class InventoryListActivity : ComponentActivity() {
                     return@runOnUiThread
                 }
                 val items = try { ApiClient.parseList(result!!.body) } catch (_: Exception) { emptyList() }
-                status.text = if (items.isEmpty()) "Sin resultados."
-                else "${items.size} resultados · ${DateFormat.getTimeInstance(DateFormat.SHORT).format(Date())}"
+                status.text = when {
+                    items.isEmpty() -> "Sin resultados."
+                    // La API cortó la lista: puede haber más, se encuentran buscando.
+                    items.size >= limit && searchable -> "Primeros $limit · busca para ver más"
+                    else -> "${items.size} resultados · ${DateFormat.getTimeInstance(DateFormat.SHORT).format(Date())}"
+                }
                 items.forEach { addItem(it) }
             }
         }
@@ -145,11 +151,13 @@ abstract class InventoryListActivity : ComponentActivity() {
 class ProductsActivity : InventoryListActivity() {
     override val titleText get() = if (pickMode) "Elige un producto" else "Productos y stock"
     override val searchable = true
+    override val limit = 100
     private val pickMode get() = intent.getBooleanExtra(EXTRA_PICK_FOR_MOVEMENT, false)
 
     override fun endpoint() = if (searchInput.text.isNotBlank()) ApiRoutes.PRODUCT_SEARCH else ApiRoutes.PRODUCTS
     override fun params(search: String) =
-        if (search.isBlank()) mapOf(ApiRoutes.Q_LIMIT to "30") else mapOf(ApiRoutes.Q_SEARCH to search, ApiRoutes.Q_LIMIT to "30")
+        if (search.isBlank()) mapOf(ApiRoutes.Q_LIMIT to limit.toString())
+        else mapOf(ApiRoutes.Q_SEARCH to search, ApiRoutes.Q_LIMIT to limit.toString())
 
     private fun stock(item: JSONObject) = item.value("stock", "existencia")
     private fun minimum(item: JSONObject) = item.value("stock_minimo", "min_stock")
@@ -175,9 +183,12 @@ class ProductsActivity : InventoryListActivity() {
             Toast.makeText(this, "El producto no incluye identificador.", Toast.LENGTH_SHORT).show()
             return
         }
+        // Desde "Registrar movimiento" solo tiene sentido elegir entrada o salida.
+        val options = if (pickMode) arrayOf("Registrar entrada", "Registrar salida")
+        else arrayOf("Registrar entrada", "Registrar salida", "Ver movimientos")
         AlertDialog.Builder(this)
             .setTitle("$name\nStock: ${number(stock(item))}")
-            .setItems(arrayOf("Registrar entrada", "Registrar salida", "Ver movimientos")) { _, which ->
+            .setItems(options) { _, which ->
                 when (which) {
                     0 -> openMovement(productId, name, "entrada", stock(item))
                     1 -> openMovement(productId, name, "salida", stock(item))
