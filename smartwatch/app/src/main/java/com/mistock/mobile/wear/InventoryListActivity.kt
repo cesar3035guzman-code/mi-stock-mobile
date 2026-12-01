@@ -33,6 +33,9 @@ abstract class InventoryListActivity : ComponentActivity() {
     protected open fun params(search: String): Map<String, String> = mapOf(ApiRoutes.Q_LIMIT to "30")
     protected abstract fun describe(item: JSONObject): CharSequence
     protected open fun highlight(item: JSONObject): Boolean = false
+    /** Fondo de cada fila: azul normal, rojo si highlight(); cada pantalla puede usar el suyo. */
+    protected open fun rowColor(item: JSONObject): Int =
+        if (highlight(item)) Color.rgb(74, 28, 32) else Color.rgb(21, 39, 68)
     protected open fun onItemClick(item: JSONObject) = Unit
 
     private lateinit var status: TextView
@@ -97,7 +100,7 @@ abstract class InventoryListActivity : ComponentActivity() {
             setTextColor(Color.WHITE)
             textSize = 13f
             setPadding(16, 14, 16, 14)
-            setBackgroundColor(if (highlight(item)) Color.rgb(74, 28, 32) else Color.rgb(21, 39, 68))
+            setBackgroundColor(rowColor(item))
             setOnClickListener { onItemClick(item) }
         }
         val margin = (6 * resources.displayMetrics.density).toInt()
@@ -205,9 +208,11 @@ class ProductsActivity : InventoryListActivity() {
 class AlertsActivity : InventoryListActivity() {
     override val titleText = "Alertas de stock"
     override fun endpoint() = ApiRoutes.NOTIFICATIONS_UNREAD
-    override fun highlight(item: JSONObject) = true
+    // Ámbar, como el aviso "Stock bajo" de la app del teléfono (rojo queda para salidas).
+    override fun rowColor(item: JSONObject) = Color.rgb(77, 58, 10)
 
     override fun describe(item: JSONObject) = buildString {
+        append("⚠ ")
         append(item.text("titulo", "title", "producto_nombre").ifBlank { "Alerta" })
         item.text("mensaje", "message").takeIf { it.isNotBlank() }?.let { append("\n$it") }
         shortDate(item.text("fecha_creacion", "created_at")).takeIf { it.isNotBlank() }?.let { append("\n$it") }
@@ -241,8 +246,12 @@ class HistoryActivity : InventoryListActivity() {
 
     override fun describe(item: JSONObject) = buildString {
         val type = item.text("tipo", "type")
-        val sign = if (type == "salida") "−" else "+"
-        append("$sign${number(item.value("cantidad", "quantity"))} · ${type.ifBlank { "movimiento" }}")
+        val quantity = number(item.value("cantidad", "quantity"))
+        append(when (type) {
+            "salida" -> "↑ Salida −$quantity"
+            "entrada" -> "↓ Entrada +$quantity"
+            else -> "${type.ifBlank { "Movimiento" }} $quantity"
+        })
         if (productId == null) {
             val product = item.optJSONObject("producto_id")?.text("nombre") ?: item.text("producto_nombre", "product_name")
             if (product.isNotBlank()) append("\n$product")
@@ -252,7 +261,12 @@ class HistoryActivity : InventoryListActivity() {
         shortDate(item.text("fecha", "created_at")).takeIf { it.isNotBlank() }?.let { append("\n$it") }
     }
 
-    override fun highlight(item: JSONObject) = item.text("tipo", "type") == "salida"
+    // Verde para entradas y rojo para salidas, como el historial del teléfono.
+    override fun rowColor(item: JSONObject) = when (item.text("tipo", "type")) {
+        "salida" -> Color.rgb(74, 28, 32)
+        "entrada" -> Color.rgb(12, 58, 34)
+        else -> Color.rgb(21, 39, 68)
+    }
 
     companion object {
         const val EXTRA_PRODUCT_ID = "product_id"
