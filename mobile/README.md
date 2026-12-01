@@ -1,165 +1,108 @@
-# Mi-Stock Mobile 📦
+# Mi-Stock Mobile (Android nativa)
 
-App móvil del sistema de gestión de inventario Mi-Stock, construida con **Expo SDK 54 + React Native 0.81**. Comparte rutas y nombres de campos con la plataforma web (documentación de APIs del equipo) y envía la sesión al smartwatch de `../smartwatch/`.
+App Android para operarios de Mi-Stock, basada en el proyecto StockPro (Java + WebView). La interfaz es la de la app Expo anterior: mismas pantallas, colores (`theme.js`: `#0A1628`, `#1E88E5`...) e íconos Ionicons. La parte nativa en Java hace lo que el navegador no puede: llamadas a la API, guardar el token cifrado, escanear códigos y mandar la sesión al reloj.
 
----
+Reemplaza a la app Expo: mismas rutas y nombres de campos de la API (documentación del equipo web), mismo flujo y mismo contrato con el smartwatch de `../smartwatch/`.
 
-## ⚙️ Requisitos previos
+## Qué hace
 
-| Herramienta | Versión recomendada |
-|-------------|---------------------|
-| Node.js     | **20.x LTS**        |
-| npm         | 10.x (viene con Node 20) |
-| Expo CLI    | global o via npx    |
+Aviso de privacidad (solo la primera vez) → inicio de sesión → elegir sucursal → inicio con:
 
-### Instalar Node 20 con nvm-windows (Windows)
-```powershell
-# 1. Instala nvm-windows desde:
-# https://github.com/coreybutler/nvm-windows/releases
-# (descarga nvm-setup.exe)
+- Sucursal activa (Cambiar) y estado del reloj (Sincronizar).
+- Acciones rápidas: Escanear (escáner de Google Play services), Entrada, Salida, Historial, y Buscar manualmente.
+- Stock bajo (alertas no leídas), detalle del producto, registrar entradas y salidas, alertas y kardex por producto.
 
-# 2. Abre PowerShell como Administrador:
-nvm install 20
-nvm use 20
-node --version   # → v20.x.x
+**Build debug: entra sola.** Con `MISTOCK_DEMO_EMAIL` / `MISTOCK_DEMO_PASSWORD` en `gradle.properties` (por defecto el usuario del mock), la app debug se salta el aviso y el login, inicia sesión, elige la sucursal del usuario y abre Inicio. La build release nunca incluye esas credenciales. Para desactivarlo, deja `MISTOCK_DEMO_EMAIL` vacío.
+
+## Estructura
+
+```
+mobile/
+├─ app/build.gradle                 applicationId com.mistock.mobile, URL de la API, firma
+├─ app/debug.keystore               copia de smartwatch/app/debug.keystore (ver "Reloj")
+├─ app/src/main/assets/fonts/       Ionicons.ttf (de @expo/vector-icons, licencia MIT)
+└─ app/src/main/
+   ├─ assets/                       interfaz (HTML/CSS/JS)
+   │  ├─ index.html, style.css      pantallas y estilos de Mi-Stock
+   │  └─ js/
+   │     ├─ api.js                  rutas, parámetros, errores y normalizadores de la API
+   │     ├─ bridge.js               puente con Java (y modo navegador para pruebas)
+   │     └─ app.js                  navegación y lógica de pantallas
+   └─ java/com/mistock/mobile/
+      ├─ MainActivity.java          WebView, márgenes del sistema y botón Atrás
+      ├─ NativeBridge.java          HTTP, sesión, escáner, vibración, reloj
+      ├─ SecureStore.java           token/usuario/sucursal cifrados con Android Keystore
+      ├─ WearSync.java              envía la sesión al reloj (Data Layer)
+      └─ MiStockWearableService.java responde el ping de diagnóstico del reloj
 ```
 
----
+Las rutas de la API están en `assets/js/api.js` (`ENDPOINTS` y `QUERY`). Si cambian, cámbialas también en `smartwatch/app/src/main/java/com/mistock/mobile/wear/ApiRoutes.kt`.
 
-## 🚀 Instalación
+## Compilar e instalar
 
-```powershell
-# Clonar / entrar al proyecto
-cd mi-stock-mobile
-
-# LIMPIAR si ya tenías node_modules con errores:
-Remove-Item -Recurse -Force node_modules -ErrorAction SilentlyContinue
-Remove-Item -Force package-lock.json -ErrorAction SilentlyContinue
-npm cache clean --force
-
-# Instalar
-npm install
-
-# Correr
-npx expo start --clear
-```
-
----
-
-## 📱 Probar en un teléfono Android (con el backend de prueba)
-
-El teléfono y la PC deben estar **en la misma red Wi‑Fi**. Si Windows pregunta por Node.js en el firewall, permite el acceso en **redes privadas**.
+Requisitos: JDK 17 o más nuevo, Android SDK con la plataforma 37 (Android Studio lo instala al abrir la carpeta `mobile/`).
 
 ```powershell
 cd mobile
-
-# 1. Pon la IP actual de tu PC en .env (repítelo si cambias de red)
-npm run env:lan
-
-# 2. Terminal 1: backend de prueba (usuario operario@mistock.com / MiPassword123)
-npm run mock
-
-# 3. Terminal 2: elige UNA opción
+.\gradlew.bat assembleDebug          # APK: app\build\outputs\apk\debug\app-debug.apk
+.\gradlew.bat installDebug           # instala en el teléfono conectado por USB
 ```
 
-| Opción | Comando | Cuándo usarla |
-|---|---|---|
-| **Expo Go** (rápida) | `npx expo start --lan --clear` y escanea el QR con la app Expo Go (Play Store) | Probar pantallas, login, inventario. La sincronización con el reloj **no** funciona aquí. |
-| **Build de desarrollo** (completa) | Activa *Depuración USB* en el teléfono, conéctalo y corre `npm run android` | Probar también la conexión con el smartwatch (incluye el módulo nativo `mistock-wear`). La primera vez tarda varios minutos. |
+O abre la carpeta `mobile/` en Android Studio y presiona Run.
 
-Comprueba la conexión abriendo en el navegador del teléfono `http://<IP-de-tu-PC>:3000/api/v1/sucursales`: debe responder (un 401 es normal sin sesión).
+## URL de la API
 
-Otras opciones: `npx expo start --web` (prueba rápida en navegador). iOS solo con Expo Go en iPhone (el simulador requiere Mac).
+- La app trae la URL de `gradle.properties` (`MISTOCK_API_BASE_URL`, por defecto `https://api.mi-stock.com/api/v1`).
+- La build debug usa, si existe, `mistock.debugApiBaseUrl` de `mobile/local.properties` (archivo local, no se sube): por ejemplo `mistock.debugApiBaseUrl=http://192.168.0.142:3000/api/v1`.
+- Para compilar con otra: `.\gradlew.bat assembleDebug -PMISTOCK_API_BASE_URL=http://192.168.1.50:3000/api/v1`
+- **Sin recompilar:** en la pantalla de inicio de sesión toca **Servidor: …** y escribe la URL. "Predeterminado" vuelve a la de la compilación.
 
----
+La app manda esta misma URL al reloj, así que el reloj siempre usa el mismo servidor que el teléfono.
 
-## 📂 Estructura de carpetas
+## Probar con el backend simulado
 
-```
-mi-stock-mobile/
-├── App.js                          # Entry point + Providers
-├── app.json                        # Configuración Expo
-├── babel.config.js
-├── package.json
-├── assets/                         # Imágenes, íconos
-└── src/
-    ├── constants/
-    │   ├── theme.js                # Colores, tamaños, sombras
-    │   └── api.js                  # URLs y endpoints
-    ├── context/
-    │   ├── AuthContext.js          # JWT, usuario, sucursal, rol
-    │   └── AppContext.js           # Loader global, Toast
-    ├── services/
-    │   ├── apiClient.js            # Axios con interceptors
-    │   ├── authService.js
-    │   ├── inventoryService.js
-    │   └── branchService.js
-    ├── navigation/
-    │   └── RootNavigator.js        # Auth / License / App stacks
-    ├── screens/
-    │   ├── LoginScreen.js
-    │   ├── LicenseCheckScreen.js
-    │   ├── BranchSelectionScreen.js
-    │   ├── HomeScreen.js
-    │   ├── ScanProductScreen.js    # expo-camera (CameraView)
-    │   ├── ProductDetailScreen.js
-    │   ├── RegisterMovementScreen.js
-    │   ├── AlertsScreen.js
-    │   └── HistoryScreen.js
-    └── components/
-        ├── AppButton.js
-        ├── AppInput.js
-        ├── GlobalLoader.js
-        └── Toast.js
+El teléfono y la PC deben estar en la misma red Wi-Fi (si Windows pregunta por Node.js en el firewall, permite redes privadas).
+
+```powershell
+node mock-server/server.js           # desde la raíz del repo; imprime la IP de tu PC
 ```
 
----
+En la app: **Servidor** → `http://IP-DE-TU-PC:3000/api/v1` (emulador: `http://10.0.2.2:3000/api/v1`) → usuario `operario@mistock.com` / `MiPassword123`.
 
-## 🔧 Variables de entorno / Configuración
+**Vista previa en el navegador** (sin teléfono): sirve la carpeta `app/src/main/assets` (por ejemplo `python -m http.server 8090` dentro de ella) y abre `http://localhost:8090` (o `http://localhost:8090/?demo` para entrar solo) con la vista móvil del navegador. Usa `http://localhost:3000/api/v1`, el escáner pide el código con un cuadro de texto y el reloj aparece como no disponible.
 
-Copia `.env.example` como `.env` y pon `EXPO_PUBLIC_API_BASE_URL` (ver abajo), o edita el valor por defecto en `src/constants/api.js`:
+## Reloj (Samsung Galaxy Watch6 y otros Wear OS)
 
-```js
-// Producción
-export const API_BASE_URL = 'https://api.mi-stock.com/api/v1';
+Al elegir sucursal, y cada vez que tocas **Sincronizar**, la app publica token, sucursal, usuario y URL de la API en `/mistock/v1/session`. El reloj la recibe aunque esté apagado en ese momento. Al cerrar sesión, o si la API responde 401, el reloj también pierde la sesión.
 
-// Desarrollo local (usa tu IP local, no localhost)
-export const API_BASE_URL = 'http://192.168.1.X:8000/api/v1';
-```
+Para que funcione:
 
----
+1. **Mismo applicationId y misma firma** en teléfono y reloj (`com.mistock.mobile` y `app/debug.keystore`, copia de `smartwatch/app/debug.keystore`). Si se firman distinto, el reloj no recibe nada. Para release firma ambas apps con el mismo keystore de producción.
+2. **Reloj emparejado** con el teléfono: el Galaxy Watch6 se empareja con la app **Galaxy Wearable** (en teléfonos que no son Samsung, instala Galaxy Wearable y el plugin del Watch6 desde Play Store). Otros relojes Wear OS usan la app Wear OS by Google.
+3. **App del reloj instalada** en el reloj (`smartwatch/`). En el Galaxy Watch6:
+   - Ajustes → Información del reloj → Información del software → toca 7 veces **Versión de software** para activar Opciones de desarrollador.
+   - Ajustes → Opciones de desarrollador → activa **Depuración ADB** y **Depuración inalámbrica** (reloj y PC en la misma red Wi-Fi).
+   - En Depuración inalámbrica → **Vincular nuevo dispositivo**, y en la PC:
+     ```powershell
+     adb pair IP-DEL-RELOJ:PUERTO-DE-VINCULACION    # escribe el código que muestra el reloj
+     adb connect IP-DEL-RELOJ:PUERTO                 # el puerto que aparece en Depuración inalámbrica
+     adb -s IP-DEL-RELOJ:PUERTO install -r smartwatch\app\build\outputs\apk\debug\app-debug.apk
+     ```
 
-## 📦 Dependencias clave
+Luego inicia sesión en el teléfono y elige sucursal: en Inicio debe aparecer "Reloj: Galaxy Watch6 … · sesión enviada" y el reloj muestra el usuario y la sucursal. Desde el diagnóstico del reloj, "ping con el teléfono" debe responder.
 
-| Librería | Uso |
-|----------|-----|
-| `expo ~52` | Framework base |
-| `expo-camera ~16` | Escaneo de barcode/QR (CameraView) |
-| `expo-secure-store` | Guardar JWT de forma segura |
-| `expo-notifications` | Notificaciones push |
-| `@react-navigation/native-stack` | Navegación |
-| `axios` | Cliente HTTP |
-| `@expo/vector-icons` | Íconos (Ionicons) |
+## Notificaciones de stock bajo (teléfono y reloj)
 
----
+La app publica una notificación de Android por cada alerta nueva de `/notificaciones/no-leidas` de la sucursal activa (`AlertNotifier.java`). Revisa al abrir la app, cada 30 s mientras está en Inicio, después de cada movimiento y, con la app cerrada, cada ~15 min (`AlertJobService.java`; Android puede retrasarlo para ahorrar batería). Tocar la notificación abre Alertas; marcar una alerta como leída quita su notificación.
 
-## ❌ Librerías que NO usar (incompatibles con Expo)
+**En el reloj** las muestra Galaxy Wearable, que reenvía las notificaciones del teléfono (la app del reloj no cambia):
 
-- ~~`react-native-barcode-scanner-google`~~ → usar `expo-camera` (CameraView con `onBarcodeScanned`)
-- ~~`react-native-camera`~~ → deprecada
+- En Android 13+ acepta el permiso de notificaciones la primera vez que entras.
+- Galaxy Wearable → Configuración del reloj → Notificaciones → **Mi-Stock** activado.
+- El Galaxy Watch solo muestra notificaciones del teléfono cuando **no** lo estás usando (pantalla apagada), salvo que actives "Mostrar notificaciones del teléfono en el reloj · Incluso mientras usas el teléfono" en esa misma sección.
 
----
+## Notas
 
-## 🔐 Flujo de autenticación
-
-```
-Login → JWT guardado en SecureStore
-     → LicenseCheck (verifica con API)
-     → BranchSelection (elige sucursal)
-     → Home (operaciones de inventario)
-```
-
-El `RootNavigator` maneja la navegación automáticamente según el estado:
-- `!isAuthenticated` → LoginStack
-- `isAuthenticated && !hasBranch` → LicenseStack
-- `isAuthenticated && hasBranch` → AppStack
+- `android:usesCleartextTraffic="true"` existe para el backend simulado por `http` en la red local. Con el backend real (`https`) no hace falta.
+- El token nunca pasa por `fetch` ni por `localStorage`: se guarda cifrado en Java y solo se agrega a peticiones hacia la URL de la API configurada.
+- La app Expo anterior está en el historial de git (`master`, carpeta `mobile/`).

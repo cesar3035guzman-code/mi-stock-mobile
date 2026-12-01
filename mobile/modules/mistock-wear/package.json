@@ -1,7 +1,0 @@
-{
-  "name": "mistock-wear",
-  "version": "1.0.0",
-  "private": true,
-  "main": "index.js",
-  "description": "Puente local (Expo module) entre la app móvil Mi-Stock y el reloj Wear OS mediante Wearable Data Layer."
-}

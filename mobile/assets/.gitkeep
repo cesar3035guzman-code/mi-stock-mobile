@@ -1,3 +1,0 @@
-#!/bin/bash
-# Solo para confirmar que la carpeta assets existe
-echo "Assets folder ready"
