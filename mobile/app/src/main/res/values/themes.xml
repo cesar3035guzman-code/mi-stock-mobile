@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colores de Mi-Stock (theme.js de la app Expo: background, surface, primary). -->
+    <color name="bg">#0A1628</color>
+    <color name="surface">#0F1F3D</color>
+    <color name="primary">#1E88E5</color>
+
+    <string name="app_name">Mi-Stock</string>
+
+    <style name="Theme.MiStock" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorPrimary">@color/primary</item>
+        <item name="android:colorAccent">@color/primary</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

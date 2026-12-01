@@ -1,17 +1,13 @@
 # Dependencias
 node_modules/
 
-# Expo (mobile/)
-.expo/
-dist/
-web-build/
-expo-env.d.ts
+# Copia local de la app Expo anterior (sigue en el historial de git)
+mobile-expo/
 
-# Nativo generado por `expo prebuild` (reproducible)
-mobile/android/
-mobile/ios/
+# Capturas de pruebas en navegador
+.playwright-mcp/
 
-# Builds de Gradle (smartwatch/ y módulos nativos)
+# Builds de Gradle (mobile/ y smartwatch/)
 .gradle/
 .kotlin/
 build/

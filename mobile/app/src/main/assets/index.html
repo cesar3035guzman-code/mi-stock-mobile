@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A1628" />
+  <title>Mi-Stock</title>
+  <meta name="description" content="App móvil de Mi-Stock para operarios: escaneo, entradas y salidas, alertas e historial de inventario." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="screens">
+
+      <!-- ===== BIENVENIDA (WelcomeScreen) ===== -->
+      <section class="screen active" id="splashScreen">
+        <div class="welcome">
+          <div class="logo-wrap"><i class="ion" data-ion="cube-outline" data-size="52"></i></div>
+          <div class="app-title">Mi-Stock</div>
+          <div class="app-tagline">Control de inventario</div>
+          <div class="welcome-status" id="splashStatus"></div>
+        </div>
+      </section>
+
+      <!-- ===== AVISO DE PRIVACIDAD (ConsentScreen) ===== -->
+      <section class="screen" id="consentScreen">
+        <div class="content">
+          <div class="auth-scroll">
+            <div class="auth-header">
+              <i class="ion" data-ion="shield-checkmark-outline" data-size="42"></i>
+              <div class="consent-title">Aviso de Privacidad</div>
+              <div class="consent-subtitle">Antes de iniciar sesión, confirma que leíste y aceptas nuestras políticas.</div>
+            </div>
+            <div class="card">
+              <div class="card-title">Aviso de Privacidad y Términos de Uso</div>
+              <p class="card-text">En cumplimiento de la normativa aplicable en materia de proteccion de datos personales, te informamos que la informacion proporcionada en esta aplicacion sera tratada de forma confidencial y utilizada exclusivamente para fines operativos, de autenticacion y de gestion de inventario dentro de la organizacion autorizada.</p>
+              <p class="card-text">El uso de esta plataforma implica que aceptas las medidas de seguridad establecidas para el acceso, la consulta y el registro de movimientos de mercancia. Asimismo, reconoces que tus acciones dentro del sistema pueden ser auditadas con el objetivo de garantizar trazabilidad, control interno y cumplimiento de procesos administrativos.</p>
+              <p class="card-text">La empresa responsable del sistema se compromete a no divulgar informacion a terceros no autorizados, salvo requerimiento legal expreso o necesidad operativa debidamente justificada. Puedes solicitar informacion sobre el tratamiento de tus datos a traves de los canales internos definidos por tu organizacion.</p>
+              <p class="card-text">Al continuar, declaras que leiste y comprendiste este aviso, y que aceptas los terminos y condiciones de uso de la aplicacion Mi-Stock.</p>
+              <button class="checkbox-row" id="acceptPrivacy"><i class="ion" data-ion="square-outline" data-size="22"></i><span>Acepto el aviso de privacidad</span></button>
+              <button class="checkbox-row" id="acceptTerms"><i class="ion" data-ion="square-outline" data-size="22"></i><span>Acepto los términos y condiciones</span></button>
+              <p class="error-text" id="consentError"></p>
+              <div class="action-row">
+                <button class="arrow-button disabled" id="consentContinue" aria-label="Continuar"><i class="ion" data-ion="arrow-forward" data-size="20"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== LOGIN (LoginScreen) ===== -->
+      <section class="screen" id="loginScreen">
+        <div class="content">
+          <div class="auth-scroll">
+            <div class="auth-header" style="gap:0">
+              <div class="logo-circle"><i class="ion" data-ion="cube-outline" data-size="40"></i></div>
+              <div class="app-title">Mi-Stock</div>
+              <div class="app-tagline">Gestión de inventario inteligente</div>
+            </div>
+            <form class="card" id="loginForm" novalidate>
+              <div class="card-title xl">Iniciar Sesión</div>
+              <div class="card-subtitle">Ingresa con tu cuenta registrada en el portal web</div>
+              <div class="field">
+                <label class="field-label" for="loginEmail">Correo electrónico</label>
+                <div class="input-box" id="loginEmailBox">
+                  <i class="ion left-icon" data-ion="mail-outline" data-size="20"></i>
+                  <input type="email" id="loginEmail" placeholder="usuario@empresa.com" autocomplete="username" autocapitalize="off" />
+                </div>
+                <p class="error-text" id="loginEmailError"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="loginPassword">Contraseña</label>
+                <div class="input-box password" id="loginPasswordBox">
+                  <i class="ion left-icon" data-ion="lock-closed-outline" data-size="20"></i>
+                  <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" />
+                  <button type="button" class="eye" id="togglePassword" aria-label="Mostrar contraseña"><i class="ion" data-ion="eye-outline" data-size="22"></i></button>
+                </div>
+                <p class="error-text" id="loginPasswordError"></p>
+              </div>
+              <button type="submit" class="btn mt" id="loginBtn">Ingresar</button>
+            </form>
+            <div class="auth-footer"><i class="ion" data-ion="shield-checkmark-outline" data-size="14"></i>Conexión segura · Solo operarios autorizados</div>
+            <button class="server-link" id="serverLink">Servidor: <b id="serverUrl"></b></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SUCURSAL (BranchSelectionScreen) ===== -->
+      <section class="screen" id="branchScreen">
+        <div class="appbar no-back"><div class="appbar-title">Seleccionar Sucursal</div></div>
+        <div class="content" id="branchContent">
+          <div class="branch-header">
+            <div>
+              <div class="screen-title">Seleccionar Sucursal</div>
+              <div class="screen-subtitle">¿Desde dónde vas a operar hoy?</div>
+            </div>
+            <button class="icon-btn" id="branchLogout" aria-label="Cerrar sesión"><i class="ion" data-ion="log-out-outline" data-size="24"></i></button>
+          </div>
+          <div class="list" id="branchList"></div>
+        </div>
+      </section>
+
+      <!-- ===== INICIO (HomeScreen) ===== -->
+      <section class="screen" id="homeScreen">
+        <div class="appbar no-back"><div class="appbar-title">Mi-Stock</div></div>
+        <div class="content">
+          <div class="home-header">
+            <div>
+              <div class="greeting" id="greeting">Buenos días,</div>
+              <div class="user-name" id="userName">Operario</div>
+            </div>
+            <div class="header-actions">
+              <button class="round-btn" id="logoutBtn" aria-label="Cerrar sesión"><i class="ion" data-ion="log-out-outline" data-size="22"></i></button>
+              <button class="round-btn" id="alertsBtn" aria-label="Alertas"><i class="ion" data-ion="notifications-outline" data-size="24"></i><span class="badge hidden" id="alertBadge">0</span></button>
+            </div>
+          </div>
+
+          <div class="banner">
+            <i class="ion" data-ion="business-outline" data-size="18"></i>
+            <span class="banner-text" id="branchName">Sin sucursal</span>
+            <button class="banner-action" id="changeBranchBtn">Cambiar</button>
+          </div>
+          <div class="banner">
+            <i class="ion" id="watchIcon" data-ion="watch-outline" data-size="18"></i>
+            <span class="banner-text" id="watchLabel">Reloj: Sin sincronizar</span>
+            <button class="banner-action" id="watchSyncBtn">Sincronizar</button>
+          </div>
+
+          <div class="section-title">Acciones rápidas</div>
+          <div class="actions-grid">
+            <button class="action-card" id="actScan">
+              <span class="action-icon" style="background:rgba(30,136,229,0.13);color:var(--primary)"><i class="ion" data-ion="barcode-outline" data-size="28"></i></span>
+              <span class="action-label">Escanear</span>
+            </button>
+            <button class="action-card" id="actEntry">
+              <span class="action-icon" style="background:rgba(0,200,83,0.13);color:var(--success)"><i class="ion" data-ion="arrow-down-circle-outline" data-size="28"></i></span>
+              <span class="action-label">Entrada</span>
+            </button>
+            <button class="action-card" id="actExit">
+              <span class="action-icon" style="background:rgba(244,67,54,0.13);color:var(--danger)"><i class="ion" data-ion="arrow-up-circle-outline" data-size="28"></i></span>
+              <span class="action-label">Salida</span>
+            </button>
+            <button class="action-card" id="actHistory">
+              <span class="action-icon" style="background:rgba(41,182,246,0.13);color:var(--info)"><i class="ion" data-ion="time-outline" data-size="28"></i></span>
+              <span class="action-label">Historial</span>
+            </button>
+          </div>
+          <div class="manual-wrap">
+            <button class="manual-btn" id="actSearch"><i class="ion" data-ion="search-outline" data-size="18"></i>Buscar manualmente</button>
+          </div>
+
+          <div id="homeAlerts"></div>
+          <div class="spacer-xl"></div>
+        </div>
+      </section>
+
+      <!-- ===== BUSCAR PRODUCTO (búsqueda manual) ===== -->
+      <section class="screen" id="searchScreen">
+        <div class="appbar">
+          <button class="appbar-btn" data-back aria-label="Regresar"><i class="ion" data-ion="arrow-back" data-size="24"></i></button>
+          <div class="appbar-title" id="searchTitle">Buscar producto</div>
+          <button class="appbar-btn" id="searchScan" aria-label="Escanear"><i class="ion" data-ion="barcode-outline" data-size="24"></i></button>
+        </div>
+        <div class="search-bar">
+          <div class="field">
+            <div class="input-box">
+              <i class="ion left-icon" data-ion="search-outline" data-size="20"></i>
+              <input type="search" id="searchInput" placeholder="Nombre, código o código de barras" autocapitalize="off" />
+            </div>
+          </div>
+        </div>
+        <div class="content">
+          <div class="list" id="searchList"></div>
+        </div>
+      </section>
+
+      <!-- ===== DETALLE (ProductDetailScreen) ===== -->
+      <section class="screen" id="detailScreen">
+        <div class="appbar">
+          <button class="appbar-btn" data-back aria-label="Regresar"><i class="ion" data-ion="arrow-back" data-size="24"></i></button>
+          <div class="appbar-title">Detalle del producto</div>
+          <button class="appbar-btn" id="detailRefresh" aria-label="Actualizar"><i class="ion" data-ion="refresh-outline" data-size="22"></i></button>
+        </div>
+        <div class="content">
+          <div class="hero">
+            <div class="product-icon-wrap"><i class="ion" data-ion="cube-outline" data-size="42"></i></div>
+            <div class="detail-name" id="detailName"></div>
+            <div class="detail-sku" id="detailSku"></div>
+            <div class="barcode-tag hidden" id="detailBarcode"><i class="ion" data-ion="barcode-outline" data-size="14"></i><span></span></div>
+            <div class="stock-badge" id="stockBadge">
+              <div class="stock-num" id="stockNum">0</div>
+              <div class="stock-label" id="stockLabel">unidades</div>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-title">Información del producto</div>
+            <div id="detailRows"></div>
+          </div>
+          <div class="actions">
+            <button class="btn" id="detailEntry"><i class="ion" data-ion="arrow-down-circle-outline" data-size="20"></i>Registrar Entrada</button>
+            <button class="btn danger mt" id="detailExit"><i class="ion" data-ion="arrow-up-circle-outline" data-size="20"></i>Registrar Salida</button>
+            <button class="btn outline mt" id="detailHistory">Ver historial</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== REGISTRAR MOVIMIENTO (RegisterMovementScreen) ===== -->
+      <section class="screen" id="movementScreen">
+        <div class="appbar">
+          <button class="appbar-btn" data-back aria-label="Regresar"><i class="ion" data-ion="arrow-back" data-size="24"></i></button>
+          <div class="appbar-title" id="movementTitle">Registrar Entrada</div>
+        </div>
+        <div class="content">
+          <form class="pad pad-bottom" id="movementForm" novalidate>
+            <div class="type-row">
+              <button type="button" class="type-btn entrada" data-type="entrada"><i class="ion" data-ion="arrow-down-circle" data-size="22"></i>Entrada</button>
+              <button type="button" class="type-btn salida" data-type="salida"><i class="ion" data-ion="arrow-up-circle" data-size="22"></i>Salida</button>
+            </div>
+            <div id="movementProduct"></div>
+            <div class="field">
+              <label class="field-label" for="mQty">Cantidad *</label>
+              <div class="input-box" id="mQtyBox">
+                <i class="ion left-icon" data-ion="layers-outline" data-size="20"></i>
+                <input type="number" inputmode="decimal" min="0" id="mQty" placeholder="0" />
+              </div>
+              <p class="error-text" id="mQtyError"></p>
+            </div>
+            <div class="group-label">Ubicación (opcional)</div>
+            <div class="location-row">
+              <div class="field">
+                <label class="field-label" for="mAisle">Pasillo</label>
+                <div class="input-box"><input type="text" id="mAisle" placeholder="A1" autocapitalize="characters" /></div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="mShelf">Anaquel</label>
+                <div class="input-box"><input type="text" id="mShelf" placeholder="01" /></div>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="mNotes">Notas (opcional)</label>
+              <div class="input-box">
+                <i class="ion left-icon" data-ion="document-text-outline" data-size="20"></i>
+                <input type="text" id="mNotes" placeholder="Descripción del movimiento..." />
+              </div>
+            </div>
+            <button type="submit" class="btn mt" id="movementSubmit">Registrar Entrada</button>
+            <button type="button" class="btn outline mt" data-back>Cancelar</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===== ALERTAS (AlertsScreen) ===== -->
+      <section class="screen" id="alertsScreen">
+        <div class="appbar">
+          <button class="appbar-btn" data-back aria-label="Regresar"><i class="ion" data-ion="arrow-back" data-size="24"></i></button>
+          <div class="appbar-title">Alertas de Stock</div>
+          <button class="appbar-btn" id="alertsRefresh" aria-label="Actualizar"><i class="ion" data-ion="refresh-outline" data-size="22"></i></button>
+        </div>
+        <div class="content"><div class="list top" id="alertsList"></div></div>
+      </section>
+
+      <!-- ===== HISTORIAL (HistoryScreen) ===== -->
+      <section class="screen" id="historyScreen">
+        <div class="appbar">
+          <button class="appbar-btn" data-back aria-label="Regresar"><i class="ion" data-ion="arrow-back" data-size="24"></i></button>
+          <div class="appbar-title" id="historyTitle">Historial de Movimientos</div>
+          <button class="appbar-btn" id="historyRefresh" aria-label="Actualizar"><i class="ion" data-ion="refresh-outline" data-size="22"></i></button>
+        </div>
+        <div class="content"><div class="list top" id="historyList"></div></div>
+      </section>
+
+    </div>
+
+    <div class="toast" id="toast"><i class="ion" id="toastIcon"></i><span class="toast-text" id="toastText"></span></div>
+
+    <div class="loader" id="loader">
+      <div class="loader-box"><div class="spinner"></div><div class="loader-text" id="loaderText">Cargando...</div></div>
+    </div>
+
+    <!-- Servidor de la API -->
+    <div class="modal" id="serverModal">
+      <form class="modal-box" id="serverForm" novalidate>
+        <div class="modal-title">Servidor de la API</div>
+        <p class="modal-text">URL base terminada en <b>/api/v1</b>. Backend de prueba en tu PC: <b>http://IP-DE-TU-PC:3000/api/v1</b></p>
+        <div class="field">
+          <div class="input-box">
+            <i class="ion left-icon" data-ion="server-outline" data-size="20"></i>
+            <input type="url" id="serverInput" autocapitalize="off" autocomplete="off" />
+          </div>
+          <p class="error-text" id="serverError"></p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn secondary sm" id="serverReset">Predeterminado</button>
+          <button type="submit" class="btn sm">Guardar</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Confirmación -->
+    <div class="modal" id="confirmModal">
+      <div class="modal-box">
+        <div class="modal-title" id="confirmTitle"></div>
+        <p class="modal-text" id="confirmText"></p>
+        <div class="modal-actions">
+          <button class="btn secondary sm" id="confirmCancel">Cancelar</button>
+          <button class="btn danger sm" id="confirmOk">Aceptar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/bridge.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
