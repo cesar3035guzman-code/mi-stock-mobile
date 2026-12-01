@@ -66,17 +66,6 @@ object SessionStore {
     }
 
     /** Debug: sesión de prueba contra el backend simulado (mock-server) desde el emulador. */
-    fun saveDebug(context: Context) {
-        preferences(context).edit()
-            .putString(KEY_TOKEN, "debug-token")
-            .putString(KEY_API_URL, "http://10.0.2.2:3000/api/v1")
-            .putString(KEY_BRANCH_ID, "s00000000000000000000001")
-            .putString(KEY_BRANCH_NAME, "Sucursal Centro (debug)")
-            .putString(KEY_USER_NAME, "Operario de prueba")
-            .putLong(KEY_SYNCED_AT, System.currentTimeMillis())
-            .apply()
-        notifyChanged(context)
-    }
 
     fun clear(context: Context) {
         preferences(context).edit()

@@ -41,8 +41,7 @@ APK: `smartwatch/app/build/outputs/apk/debug/app-debug.apk`. No hace falta pasar
 Pasos detallados en [docs/PRUEBAS.md](docs/PRUEBAS.md). Resumen:
 
 1. Desde la raíz del repo: `node mock-server/server.js` → backend simulado en el puerto 3000 (usuario `operario@mistock.com` / `MiPassword123`).
-2. Reloj solo: en un emulador Wear OS con build debug, el botón **Simular sesión (debug)** apunta a `http://10.0.2.2:3000/api/v1` con un token que solo acepta el mock.
-3. Con teléfono: la app de `mobile/` instalada con `npx expo run:android`, reloj emparejado, iniciar sesión y elegir sucursal en el teléfono; el reloj muestra usuario y sucursal.
+2. La app de `mobile/` instalada en el teléfono (`gradlew installDebug`), reloj emparejado, iniciar sesión y elegir sucursal en el teléfono; el reloj muestra usuario y sucursal. La sesión llega sola: al abrir la app del reloj y cada vez que el teléfono inicia sesión o cambia de sucursal.
 
 ## Pendiente con el backend real
 

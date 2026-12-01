@@ -61,8 +61,6 @@ for (const p of productos) {
 const movimientos = [];
 const notificaciones = [];
 const tokens = new Map(); // token -> usuario_id
-// Token fijo que usa el botón "Simular sesión (debug)" del reloj. Solo existe en este mock.
-tokens.set('debug-token', 'u00000000000000000000001');
 const idempotencia = new Map(); // Idempotency-Key -> respuesta ya enviada
 
 // ------------------------------------------------------------- helpers ---

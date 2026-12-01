@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
-import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import androidx.activity.ComponentActivity
@@ -30,14 +29,6 @@ class MainActivity : ComponentActivity() {
             startActivity(Intent(this, ProductsActivity::class.java).putExtra(ProductsActivity.EXTRA_PICK_FOR_MOVEMENT, true))
         }
         findViewById<Button>(R.id.hardwareButton).setOnClickListener { open(HardwareActivity::class.java) }
-        findViewById<Button>(R.id.syncButton).setOnClickListener { pull() }
-
-        // Solo debug: sesión de prueba contra mock-server desde el emulador (10.0.2.2:3000).
-        val debugButton = findViewById<Button>(R.id.debugSessionButton)
-        if (BuildConfig.DEBUG) {
-            debugButton.visibility = View.VISIBLE
-            debugButton.setOnClickListener { SessionStore.saveDebug(this) }
-        }
 
         ContextCompat.registerReceiver(
             this, sessionReceiver, IntentFilter(SessionStore.ACTION_SESSION_CHANGED), ContextCompat.RECEIVER_NOT_EXPORTED,
@@ -55,7 +46,10 @@ class MainActivity : ComponentActivity() {
         super.onDestroy()
     }
 
-    /** Pide al Data Layer la sesión que publicó el teléfono. */
+    /**
+     * Pide al Data Layer la sesión que publicó el teléfono. Se hace solo al abrir la app;
+     * además el teléfono la empuja al iniciar sesión o cambiar de sucursal (WearMessageService).
+     */
     private fun pull() {
         findViewById<TextView>(R.id.updatedAt).text = "Buscando sesión del teléfono…"
         SessionStore.pullFromPhone(this) { _ -> runOnUiThread { if (!isFinishing) render() } }
