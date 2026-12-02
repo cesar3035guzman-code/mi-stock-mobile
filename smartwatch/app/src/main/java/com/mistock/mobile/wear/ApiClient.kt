@@ -24,6 +24,13 @@ object ApiClient {
         .retryOnConnectionFailure(false)
         .build()
 
+    // Las consultas (GET) sí se reintentan: si el servidor cerró una conexión inactiva
+    // (Node lo hace a los 5 s), OkHttp abre otra en vez de fallar con
+    // "unexpected end of stream". Comparte el pool de conexiones con `http`.
+    private val httpRead = http.newBuilder()
+        .retryOnConnectionFailure(true)
+        .build()
+
     data class Result(val body: String, val status: Int)
 
     /** Error HTTP con el código para que la pantalla decida qué hacer. */
@@ -93,7 +100,8 @@ object ApiClient {
             .apply { headers.forEach { (k, v) -> header(k, v) } }
             .build()
 
-        http.newCall(request).execute().use { response ->
+        val client = if (method == "GET") httpRead else http
+        client.newCall(request).execute().use { response ->
             val status = response.code
             val text = response.body?.string().orEmpty()
             if (!response.isSuccessful) {

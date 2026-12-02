@@ -114,6 +114,12 @@ final class AlertNotifier {
                 posted++;
             }
         }
+        // Las que ya se marcaron como leídas en otro lado (reloj o web) se quitan del teléfono;
+        // Galaxy Wearable también las quita del reloj.
+        NotificationManager manager = context.getSystemService(NotificationManager.class);
+        for (String id : notified) {
+            if (!stillUnread.contains(id) && manager != null) manager.cancel(id.hashCode());
+        }
         // Solo se recuerdan las que siguen sin leer; así la lista no crece para siempre.
         prefs.edit().putStringSet(KEY_NOTIFIED, stillUnread).apply();
         return posted;

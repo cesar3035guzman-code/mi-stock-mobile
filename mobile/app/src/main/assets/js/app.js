@@ -225,6 +225,13 @@
     clearLocalSession();
     openModals().forEach((m) => closeModal(m.id));
     hideLoader();
+    // Build debug: vuelve a entrar sola (p. ej. después de reiniciar el mock-server).
+    const demo = Bridge.getConfig().autoLogin;
+    if (demo && demo.email) {
+      go('splashScreen', {}, { reset: true });
+      autoLogin(demo);
+      return;
+    }
     go('loginScreen', {}, { reset: true });
     toast('Tu sesión expiró. Inicia sesión de nuevo.', 'error', 4000);
   });

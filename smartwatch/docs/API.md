@@ -1,6 +1,6 @@
 # Contrato de API del smartwatch
 
-Basado en la *Documentación técnica de las APIs REST del sistema Mi-Stock* (equipo web). El reloj y la app móvil usan **las mismas rutas**; están centralizadas en `mobile/src/constants/api.js` (móvil) y `smartwatch/app/.../ApiRoutes.kt` (reloj).
+Basado en la *Documentación técnica de las APIs REST del sistema Mi-Stock* (equipo web). El reloj y la app móvil usan **las mismas rutas**; están centralizadas en `mobile/app/src/main/assets/js/api.js` (móvil) y `smartwatch/app/.../ApiRoutes.kt` (reloj).
 
 Base: la URL que la app móvil tiene configurada (`EXPO_PUBLIC_API_BASE_URL`) y que envía al reloj. Todas las peticiones llevan `Accept: application/json` y `Authorization: Bearer <token>`.
 

@@ -49,15 +49,7 @@
         <Button android:id="@+id/alertsButton" style="@style/WearButton" android:text="Alertas de stock" />
         <Button android:id="@+id/historyButton" style="@style/WearButton" android:text="Historial" />
         <Button android:id="@+id/movementButton" style="@style/WearButton" android:text="Registrar movimiento" />
-        <Button android:id="@+id/syncButton" style="@style/WearButton" android:backgroundTint="#1E3A5F" android:text="Sincronizar con el teléfono" />
         <Button android:id="@+id/hardwareButton" style="@style/WearButton" android:text="Diagnóstico y conexión" />
-
-        <Button
-            android:id="@+id/debugSessionButton"
-            style="@style/WearButton"
-            android:backgroundTint="#546E7A"
-            android:text="Simular sesión (debug)"
-            android:visibility="gone" />
 
         <TextView
             android:id="@+id/updatedAt"

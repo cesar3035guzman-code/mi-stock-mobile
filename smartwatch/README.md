@@ -1,15 +1,15 @@
 # Mi-Stock Wear OS
 
-App nativa (Kotlin) para relojes Wear OS 3+ (API 30+), compañera de la app móvil Expo. Usa el mismo `applicationId` (`com.mistock.mobile`) para poder hablar con el teléfono por el Wearable Data Layer.
+App nativa (Kotlin) para relojes Wear OS 3+ (API 30+), compañera de la app móvil Android de `mobile/`. Usa el mismo `applicationId` (`com.mistock.mobile`) para poder hablar con el teléfono por el Wearable Data Layer.
 
 ## Cómo se conecta
 
 ```
- Teléfono (Expo/React)                       Reloj (Kotlin)
+ Teléfono (Android)                          Reloj (Kotlin)
  ─────────────────────                       ──────────────
  Login  POST /auth/login ──► token
  Elegir sucursal (GET /sucursales)
- AuthContext ─► modules/mistock-wear ──Data Layer──► WearMessageService
+ app.js ─► NativeBridge ─► WearSync ──Data Layer──► WearMessageService
             (token, sucursal, URL API)  /mistock/v1/session   └► SessionStore (cifrado)
                                                                      │
                      Backend Mi-Stock  ◄───── HTTPS + Bearer ────────┘
@@ -34,15 +34,14 @@ Proyecto Gradle independiente (trae su propio wrapper). Desde `smartwatch/`:
 
 APK: `smartwatch/app/build/outputs/apk/debug/app-debug.apk`. No hace falta pasar la URL de la API: la envía el teléfono. (Opcional, como respaldo: `-PMISTOCK_API_BASE_URL=https://.../api/v1`). Requiere JDK 17+ y el Android SDK (Android Studio crea `local.properties` al abrir la carpeta `smartwatch/`).
 
-**Firma:** el debug se firma con `app/debug.keystore`, el keystore debug público de React Native, el mismo con el que Expo firma la app móvil; si no coinciden, el Data Layer no entrega nada. Para release firma ambas apps con el mismo keystore de producción.
+**Firma:** el debug se firma con `app/debug.keystore`, el keystore debug público de React Native, el mismo con el que se firma la app móvil (`mobile/app/debug.keystore`); si no coinciden, el Data Layer no entrega nada. Para release firma ambas apps con el mismo keystore de producción.
 
 ## Probar
 
 Pasos detallados en [docs/PRUEBAS.md](docs/PRUEBAS.md). Resumen:
 
 1. Desde la raíz del repo: `node mock-server/server.js` → backend simulado en el puerto 3000 (usuario `operario@mistock.com` / `MiPassword123`).
-2. Reloj solo: en un emulador Wear OS con build debug, el botón **Simular sesión (debug)** apunta a `http://10.0.2.2:3000/api/v1` con un token que solo acepta el mock.
-3. Con teléfono: la app de `mobile/` instalada con `npx expo run:android`, reloj emparejado, iniciar sesión y elegir sucursal en el teléfono; el reloj muestra usuario y sucursal.
+2. La app de `mobile/` instalada en el teléfono (`gradlew installDebug`), reloj emparejado, iniciar sesión y elegir sucursal en el teléfono; el reloj muestra usuario y sucursal. La sesión llega sola: al abrir la app del reloj y cada vez que el teléfono inicia sesión o cambia de sucursal.
 
 ## Pendiente con el backend real
 
