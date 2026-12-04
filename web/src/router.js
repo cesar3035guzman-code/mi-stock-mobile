@@ -281,6 +281,17 @@ async function handleApi(req, res, url, port) {
     return sse.addClient(res);
   }
 
+  // ---- Health check público (para Render y monitoreo)
+  if (req.method === 'GET' && route === '/health') {
+    const mongo = await getMongoStatus();
+    return send(res, 200, {
+      ok: true,
+      status: 'ok',
+      mongodb_connected: mongo.connected,
+      db: mongo.db_name,
+    });
+  }
+
   // ---- Info pública de conectividad (para pantalla login y panel de integración móvil)
   if (req.method === 'GET' && route === '/system/info') {
     const ips = getLocalIps();

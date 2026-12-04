@@ -875,7 +875,8 @@ function writeJsonBackupFile(snapshot) {
 
 async function initDb() {
   try {
-    mongoClient = new MongoClient(MONGODB_URI, { serverSelectionTimeoutMS: 3500 });
+    const isLocal = /127\.0\.0\.1|localhost/.test(MONGODB_URI);
+    mongoClient = new MongoClient(MONGODB_URI, { serverSelectionTimeoutMS: isLocal ? 3500 : 15000 });
     await mongoClient.connect();
     await mongoClient.db(MONGODB_DB).command({ ping: 1 });
     mongoDb = mongoClient.db(MONGODB_DB);
