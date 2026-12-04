@@ -3,7 +3,7 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-val configuredApiUrl = providers.gradleProperty("MISTOCK_API_BASE_URL").orElse("").get()
+val configuredApiUrl = providers.gradleProperty("MISTOCK_API_BASE_URL").orElse("https://mi-stock-mobile.onrender.com/api/v1").get()
 
 android {
     namespace = "com.mistock.mobile.wear"

@@ -67,7 +67,7 @@
     get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* privado */ } },
   };
-  const WEB_DEFAULT_API = 'http://localhost:3000/api/v1';
+  const WEB_DEFAULT_API = 'https://mi-stock-mobile.onrender.com/api/v1';
   const webApiUrl = () => (store.get('dev.apiBaseUrl') || WEB_DEFAULT_API).replace(/\/+$/, '');
 
   const webBridge = {

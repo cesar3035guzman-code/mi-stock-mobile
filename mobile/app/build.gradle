@@ -2,7 +2,7 @@ plugins {
     id 'com.android.application'
 }
 
-def apiBaseUrl = (findProperty('MISTOCK_API_BASE_URL') ?: 'https://api.mi-stock.com/api/v1').toString()
+def apiBaseUrl = (findProperty('MISTOCK_API_BASE_URL') ?: 'https://mi-stock-mobile.onrender.com/api/v1').toString()
 
 // Valores locales de cada quien (local.properties no se sube a git):
 //   mistock.debugApiBaseUrl=http://IP-DE-TU-PC:3000/api/v1   URL que usa la build debug
