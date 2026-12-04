@@ -1,0 +1,47 @@
+[
+  {
+    "_id": "c00000000000000000000001",
+    "empresa_id": "e00000000000000000000001",
+    "nombre": "Electrónica",
+    "descripcion": "Periféricos, cables y accesorios electrónicos",
+    "estado": true,
+    "fecha_creacion": "2026-09-05T00:05:28.767Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  },
+  {
+    "_id": "c00000000000000000000002",
+    "empresa_id": "e00000000000000000000001",
+    "nombre": "Papelería",
+    "descripcion": "Artículos de oficina, cuadernos y escritura",
+    "estado": true,
+    "fecha_creacion": "2026-09-05T00:05:28.767Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  },
+  {
+    "_id": "c00000000000000000000003",
+    "empresa_id": "e00000000000000000000001",
+    "nombre": "Cómputo",
+    "descripcion": "Hardware, almacenamiento y redes",
+    "estado": true,
+    "fecha_creacion": "2026-09-10T00:05:28.767Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  },
+  {
+    "_id": "c00000000000000000000004",
+    "empresa_id": "e00000000000000000000001",
+    "nombre": "Ferretería",
+    "descripcion": "Herramientas manuales e insumos técnicos",
+    "estado": true,
+    "fecha_creacion": "2026-09-15T00:05:28.767Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  },
+  {
+    "_id": "c00000000000000000000005",
+    "empresa_id": "e00000000000000000000001",
+    "nombre": "Consumibles",
+    "descripcion": "Etiquetas térmicas, tintas y empaques",
+    "estado": true,
+    "fecha_creacion": "2026-09-25T00:05:28.767Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  }
+]

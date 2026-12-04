@@ -1,0 +1,16 @@
+[
+  {
+    "_id": "sub000000000000000000001",
+    "empresa_id": "e00000000000000000000001",
+    "plan_id": "plan00000000000000000002",
+    "fecha_inicio": "2026-11-14T00:05:28.768Z",
+    "fecha_fin": "2026-12-14T00:05:28.768Z",
+    "estado": "activa",
+    "metodo_pago": "Tarjeta",
+    "precio_contratado": 599,
+    "renovacion_automatica": true,
+    "fecha_ultimo_pago": "2026-11-14T00:05:28.768Z",
+    "fecha_creacion": "2026-11-14T00:05:28.768Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "_id": "prov00000000000000000001",
+    "empresa_id": "e00000000000000000000001",
+    "nombre": "Distribuidora Tecnológica de Occidente",
+    "rfc": "DTO980412KL9",
+    "correo": "ventas@dto-tech.mx",
+    "telefono": "3336124500",
+    "direccion": "Av. Vallarta 2440, Guadalajara, Jal.",
+    "contacto": "Ing. Marcos Delgado",
+    "estado": true,
+    "fecha_creacion": "2026-09-07T00:05:28.767Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  },
+  {
+    "_id": "prov00000000000000000002",
+    "empresa_id": "e00000000000000000000001",
+    "nombre": "Papelera Mayorista Jalisco S.A.",
+    "rfc": "PMJ050920RT4",
+    "correo": "pedidos@papelerajalisco.com",
+    "telefono": "3338109200",
+    "direccion": "Calz. Independencia Sur 890, Guadalajara, Jal.",
+    "contacto": "Lic. Patricia Herrera",
+    "estado": true,
+    "fecha_creacion": "2026-09-13T00:05:28.767Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  },
+  {
+    "_id": "prov00000000000000000003",
+    "empresa_id": "e00000000000000000000001",
+    "nombre": "Suministros Industriales del Bajío",
+    "rfc": "SIB110218MN2",
+    "correo": "atencion@sibajio.mx",
+    "telefono": "3331207788",
+    "direccion": "Periférico Sur 5100, Tlaquepaque, Jal.",
+    "contacto": "Fernando Castañeda",
+    "estado": true,
+    "fecha_creacion": "2026-09-30T00:05:28.767Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  }
+]

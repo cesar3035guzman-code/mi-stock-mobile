@@ -1,0 +1,92 @@
+[
+  {
+    "_id": "perm00000000000000000001",
+    "nombre": "Consultar productos",
+    "codigo": "productos.consultar",
+    "descripcion": "Ver catálogo de productos y existencias",
+    "modulo": "Productos",
+    "accion": "Consultar",
+    "fecha_creacion": "2026-09-05T00:05:28.567Z"
+  },
+  {
+    "_id": "perm00000000000000000002",
+    "nombre": "Gestionar productos",
+    "codigo": "productos.gestionar",
+    "descripcion": "Crear, editar y desactivar productos (Web)",
+    "modulo": "Productos",
+    "accion": "Editar",
+    "fecha_creacion": "2026-09-05T00:05:28.567Z"
+  },
+  {
+    "_id": "perm00000000000000000003",
+    "nombre": "Movimientos de inventario",
+    "codigo": "inventario.movimientos",
+    "descripcion": "Registrar entradas, salidas y ajustes (Web)",
+    "modulo": "Inventario",
+    "accion": "Registrar",
+    "fecha_creacion": "2026-09-05T00:05:28.567Z"
+  },
+  {
+    "_id": "perm00000000000000000004",
+    "nombre": "Transferencias entre sucursales",
+    "codigo": "inventario.transferencias",
+    "descripcion": "Crear, enviar y recibir transferencias (Web)",
+    "modulo": "Inventario",
+    "accion": "Transferir",
+    "fecha_creacion": "2026-09-05T00:05:28.567Z"
+  },
+  {
+    "_id": "perm00000000000000000005",
+    "nombre": "Conteos físicos",
+    "codigo": "inventario.conteos",
+    "descripcion": "Ejecutar auditorías físicas de inventario (Web)",
+    "modulo": "Inventario",
+    "accion": "Auditar",
+    "fecha_creacion": "2026-09-05T00:05:28.567Z"
+  },
+  {
+    "_id": "perm00000000000000000006",
+    "nombre": "Gestionar compras",
+    "codigo": "compras.gestionar",
+    "descripcion": "Crear y recibir órdenes de compra (Web)",
+    "modulo": "Compras",
+    "accion": "Registrar",
+    "fecha_creacion": "2026-09-05T00:05:28.567Z"
+  },
+  {
+    "_id": "perm00000000000000000007",
+    "nombre": "Gestionar ventas",
+    "codigo": "ventas.gestionar",
+    "descripcion": "Registrar ventas, tickets y devoluciones (Web)",
+    "modulo": "Ventas",
+    "accion": "Registrar",
+    "fecha_creacion": "2026-09-05T00:05:28.567Z"
+  },
+  {
+    "_id": "perm00000000000000000008",
+    "nombre": "Reportes y exportación",
+    "codigo": "reportes.consultar",
+    "descripcion": "Consultar y exportar reportes ejecutivos",
+    "modulo": "Reportes",
+    "accion": "Consultar",
+    "fecha_creacion": "2026-09-05T00:05:28.567Z"
+  },
+  {
+    "_id": "perm00000000000000000009",
+    "nombre": "Administrar usuarios y roles",
+    "codigo": "usuarios.administrar",
+    "descripcion": "Crear cuentas, asignar roles y cerrar sesiones",
+    "modulo": "Usuarios",
+    "accion": "Administrar",
+    "fecha_creacion": "2026-09-05T00:05:28.567Z"
+  },
+  {
+    "_id": "perm00000000000000000010",
+    "nombre": "MongoDB, Auditoría y SaaS",
+    "codigo": "sistema.configurar",
+    "descripcion": "Respaldos MongoDB, bitácora y configuración SaaS",
+    "modulo": "Configuración",
+    "accion": "Administrar",
+    "fecha_creacion": "2026-09-05T00:05:28.567Z"
+  }
+]

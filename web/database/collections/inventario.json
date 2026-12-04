@@ -1,0 +1,482 @@
+[
+  {
+    "_id": "inv_0001_0001",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000001",
+    "producto_id": "p00000000000000000000001",
+    "existencia": 12,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo A1 · Estante 01",
+    "fecha_actualizacion": "2026-12-04T00:16:46.802Z"
+  },
+  {
+    "_id": "inv_0001_0002",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000002",
+    "producto_id": "p00000000000000000000001",
+    "existencia": 30,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo B1 · Estante 01",
+    "fecha_actualizacion": "2026-12-03T22:05:28.767Z"
+  },
+  {
+    "_id": "inv_0001_0003",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000003",
+    "producto_id": "p00000000000000000000001",
+    "existencia": 9,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo C1 · Estante 01",
+    "fecha_actualizacion": "2026-12-03T21:05:28.767Z"
+  },
+  {
+    "_id": "inv_0001_0004",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000004",
+    "producto_id": "p00000000000000000000001",
+    "existencia": 65,
+    "cantidad_reservada": 4,
+    "ubicacion": "Pasillo D1 · Estante 01",
+    "fecha_actualizacion": "2026-12-03T20:05:28.767Z"
+  },
+  {
+    "_id": "inv_0002_0001",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000001",
+    "producto_id": "p00000000000000000000002",
+    "existencia": 3,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo A2 · Estante 02",
+    "fecha_actualizacion": "2026-12-03T22:05:28.767Z"
+  },
+  {
+    "_id": "inv_0002_0002",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000002",
+    "producto_id": "p00000000000000000000002",
+    "existencia": 15,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo B2 · Estante 02",
+    "fecha_actualizacion": "2026-12-03T21:05:28.767Z"
+  },
+  {
+    "_id": "inv_0002_0003",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000003",
+    "producto_id": "p00000000000000000000002",
+    "existencia": 11,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo C2 · Estante 02",
+    "fecha_actualizacion": "2026-12-03T20:05:28.767Z"
+  },
+  {
+    "_id": "inv_0002_0004",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000004",
+    "producto_id": "p00000000000000000000002",
+    "existencia": 48,
+    "cantidad_reservada": 4,
+    "ubicacion": "Pasillo D2 · Estante 02",
+    "fecha_actualizacion": "2026-12-03T19:05:28.767Z"
+  },
+  {
+    "_id": "inv_0003_0001",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000001",
+    "producto_id": "p00000000000000000000003",
+    "existencia": 25,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo A3 · Estante 03",
+    "fecha_actualizacion": "2026-12-03T21:05:28.767Z"
+  },
+  {
+    "_id": "inv_0003_0002",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000002",
+    "producto_id": "p00000000000000000000003",
+    "existencia": 4,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo B3 · Estante 03",
+    "fecha_actualizacion": "2026-12-03T20:05:28.767Z"
+  },
+  {
+    "_id": "inv_0003_0003",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000003",
+    "producto_id": "p00000000000000000000003",
+    "existencia": 18,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo C3 · Estante 03",
+    "fecha_actualizacion": "2026-12-03T19:05:28.767Z"
+  },
+  {
+    "_id": "inv_0003_0004",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000004",
+    "producto_id": "p00000000000000000000003",
+    "existencia": 90,
+    "cantidad_reservada": 4,
+    "ubicacion": "Pasillo D3 · Estante 03",
+    "fecha_actualizacion": "2026-12-03T18:05:28.767Z"
+  },
+  {
+    "_id": "inv_0004_0001",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000001",
+    "producto_id": "p00000000000000000000004",
+    "existencia": 40,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo A1 · Estante 04",
+    "fecha_actualizacion": "2026-12-03T20:05:28.767Z"
+  },
+  {
+    "_id": "inv_0004_0002",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000002",
+    "producto_id": "p00000000000000000000004",
+    "existencia": 18,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo B1 · Estante 04",
+    "fecha_actualizacion": "2026-12-03T19:05:28.767Z"
+  },
+  {
+    "_id": "inv_0004_0003",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000003",
+    "producto_id": "p00000000000000000000004",
+    "existencia": 22,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo C1 · Estante 04",
+    "fecha_actualizacion": "2026-12-03T18:05:28.767Z"
+  },
+  {
+    "_id": "inv_0004_0004",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000004",
+    "producto_id": "p00000000000000000000004",
+    "existencia": 120,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo D1 · Estante 04",
+    "fecha_actualizacion": "2026-12-03T17:05:28.767Z"
+  },
+  {
+    "_id": "inv_0005_0001",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000001",
+    "producto_id": "p00000000000000000000005",
+    "existencia": 6,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo A2 · Estante 05",
+    "fecha_actualizacion": "2026-12-03T19:05:28.767Z"
+  },
+  {
+    "_id": "inv_0005_0002",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000002",
+    "producto_id": "p00000000000000000000005",
+    "existencia": 22,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo B2 · Estante 05",
+    "fecha_actualizacion": "2026-12-03T18:05:28.767Z"
+  },
+  {
+    "_id": "inv_0005_0003",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000003",
+    "producto_id": "p00000000000000000000005",
+    "existencia": 14,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo C2 · Estante 05",
+    "fecha_actualizacion": "2026-12-03T17:05:28.767Z"
+  },
+  {
+    "_id": "inv_0005_0004",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000004",
+    "producto_id": "p00000000000000000000005",
+    "existencia": 75,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo D2 · Estante 05",
+    "fecha_actualizacion": "2026-12-03T16:05:28.767Z"
+  },
+  {
+    "_id": "inv_0006_0001",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000001",
+    "producto_id": "p00000000000000000000006",
+    "existencia": 8,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo A3 · Estante 06",
+    "fecha_actualizacion": "2026-12-03T18:05:28.767Z"
+  },
+  {
+    "_id": "inv_0006_0002",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000002",
+    "producto_id": "p00000000000000000000006",
+    "existencia": 12,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo B3 · Estante 06",
+    "fecha_actualizacion": "2026-12-03T17:05:28.767Z"
+  },
+  {
+    "_id": "inv_0006_0003",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000003",
+    "producto_id": "p00000000000000000000006",
+    "existencia": 3,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo C3 · Estante 06",
+    "fecha_actualizacion": "2026-12-03T16:05:28.767Z"
+  },
+  {
+    "_id": "inv_0006_0004",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000004",
+    "producto_id": "p00000000000000000000006",
+    "existencia": 35,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo D3 · Estante 06",
+    "fecha_actualizacion": "2026-12-03T15:05:28.767Z"
+  },
+  {
+    "_id": "inv_0007_0001",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000001",
+    "producto_id": "p00000000000000000000007",
+    "existencia": 5,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo A1 · Estante 07",
+    "fecha_actualizacion": "2026-12-03T17:05:28.767Z"
+  },
+  {
+    "_id": "inv_0007_0002",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000002",
+    "producto_id": "p00000000000000000000007",
+    "existencia": 7,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo B1 · Estante 07",
+    "fecha_actualizacion": "2026-12-03T16:05:28.767Z"
+  },
+  {
+    "_id": "inv_0007_0003",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000003",
+    "producto_id": "p00000000000000000000007",
+    "existencia": 2,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo C1 · Estante 07",
+    "fecha_actualizacion": "2026-12-03T15:05:28.767Z"
+  },
+  {
+    "_id": "inv_0007_0004",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000004",
+    "producto_id": "p00000000000000000000007",
+    "existencia": 24,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo D1 · Estante 07",
+    "fecha_actualizacion": "2026-12-03T14:05:28.767Z"
+  },
+  {
+    "_id": "inv_0008_0001",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000001",
+    "producto_id": "p00000000000000000000008",
+    "existencia": 16,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo A2 · Estante 08",
+    "fecha_actualizacion": "2026-12-03T16:05:28.767Z"
+  },
+  {
+    "_id": "inv_0008_0002",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000002",
+    "producto_id": "p00000000000000000000008",
+    "existencia": 9,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo B2 · Estante 08",
+    "fecha_actualizacion": "2026-12-03T15:05:28.767Z"
+  },
+  {
+    "_id": "inv_0008_0003",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000003",
+    "producto_id": "p00000000000000000000008",
+    "existencia": 20,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo C2 · Estante 08",
+    "fecha_actualizacion": "2026-12-03T14:05:28.767Z"
+  },
+  {
+    "_id": "inv_0008_0004",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000004",
+    "producto_id": "p00000000000000000000008",
+    "existencia": 110,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo D2 · Estante 08",
+    "fecha_actualizacion": "2026-12-03T13:05:28.767Z"
+  },
+  {
+    "_id": "inv_0009_0001",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000001",
+    "producto_id": "p00000000000000000000009",
+    "existencia": 9,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo A3 · Estante 09",
+    "fecha_actualizacion": "2026-12-03T15:05:28.767Z"
+  },
+  {
+    "_id": "inv_0009_0002",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000002",
+    "producto_id": "p00000000000000000000009",
+    "existencia": 11,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo B3 · Estante 09",
+    "fecha_actualizacion": "2026-12-03T14:05:28.767Z"
+  },
+  {
+    "_id": "inv_0009_0003",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000003",
+    "producto_id": "p00000000000000000000009",
+    "existencia": 8,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo C3 · Estante 09",
+    "fecha_actualizacion": "2026-12-03T13:05:28.767Z"
+  },
+  {
+    "_id": "inv_0009_0004",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000004",
+    "producto_id": "p00000000000000000000009",
+    "existencia": 40,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo D3 · Estante 09",
+    "fecha_actualizacion": "2026-12-03T12:05:28.767Z"
+  },
+  {
+    "_id": "inv_0010_0001",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000001",
+    "producto_id": "p00000000000000000000010",
+    "existencia": 24,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo A1 · Estante 10",
+    "fecha_actualizacion": "2026-12-03T14:05:28.767Z"
+  },
+  {
+    "_id": "inv_0010_0002",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000002",
+    "producto_id": "p00000000000000000000010",
+    "existencia": 30,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo B1 · Estante 10",
+    "fecha_actualizacion": "2026-12-03T13:05:28.767Z"
+  },
+  {
+    "_id": "inv_0010_0003",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000003",
+    "producto_id": "p00000000000000000000010",
+    "existencia": 12,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo C1 · Estante 10",
+    "fecha_actualizacion": "2026-12-03T12:05:28.767Z"
+  },
+  {
+    "_id": "inv_0010_0004",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000004",
+    "producto_id": "p00000000000000000000010",
+    "existencia": 150,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo D1 · Estante 10",
+    "fecha_actualizacion": "2026-12-03T11:05:28.767Z"
+  },
+  {
+    "_id": "inv_0011_0001",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000001",
+    "producto_id": "p00000000000000000000011",
+    "existencia": 6,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo A2 · Estante 11",
+    "fecha_actualizacion": "2026-12-03T13:05:28.767Z"
+  },
+  {
+    "_id": "inv_0011_0002",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000002",
+    "producto_id": "p00000000000000000000011",
+    "existencia": 5,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo B2 · Estante 11",
+    "fecha_actualizacion": "2026-12-03T12:05:28.767Z"
+  },
+  {
+    "_id": "inv_0011_0003",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000003",
+    "producto_id": "p00000000000000000000011",
+    "existencia": 4,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo C2 · Estante 11",
+    "fecha_actualizacion": "2026-12-03T11:05:28.767Z"
+  },
+  {
+    "_id": "inv_0011_0004",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000004",
+    "producto_id": "p00000000000000000000011",
+    "existencia": 18,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo D2 · Estante 11",
+    "fecha_actualizacion": "2026-12-03T10:05:28.767Z"
+  },
+  {
+    "_id": "inv_0012_0001",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000001",
+    "producto_id": "p00000000000000000000012",
+    "existencia": 38,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo A3 · Estante 12",
+    "fecha_actualizacion": "2026-12-03T12:05:28.767Z"
+  },
+  {
+    "_id": "inv_0012_0002",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000002",
+    "producto_id": "p00000000000000000000012",
+    "existencia": 42,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo B3 · Estante 12",
+    "fecha_actualizacion": "2026-12-03T11:05:28.767Z"
+  },
+  {
+    "_id": "inv_0012_0003",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000003",
+    "producto_id": "p00000000000000000000012",
+    "existencia": 19,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo C3 · Estante 12",
+    "fecha_actualizacion": "2026-12-03T10:05:28.767Z"
+  },
+  {
+    "_id": "inv_0012_0004",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000004",
+    "producto_id": "p00000000000000000000012",
+    "existencia": 180,
+    "cantidad_reservada": 0,
+    "ubicacion": "Pasillo D3 · Estante 12",
+    "fecha_actualizacion": "2026-12-03T09:05:28.767Z"
+  }
+]

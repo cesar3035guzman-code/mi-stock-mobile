@@ -1,0 +1,14 @@
+[
+  {
+    "_id": "e00000000000000000000001",
+    "nombre": "Comercializadora del Centro",
+    "razon_social": "Comercializadora del Centro S.A. de C.V.",
+    "rfc": "CDC123456ABC",
+    "correo": "contacto@comercializadora.com",
+    "telefono": "3312345678",
+    "direccion": "Av. Juárez 123, Zona Centro, Guadalajara, Jalisco, México",
+    "estado": true,
+    "fecha_creacion": "2026-09-05T00:05:28.567Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  }
+]

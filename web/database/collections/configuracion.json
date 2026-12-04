@@ -1,0 +1,18 @@
+[
+  {
+    "_id": "cfg000000000000000000001",
+    "empresa_id": "e00000000000000000000001",
+    "nombre_comercial": "Mi-Stock · Comercializadora del Centro",
+    "logo": "/assets/logo.svg",
+    "moneda": "MXN",
+    "iva_porcentaje": 16,
+    "zona_horaria": "America/Mexico_City",
+    "alertas_stock_bajo": true,
+    "notificaciones_activas": true,
+    "formato_fecha": "DD/MM/YYYY",
+    "permitir_stock_negativo": false,
+    "solo_lectura_movil": false,
+    "fecha_creacion": "2026-09-05T00:05:28.768Z",
+    "fecha_actualizacion": "2026-12-04T00:16:46.740Z"
+  }
+]

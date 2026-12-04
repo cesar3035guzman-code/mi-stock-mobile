@@ -1,0 +1,160 @@
+[
+  {
+    "_id": "eab9a813afb80a893b0d1502",
+    "empresa_id": "e00000000000000000000001",
+    "usuario_id": "u00000000000000000000002",
+    "usuario_nombre": "Giovanny Ramírez Huerta",
+    "modulo": "Base de Datos",
+    "accion": "Conexión MongoDB",
+    "descripcion": "Inicializó base de datos NoSQL mi_stock con índices únicos (sku, barcode, email, folio)",
+    "registro_id": null,
+    "datos_anteriores": null,
+    "datos_nuevos": {
+      "database": "mi_stock"
+    },
+    "direccion_ip": "127.0.0.1",
+    "fecha": "2026-12-03T23:05:28.768Z"
+  },
+  {
+    "_id": "ac66ce4e7eaaee425c2297e3",
+    "empresa_id": "e00000000000000000000001",
+    "usuario_id": "u00000000000000000000004",
+    "usuario_nombre": "Ana Torres Vega",
+    "modulo": "Transferencias",
+    "accion": "Enviar",
+    "descripcion": "Despachó transferencia TRF-0002 desde Bodega Central hacia Sucursal Norte",
+    "registro_id": "trf00000000000000000002",
+    "datos_anteriores": {
+      "estado": "pendiente"
+    },
+    "datos_nuevos": {
+      "estado": "enviada"
+    },
+    "direccion_ip": "192.168.1.15",
+    "fecha": "2026-12-03T20:05:28.768Z"
+  },
+  {
+    "_id": "40ecd9c9d8eded38eec162ff",
+    "empresa_id": "e00000000000000000000001",
+    "usuario_id": "u00000000000000000000002",
+    "usuario_nombre": "Giovanny Ramírez Huerta",
+    "modulo": "Compras",
+    "accion": "Recibir",
+    "descripcion": "Recibió orden OC-0001 por $27,100.00 MXN en Bodega Central",
+    "registro_id": "comp00000000000000000001",
+    "datos_anteriores": {
+      "estado": "pendiente"
+    },
+    "datos_nuevos": {
+      "estado": "recibida"
+    },
+    "direccion_ip": "127.0.0.1",
+    "fecha": "2026-12-03T12:05:28.768Z"
+  },
+  {
+    "_id": "9e3ae6118d83ea2d8ccb0e16",
+    "empresa_id": "e00000000000000000000001",
+    "usuario_id": "u00000000000000000000001",
+    "usuario_nombre": "Juan Pérez López",
+    "modulo": "Autenticación",
+    "accion": "Inicio de sesión",
+    "descripcion": "Acceso desde App Móvil Android",
+    "registro_id": "69b7486f9b2ad428949cd361",
+    "datos_anteriores": null,
+    "datos_nuevos": null,
+    "direccion_ip": "127.0.0.1",
+    "fecha": "2026-12-04T00:06:20.153Z"
+  },
+  {
+    "_id": "61f8bfb98a083296ecf99bfc",
+    "empresa_id": "e00000000000000000000001",
+    "usuario_id": "u00000000000000000000002",
+    "usuario_nombre": "Giovanny Ramírez Huerta",
+    "modulo": "Autenticación",
+    "accion": "Inicio de sesión",
+    "descripcion": "Acceso desde Navegador Web",
+    "registro_id": "db8c3f49ff9db33df0eb7da0",
+    "datos_anteriores": null,
+    "datos_nuevos": null,
+    "direccion_ip": "127.0.0.1",
+    "fecha": "2026-12-04T00:06:20.229Z"
+  },
+  {
+    "_id": "c05425b707081f2e36ac73f7",
+    "empresa_id": "e00000000000000000000001",
+    "usuario_id": "u00000000000000000000002",
+    "usuario_nombre": "Giovanny Ramírez Huerta",
+    "modulo": "Autenticación",
+    "accion": "Inicio de sesión",
+    "descripcion": "Acceso desde Navegador Web",
+    "registro_id": "597774ccdb34c24933e215f6",
+    "datos_anteriores": null,
+    "datos_nuevos": null,
+    "direccion_ip": "127.0.0.1",
+    "fecha": "2026-12-04T00:16:46.726Z"
+  },
+  {
+    "_id": "fecce6fa969073cf3cd77bd7",
+    "empresa_id": "e00000000000000000000001",
+    "usuario_id": "u00000000000000000000002",
+    "usuario_nombre": "Giovanny Ramírez Huerta",
+    "modulo": "Configuración",
+    "accion": "Editar",
+    "descripcion": "Actualizó preferencias generales del sistema",
+    "registro_id": null,
+    "datos_anteriores": null,
+    "datos_nuevos": null,
+    "direccion_ip": "127.0.0.1",
+    "fecha": "2026-12-04T00:16:46.740Z"
+  },
+  {
+    "_id": "8e6a3dbd56ddde13ed9bcf0c",
+    "empresa_id": "e00000000000000000000001",
+    "usuario_id": "u00000000000000000000001",
+    "usuario_nombre": "Juan Pérez López",
+    "modulo": "Autenticación",
+    "accion": "Inicio de sesión",
+    "descripcion": "Acceso desde App Móvil Android",
+    "registro_id": "24f22f5ee2cd430e1e42da19",
+    "datos_anteriores": null,
+    "datos_nuevos": null,
+    "direccion_ip": "127.0.0.1",
+    "fecha": "2026-12-04T00:16:46.791Z"
+  },
+  {
+    "_id": "ceac217ca200f5c4aab9de61",
+    "empresa_id": "e00000000000000000000001",
+    "usuario_id": "u00000000000000000000001",
+    "usuario_nombre": "Juan Pérez López",
+    "modulo": "Inventario",
+    "accion": "Entrada (App Móvil)",
+    "descripcion": "Ingresó 1 u. de Teclado inalámbrico en Sucursal Centro",
+    "registro_id": "p00000000000000000000001",
+    "datos_anteriores": {
+      "existencia": 12
+    },
+    "datos_nuevos": {
+      "existencia": 13
+    },
+    "direccion_ip": "127.0.0.1",
+    "fecha": "2026-12-04T00:16:46.798Z"
+  },
+  {
+    "_id": "7ef306763c5ca1e94ecb6cce",
+    "empresa_id": "e00000000000000000000001",
+    "usuario_id": "u00000000000000000000001",
+    "usuario_nombre": "Juan Pérez López",
+    "modulo": "Inventario",
+    "accion": "Salida (Smartwatch)",
+    "descripcion": "Retiró 1 u. de Teclado inalámbrico en Sucursal Centro",
+    "registro_id": "p00000000000000000000001",
+    "datos_anteriores": {
+      "existencia": 13
+    },
+    "datos_nuevos": {
+      "existencia": 12
+    },
+    "direccion_ip": "127.0.0.1",
+    "fecha": "2026-12-04T00:16:46.802Z"
+  }
+]

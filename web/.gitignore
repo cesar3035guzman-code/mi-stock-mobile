@@ -1,0 +1,17 @@
+# Dependencias y compilación
+node_modules/
+dist/
+
+# Variables de entorno y credenciales locales
+.env
+.env.local
+
+# Datos y respaldos locales
+data/
+*.log
+
+# Sistema operativo / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

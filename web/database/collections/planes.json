@@ -1,0 +1,64 @@
+[
+  {
+    "_id": "plan00000000000000000001",
+    "nombre": "Plan Básico",
+    "descripcion": "Ideal para comercios con una sola sucursal.",
+    "precio": 199,
+    "moneda": "MXN",
+    "periodo": "mensual",
+    "limite_usuarios": 3,
+    "limite_sucursales": 1,
+    "limite_productos": 500,
+    "funcionalidades": [
+      "Gestión de productos",
+      "Control de inventario",
+      "Alertas de stock bajo",
+      "Reportes básicos"
+    ],
+    "estado": true,
+    "fecha_creacion": "2026-08-06T00:05:28.768Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  },
+  {
+    "_id": "plan00000000000000000002",
+    "nombre": "Plan Profesional Multi-Sucursal",
+    "descripcion": "Plataforma Web principal conectada a MongoDB + App Móvil Android y Smartwatch Wear OS de consulta.",
+    "precio": 599,
+    "moneda": "MXN",
+    "periodo": "mensual",
+    "limite_usuarios": 25,
+    "limite_sucursales": 20,
+    "limite_productos": 5000,
+    "funcionalidades": [
+      "Sucursales interconectadas en MongoDB",
+      "Transferencias entre sucursales",
+      "App Móvil + Wear OS en tiempo real",
+      "Compras, Ventas y Tickets",
+      "Respaldos MongoDB JSON desde el panel",
+      "Auditoría y exportación CSV"
+    ],
+    "estado": true,
+    "fecha_creacion": "2026-08-06T00:05:28.768Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  },
+  {
+    "_id": "plan00000000000000000003",
+    "nombre": "Plan Empresarial SaaS",
+    "descripcion": "Operación ilimitada con MongoDB Atlas dedicado y SLA prioritario.",
+    "precio": 1499,
+    "moneda": "MXN",
+    "periodo": "mensual",
+    "limite_usuarios": 200,
+    "limite_sucursales": 100,
+    "limite_productos": 50000,
+    "funcionalidades": [
+      "Sucursales y usuarios ilimitados",
+      "Sincronización SSE en vivo",
+      "Respaldos automáticos en la nube",
+      "Soporte dedicado 24/7"
+    ],
+    "estado": true,
+    "fecha_creacion": "2026-08-06T00:05:28.768Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  }
+]

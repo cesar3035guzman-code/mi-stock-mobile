@@ -1,0 +1,60 @@
+[
+  {
+    "_id": "comp00000000000000000001",
+    "folio": "OC-0001",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000004",
+    "proveedor_id": "prov00000000000000000001",
+    "usuario_id": "u00000000000000000000002",
+    "productos": [
+      {
+        "producto_id": "p00000000000000000000006",
+        "nombre": "SSD NVMe 1 TB",
+        "cantidad": 20,
+        "costo_unitario": 980,
+        "subtotal": 19600
+      },
+      {
+        "producto_id": "p00000000000000000000001",
+        "nombre": "Teclado inalámbrico",
+        "cantidad": 25,
+        "costo_unitario": 300,
+        "subtotal": 7500
+      }
+    ],
+    "total": 27100,
+    "estado": "recibida",
+    "observaciones": "Abastecimiento trimestral de cómputo en Bodega Central",
+    "fecha_compra": "2026-12-01T00:05:28.768Z",
+    "fecha_creacion": "2026-12-01T00:05:28.768Z"
+  },
+  {
+    "_id": "comp00000000000000000002",
+    "folio": "OC-0002",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000002",
+    "proveedor_id": "prov00000000000000000002",
+    "usuario_id": "u00000000000000000000003",
+    "productos": [
+      {
+        "producto_id": "p00000000000000000000004",
+        "nombre": "Cuaderno profesional",
+        "cantidad": 50,
+        "costo_unitario": 25,
+        "subtotal": 1250
+      },
+      {
+        "producto_id": "p00000000000000000000008",
+        "nombre": "Rollo etiquetas térmicas 50x25",
+        "cantidad": 30,
+        "costo_unitario": 75,
+        "subtotal": 2250
+      }
+    ],
+    "total": 3500,
+    "estado": "pendiente",
+    "observaciones": "Pedido en espera de entrega para Sucursal Norte",
+    "fecha_compra": "2026-12-03T16:05:28.768Z",
+    "fecha_creacion": "2026-12-03T16:05:28.768Z"
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "_id": "vta00000000000000000001",
+    "folio": "VTA-0001",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000001",
+    "cliente_id": "cli000000000000000000001",
+    "usuario_id": "u00000000000000000000002",
+    "productos": [
+      {
+        "producto_id": "p00000000000000000000001",
+        "nombre": "Teclado inalámbrico",
+        "cantidad": 3,
+        "precio_unitario": 450,
+        "descuento": 0,
+        "subtotal": 1350
+      },
+      {
+        "producto_id": "p00000000000000000000002",
+        "nombre": "Mouse inalámbrico",
+        "cantidad": 3,
+        "precio_unitario": 180,
+        "descuento": 0,
+        "subtotal": 540
+      }
+    ],
+    "subtotal": 1890,
+    "impuestos": 302.4,
+    "descuento_total": 0,
+    "total": 2192.4,
+    "metodo_pago": "Tarjeta",
+    "estado": "completada",
+    "fecha_venta": "2026-12-03T00:05:28.768Z"
+  },
+  {
+    "_id": "vta00000000000000000002",
+    "folio": "VTA-0002",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000003",
+    "cliente_id": "cli000000000000000000002",
+    "usuario_id": "u00000000000000000000002",
+    "productos": [
+      {
+        "producto_id": "p00000000000000000000007",
+        "nombre": "Router Wi-Fi 6 Dual Band",
+        "cantidad": 3,
+        "precio_unitario": 1250,
+        "descuento": 0,
+        "subtotal": 3750
+      },
+      {
+        "producto_id": "p00000000000000000000003",
+        "nombre": "Cable HDMI 2 m",
+        "cantidad": 5,
+        "precio_unitario": 120,
+        "descuento": 0,
+        "subtotal": 600
+      }
+    ],
+    "subtotal": 4350,
+    "impuestos": 696,
+    "descuento_total": 0,
+    "total": 5046,
+    "metodo_pago": "Transferencia",
+    "estado": "completada",
+    "fecha_venta": "2026-12-03T02:05:28.768Z"
+  }
+]
