@@ -1,0 +1,58 @@
+[
+  {
+    "_id": "u00000000000000000000001",
+    "nombre": "Juan",
+    "apellidos": "Pérez López",
+    "correo": "operario@mistock.com",
+    "password": "scrypt$6df39fa7bd214a0c913a0f0c768a52d5$3414793a4527293d58c61ec832fd2c5d9a5a1179f17d724d2d9a090713c3b886",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000001",
+    "rol_id": "r00000000000000000000003",
+    "rol": "operario",
+    "estado": true,
+    "fecha_creacion": "2026-09-15T00:05:28.618Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  },
+  {
+    "_id": "u00000000000000000000002",
+    "nombre": "Giovanny",
+    "apellidos": "Ramírez Huerta",
+    "correo": "admin@mistock.com",
+    "password": "scrypt$ea23f15f0d0c7d1beae84b2c1ac4d500$b8e24cf351643775e7f90d9f0ac51f6ee3f5c00d3843027840a0f7d80337582a",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000001",
+    "rol_id": "r00000000000000000000001",
+    "rol": "administrador",
+    "estado": true,
+    "fecha_creacion": "2026-09-05T00:05:28.669Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  },
+  {
+    "_id": "u00000000000000000000003",
+    "nombre": "Laura",
+    "apellidos": "Méndez García",
+    "correo": "encargado@mistock.com",
+    "password": "scrypt$050b8389adb01c55aaaffb91ad166a6c$5b5c9f7b793e4824afe823b299df072e13431a7fd52cd12f5085b7987cf74eb7",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000002",
+    "rol_id": "r00000000000000000000002",
+    "rol": "encargado",
+    "estado": true,
+    "fecha_creacion": "2026-09-25T00:05:28.717Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  },
+  {
+    "_id": "u00000000000000000000004",
+    "nombre": "Ana",
+    "apellidos": "Torres Vega",
+    "correo": "bodega@mistock.com",
+    "password": "scrypt$45b7ddd90aa2d454ea987494d68a0c95$47365e1fab582894d04db1e3d7be20ea96ebf7c428953b793b63f1bc697e46b7",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000004",
+    "rol_id": "r00000000000000000000002",
+    "rol": "encargado",
+    "estado": true,
+    "fecha_creacion": "2026-09-30T00:05:28.767Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  }
+]

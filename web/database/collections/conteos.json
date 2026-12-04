@@ -1,0 +1,30 @@
+[
+  {
+    "_id": "cnt00000000000000000001",
+    "folio": "CNT-0001",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000001",
+    "usuario_id": "u00000000000000000000002",
+    "usuario_nombre": "Giovanny Ramírez Huerta",
+    "productos": [
+      {
+        "producto_id": "p00000000000000000000001",
+        "nombre": "Teclado inalámbrico",
+        "existencia_sistema": 12,
+        "existencia_fisica": 12,
+        "diferencia": 0
+      },
+      {
+        "producto_id": "p00000000000000000000002",
+        "nombre": "Mouse inalámbrico",
+        "existencia_sistema": 4,
+        "existencia_fisica": 3,
+        "diferencia": -1
+      }
+    ],
+    "estado": "finalizado",
+    "observaciones": "Revisión cíclica de electrónica en Sucursal Centro; se detectó 1 unidad dañada.",
+    "fecha_inicio": "2026-12-03T00:05:28.768Z",
+    "fecha_finalizacion": "2026-12-03T00:05:28.768Z"
+  }
+]

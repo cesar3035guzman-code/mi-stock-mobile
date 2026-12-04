@@ -1,0 +1,58 @@
+[
+  {
+    "_id": "s00000000000000000000001",
+    "empresa_id": "e00000000000000000000001",
+    "nombre": "Sucursal Centro",
+    "codigo": "SUC-001",
+    "telefono": "3312345678",
+    "correo": "centro@mistock.com",
+    "direccion": "Av. Juárez 123, Centro, Guadalajara, Jal.",
+    "encargado": "Carlos Ramírez",
+    "es_matriz": true,
+    "estado": true,
+    "fecha_creacion": "2026-09-05T00:05:28.567Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  },
+  {
+    "_id": "s00000000000000000000002",
+    "empresa_id": "e00000000000000000000001",
+    "nombre": "Sucursal Norte",
+    "codigo": "SUC-002",
+    "telefono": "3319876543",
+    "correo": "norte@mistock.com",
+    "direccion": "Blvd. Norte 456, Zapopan, Jal.",
+    "encargado": "Laura Méndez",
+    "es_matriz": false,
+    "estado": true,
+    "fecha_creacion": "2026-09-20T00:05:28.567Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  },
+  {
+    "_id": "s00000000000000000000003",
+    "empresa_id": "e00000000000000000000001",
+    "nombre": "Sucursal Sur",
+    "codigo": "SUC-003",
+    "telefono": "3315558899",
+    "correo": "sur@mistock.com",
+    "direccion": "Av. López Mateos Sur 1840, Tlajomulco, Jal.",
+    "encargado": "Roberto Silva",
+    "es_matriz": false,
+    "estado": true,
+    "fecha_creacion": "2026-10-05T00:05:28.567Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  },
+  {
+    "_id": "s00000000000000000000004",
+    "empresa_id": "e00000000000000000000001",
+    "nombre": "Bodega Central",
+    "codigo": "BOD-004",
+    "telefono": "3314442211",
+    "correo": "bodega@mistock.com",
+    "direccion": "Parque Industrial El Salto Nave 12, Jalisco",
+    "encargado": "Ana Torres",
+    "es_matriz": false,
+    "estado": true,
+    "fecha_creacion": "2026-09-10T00:05:28.567Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  }
+]

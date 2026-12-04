@@ -1,0 +1,1955 @@
+{
+  "meta": {
+    "database": "mi_stock",
+    "exported_at": "2026-12-04T01:29:03.000Z",
+    "note": "Respaldo oficial de Mi-Stock (sin tokens de sesión). Importable con `npm run db:import` o MongoDB Compass."
+  },
+  "auditoria": [
+    {
+      "_id": "eab9a813afb80a893b0d1502",
+      "empresa_id": "e00000000000000000000001",
+      "usuario_id": "u00000000000000000000002",
+      "usuario_nombre": "Giovanny Ramírez Huerta",
+      "modulo": "Base de Datos",
+      "accion": "Conexión MongoDB",
+      "descripcion": "Inicializó base de datos NoSQL mi_stock con índices únicos (sku, barcode, email, folio)",
+      "registro_id": null,
+      "datos_anteriores": null,
+      "datos_nuevos": {
+        "database": "mi_stock"
+      },
+      "direccion_ip": "127.0.0.1",
+      "fecha": "2026-12-03T23:05:28.768Z"
+    },
+    {
+      "_id": "ac66ce4e7eaaee425c2297e3",
+      "empresa_id": "e00000000000000000000001",
+      "usuario_id": "u00000000000000000000004",
+      "usuario_nombre": "Ana Torres Vega",
+      "modulo": "Transferencias",
+      "accion": "Enviar",
+      "descripcion": "Despachó transferencia TRF-0002 desde Bodega Central hacia Sucursal Norte",
+      "registro_id": "trf00000000000000000002",
+      "datos_anteriores": {
+        "estado": "pendiente"
+      },
+      "datos_nuevos": {
+        "estado": "enviada"
+      },
+      "direccion_ip": "192.168.1.15",
+      "fecha": "2026-12-03T20:05:28.768Z"
+    },
+    {
+      "_id": "40ecd9c9d8eded38eec162ff",
+      "empresa_id": "e00000000000000000000001",
+      "usuario_id": "u00000000000000000000002",
+      "usuario_nombre": "Giovanny Ramírez Huerta",
+      "modulo": "Compras",
+      "accion": "Recibir",
+      "descripcion": "Recibió orden OC-0001 por $27,100.00 MXN en Bodega Central",
+      "registro_id": "comp00000000000000000001",
+      "datos_anteriores": {
+        "estado": "pendiente"
+      },
+      "datos_nuevos": {
+        "estado": "recibida"
+      },
+      "direccion_ip": "127.0.0.1",
+      "fecha": "2026-12-03T12:05:28.768Z"
+    },
+    {
+      "_id": "9e3ae6118d83ea2d8ccb0e16",
+      "empresa_id": "e00000000000000000000001",
+      "usuario_id": "u00000000000000000000001",
+      "usuario_nombre": "Juan Pérez López",
+      "modulo": "Autenticación",
+      "accion": "Inicio de sesión",
+      "descripcion": "Acceso desde App Móvil Android",
+      "registro_id": "69b7486f9b2ad428949cd361",
+      "datos_anteriores": null,
+      "datos_nuevos": null,
+      "direccion_ip": "127.0.0.1",
+      "fecha": "2026-12-04T00:06:20.153Z"
+    },
+    {
+      "_id": "61f8bfb98a083296ecf99bfc",
+      "empresa_id": "e00000000000000000000001",
+      "usuario_id": "u00000000000000000000002",
+      "usuario_nombre": "Giovanny Ramírez Huerta",
+      "modulo": "Autenticación",
+      "accion": "Inicio de sesión",
+      "descripcion": "Acceso desde Navegador Web",
+      "registro_id": "db8c3f49ff9db33df0eb7da0",
+      "datos_anteriores": null,
+      "datos_nuevos": null,
+      "direccion_ip": "127.0.0.1",
+      "fecha": "2026-12-04T00:06:20.229Z"
+    },
+    {
+      "_id": "c05425b707081f2e36ac73f7",
+      "empresa_id": "e00000000000000000000001",
+      "usuario_id": "u00000000000000000000002",
+      "usuario_nombre": "Giovanny Ramírez Huerta",
+      "modulo": "Autenticación",
+      "accion": "Inicio de sesión",
+      "descripcion": "Acceso desde Navegador Web",
+      "registro_id": "597774ccdb34c24933e215f6",
+      "datos_anteriores": null,
+      "datos_nuevos": null,
+      "direccion_ip": "127.0.0.1",
+      "fecha": "2026-12-04T00:16:46.726Z"
+    },
+    {
+      "_id": "fecce6fa969073cf3cd77bd7",
+      "empresa_id": "e00000000000000000000001",
+      "usuario_id": "u00000000000000000000002",
+      "usuario_nombre": "Giovanny Ramírez Huerta",
+      "modulo": "Configuración",
+      "accion": "Editar",
+      "descripcion": "Actualizó preferencias generales del sistema",
+      "registro_id": null,
+      "datos_anteriores": null,
+      "datos_nuevos": null,
+      "direccion_ip": "127.0.0.1",
+      "fecha": "2026-12-04T00:16:46.740Z"
+    },
+    {
+      "_id": "8e6a3dbd56ddde13ed9bcf0c",
+      "empresa_id": "e00000000000000000000001",
+      "usuario_id": "u00000000000000000000001",
+      "usuario_nombre": "Juan Pérez López",
+      "modulo": "Autenticación",
+      "accion": "Inicio de sesión",
+      "descripcion": "Acceso desde App Móvil Android",
+      "registro_id": "24f22f5ee2cd430e1e42da19",
+      "datos_anteriores": null,
+      "datos_nuevos": null,
+      "direccion_ip": "127.0.0.1",
+      "fecha": "2026-12-04T00:16:46.791Z"
+    },
+    {
+      "_id": "ceac217ca200f5c4aab9de61",
+      "empresa_id": "e00000000000000000000001",
+      "usuario_id": "u00000000000000000000001",
+      "usuario_nombre": "Juan Pérez López",
+      "modulo": "Inventario",
+      "accion": "Entrada (App Móvil)",
+      "descripcion": "Ingresó 1 u. de Teclado inalámbrico en Sucursal Centro",
+      "registro_id": "p00000000000000000000001",
+      "datos_anteriores": {
+        "existencia": 12
+      },
+      "datos_nuevos": {
+        "existencia": 13
+      },
+      "direccion_ip": "127.0.0.1",
+      "fecha": "2026-12-04T00:16:46.798Z"
+    },
+    {
+      "_id": "7ef306763c5ca1e94ecb6cce",
+      "empresa_id": "e00000000000000000000001",
+      "usuario_id": "u00000000000000000000001",
+      "usuario_nombre": "Juan Pérez López",
+      "modulo": "Inventario",
+      "accion": "Salida (Smartwatch)",
+      "descripcion": "Retiró 1 u. de Teclado inalámbrico en Sucursal Centro",
+      "registro_id": "p00000000000000000000001",
+      "datos_anteriores": {
+        "existencia": 13
+      },
+      "datos_nuevos": {
+        "existencia": 12
+      },
+      "direccion_ip": "127.0.0.1",
+      "fecha": "2026-12-04T00:16:46.802Z"
+    }
+  ],
+  "categorias": [
+    {
+      "_id": "c00000000000000000000001",
+      "empresa_id": "e00000000000000000000001",
+      "nombre": "Electrónica",
+      "descripcion": "Periféricos, cables y accesorios electrónicos",
+      "estado": true,
+      "fecha_creacion": "2026-09-05T00:05:28.767Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "c00000000000000000000002",
+      "empresa_id": "e00000000000000000000001",
+      "nombre": "Papelería",
+      "descripcion": "Artículos de oficina, cuadernos y escritura",
+      "estado": true,
+      "fecha_creacion": "2026-09-05T00:05:28.767Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "c00000000000000000000003",
+      "empresa_id": "e00000000000000000000001",
+      "nombre": "Cómputo",
+      "descripcion": "Hardware, almacenamiento y redes",
+      "estado": true,
+      "fecha_creacion": "2026-09-10T00:05:28.767Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "c00000000000000000000004",
+      "empresa_id": "e00000000000000000000001",
+      "nombre": "Ferretería",
+      "descripcion": "Herramientas manuales e insumos técnicos",
+      "estado": true,
+      "fecha_creacion": "2026-09-15T00:05:28.767Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "c00000000000000000000005",
+      "empresa_id": "e00000000000000000000001",
+      "nombre": "Consumibles",
+      "descripcion": "Etiquetas térmicas, tintas y empaques",
+      "estado": true,
+      "fecha_creacion": "2026-09-25T00:05:28.767Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    }
+  ],
+  "clientes": [
+    {
+      "_id": "cli000000000000000000001",
+      "empresa_id": "e00000000000000000000001",
+      "nombre": "Sofía",
+      "apellidos": "Castellanos Ruiz",
+      "correo": "sofia.castellanos@despacho.mx",
+      "telefono": "3314567890",
+      "direccion": "Av. Américas 1450, Guadalajara, Jal.",
+      "rfc": "CARS920514AB1",
+      "estado": true,
+      "fecha_creacion": "2026-10-05T00:05:28.768Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "cli000000000000000000002",
+      "empresa_id": "e00000000000000000000001",
+      "nombre": "Alejandro",
+      "apellidos": "Navarro Paredes",
+      "correo": "compras@colegiohorizonte.edu.mx",
+      "telefono": "3318902345",
+      "direccion": "Av. Patria 880, Zapopan, Jal.",
+      "rfc": "CHOR081103DF8",
+      "estado": true,
+      "fecha_creacion": "2026-10-20T00:05:28.768Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "cli000000000000000000003",
+      "empresa_id": "e00000000000000000000001",
+      "nombre": "Público",
+      "apellidos": "General Mostrador",
+      "correo": "mostrador@mistock.com",
+      "telefono": "3312345678",
+      "direccion": "Guadalajara, Jalisco",
+      "rfc": "XAXX010101000",
+      "estado": true,
+      "fecha_creacion": "2026-09-05T00:05:28.768Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    }
+  ],
+  "compras": [
+    {
+      "_id": "comp00000000000000000001",
+      "folio": "OC-0001",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000004",
+      "proveedor_id": "prov00000000000000000001",
+      "usuario_id": "u00000000000000000000002",
+      "productos": [
+        {
+          "producto_id": "p00000000000000000000006",
+          "nombre": "SSD NVMe 1 TB",
+          "cantidad": 20,
+          "costo_unitario": 980,
+          "subtotal": 19600
+        },
+        {
+          "producto_id": "p00000000000000000000001",
+          "nombre": "Teclado inalámbrico",
+          "cantidad": 25,
+          "costo_unitario": 300,
+          "subtotal": 7500
+        }
+      ],
+      "total": 27100,
+      "estado": "recibida",
+      "observaciones": "Abastecimiento trimestral de cómputo en Bodega Central",
+      "fecha_compra": "2026-12-01T00:05:28.768Z",
+      "fecha_creacion": "2026-12-01T00:05:28.768Z"
+    },
+    {
+      "_id": "comp00000000000000000002",
+      "folio": "OC-0002",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000002",
+      "proveedor_id": "prov00000000000000000002",
+      "usuario_id": "u00000000000000000000003",
+      "productos": [
+        {
+          "producto_id": "p00000000000000000000004",
+          "nombre": "Cuaderno profesional",
+          "cantidad": 50,
+          "costo_unitario": 25,
+          "subtotal": 1250
+        },
+        {
+          "producto_id": "p00000000000000000000008",
+          "nombre": "Rollo etiquetas térmicas 50x25",
+          "cantidad": 30,
+          "costo_unitario": 75,
+          "subtotal": 2250
+        }
+      ],
+      "total": 3500,
+      "estado": "pendiente",
+      "observaciones": "Pedido en espera de entrega para Sucursal Norte",
+      "fecha_compra": "2026-12-03T16:05:28.768Z",
+      "fecha_creacion": "2026-12-03T16:05:28.768Z"
+    }
+  ],
+  "configuracion": {
+    "_id": "cfg000000000000000000001",
+    "empresa_id": "e00000000000000000000001",
+    "nombre_comercial": "Mi-Stock · Comercializadora del Centro",
+    "logo": "/assets/logo.svg",
+    "moneda": "MXN",
+    "iva_porcentaje": 16,
+    "zona_horaria": "America/Mexico_City",
+    "alertas_stock_bajo": true,
+    "notificaciones_activas": true,
+    "formato_fecha": "DD/MM/YYYY",
+    "permitir_stock_negativo": false,
+    "solo_lectura_movil": false,
+    "fecha_creacion": "2026-09-05T00:05:28.768Z",
+    "fecha_actualizacion": "2026-12-04T00:16:46.740Z"
+  },
+  "conteos": [
+    {
+      "_id": "cnt00000000000000000001",
+      "folio": "CNT-0001",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000001",
+      "usuario_id": "u00000000000000000000002",
+      "usuario_nombre": "Giovanny Ramírez Huerta",
+      "productos": [
+        {
+          "producto_id": "p00000000000000000000001",
+          "nombre": "Teclado inalámbrico",
+          "existencia_sistema": 12,
+          "existencia_fisica": 12,
+          "diferencia": 0
+        },
+        {
+          "producto_id": "p00000000000000000000002",
+          "nombre": "Mouse inalámbrico",
+          "existencia_sistema": 4,
+          "existencia_fisica": 3,
+          "diferencia": -1
+        }
+      ],
+      "estado": "finalizado",
+      "observaciones": "Revisión cíclica de electrónica en Sucursal Centro; se detectó 1 unidad dañada.",
+      "fecha_inicio": "2026-12-03T00:05:28.768Z",
+      "fecha_finalizacion": "2026-12-03T00:05:28.768Z"
+    }
+  ],
+  "empresas": [
+    {
+      "_id": "e00000000000000000000001",
+      "nombre": "Comercializadora del Centro",
+      "razon_social": "Comercializadora del Centro S.A. de C.V.",
+      "rfc": "CDC123456ABC",
+      "correo": "contacto@comercializadora.com",
+      "telefono": "3312345678",
+      "direccion": "Av. Juárez 123, Zona Centro, Guadalajara, Jalisco, México",
+      "estado": true,
+      "fecha_creacion": "2026-09-05T00:05:28.567Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    }
+  ],
+  "inventario": [
+    {
+      "_id": "inv_0001_0001",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000001",
+      "producto_id": "p00000000000000000000001",
+      "existencia": 12,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo A1 · Estante 01",
+      "fecha_actualizacion": "2026-12-04T00:16:46.802Z"
+    },
+    {
+      "_id": "inv_0001_0002",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000002",
+      "producto_id": "p00000000000000000000001",
+      "existencia": 30,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo B1 · Estante 01",
+      "fecha_actualizacion": "2026-12-03T22:05:28.767Z"
+    },
+    {
+      "_id": "inv_0001_0003",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000003",
+      "producto_id": "p00000000000000000000001",
+      "existencia": 9,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo C1 · Estante 01",
+      "fecha_actualizacion": "2026-12-03T21:05:28.767Z"
+    },
+    {
+      "_id": "inv_0001_0004",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000004",
+      "producto_id": "p00000000000000000000001",
+      "existencia": 65,
+      "cantidad_reservada": 4,
+      "ubicacion": "Pasillo D1 · Estante 01",
+      "fecha_actualizacion": "2026-12-03T20:05:28.767Z"
+    },
+    {
+      "_id": "inv_0002_0001",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000001",
+      "producto_id": "p00000000000000000000002",
+      "existencia": 3,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo A2 · Estante 02",
+      "fecha_actualizacion": "2026-12-03T22:05:28.767Z"
+    },
+    {
+      "_id": "inv_0002_0002",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000002",
+      "producto_id": "p00000000000000000000002",
+      "existencia": 15,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo B2 · Estante 02",
+      "fecha_actualizacion": "2026-12-03T21:05:28.767Z"
+    },
+    {
+      "_id": "inv_0002_0003",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000003",
+      "producto_id": "p00000000000000000000002",
+      "existencia": 11,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo C2 · Estante 02",
+      "fecha_actualizacion": "2026-12-03T20:05:28.767Z"
+    },
+    {
+      "_id": "inv_0002_0004",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000004",
+      "producto_id": "p00000000000000000000002",
+      "existencia": 48,
+      "cantidad_reservada": 4,
+      "ubicacion": "Pasillo D2 · Estante 02",
+      "fecha_actualizacion": "2026-12-03T19:05:28.767Z"
+    },
+    {
+      "_id": "inv_0003_0001",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000001",
+      "producto_id": "p00000000000000000000003",
+      "existencia": 25,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo A3 · Estante 03",
+      "fecha_actualizacion": "2026-12-03T21:05:28.767Z"
+    },
+    {
+      "_id": "inv_0003_0002",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000002",
+      "producto_id": "p00000000000000000000003",
+      "existencia": 4,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo B3 · Estante 03",
+      "fecha_actualizacion": "2026-12-03T20:05:28.767Z"
+    },
+    {
+      "_id": "inv_0003_0003",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000003",
+      "producto_id": "p00000000000000000000003",
+      "existencia": 18,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo C3 · Estante 03",
+      "fecha_actualizacion": "2026-12-03T19:05:28.767Z"
+    },
+    {
+      "_id": "inv_0003_0004",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000004",
+      "producto_id": "p00000000000000000000003",
+      "existencia": 90,
+      "cantidad_reservada": 4,
+      "ubicacion": "Pasillo D3 · Estante 03",
+      "fecha_actualizacion": "2026-12-03T18:05:28.767Z"
+    },
+    {
+      "_id": "inv_0004_0001",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000001",
+      "producto_id": "p00000000000000000000004",
+      "existencia": 40,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo A1 · Estante 04",
+      "fecha_actualizacion": "2026-12-03T20:05:28.767Z"
+    },
+    {
+      "_id": "inv_0004_0002",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000002",
+      "producto_id": "p00000000000000000000004",
+      "existencia": 18,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo B1 · Estante 04",
+      "fecha_actualizacion": "2026-12-03T19:05:28.767Z"
+    },
+    {
+      "_id": "inv_0004_0003",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000003",
+      "producto_id": "p00000000000000000000004",
+      "existencia": 22,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo C1 · Estante 04",
+      "fecha_actualizacion": "2026-12-03T18:05:28.767Z"
+    },
+    {
+      "_id": "inv_0004_0004",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000004",
+      "producto_id": "p00000000000000000000004",
+      "existencia": 120,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo D1 · Estante 04",
+      "fecha_actualizacion": "2026-12-03T17:05:28.767Z"
+    },
+    {
+      "_id": "inv_0005_0001",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000001",
+      "producto_id": "p00000000000000000000005",
+      "existencia": 6,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo A2 · Estante 05",
+      "fecha_actualizacion": "2026-12-03T19:05:28.767Z"
+    },
+    {
+      "_id": "inv_0005_0002",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000002",
+      "producto_id": "p00000000000000000000005",
+      "existencia": 22,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo B2 · Estante 05",
+      "fecha_actualizacion": "2026-12-03T18:05:28.767Z"
+    },
+    {
+      "_id": "inv_0005_0003",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000003",
+      "producto_id": "p00000000000000000000005",
+      "existencia": 14,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo C2 · Estante 05",
+      "fecha_actualizacion": "2026-12-03T17:05:28.767Z"
+    },
+    {
+      "_id": "inv_0005_0004",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000004",
+      "producto_id": "p00000000000000000000005",
+      "existencia": 75,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo D2 · Estante 05",
+      "fecha_actualizacion": "2026-12-03T16:05:28.767Z"
+    },
+    {
+      "_id": "inv_0006_0001",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000001",
+      "producto_id": "p00000000000000000000006",
+      "existencia": 8,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo A3 · Estante 06",
+      "fecha_actualizacion": "2026-12-03T18:05:28.767Z"
+    },
+    {
+      "_id": "inv_0006_0002",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000002",
+      "producto_id": "p00000000000000000000006",
+      "existencia": 12,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo B3 · Estante 06",
+      "fecha_actualizacion": "2026-12-03T17:05:28.767Z"
+    },
+    {
+      "_id": "inv_0006_0003",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000003",
+      "producto_id": "p00000000000000000000006",
+      "existencia": 3,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo C3 · Estante 06",
+      "fecha_actualizacion": "2026-12-03T16:05:28.767Z"
+    },
+    {
+      "_id": "inv_0006_0004",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000004",
+      "producto_id": "p00000000000000000000006",
+      "existencia": 35,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo D3 · Estante 06",
+      "fecha_actualizacion": "2026-12-03T15:05:28.767Z"
+    },
+    {
+      "_id": "inv_0007_0001",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000001",
+      "producto_id": "p00000000000000000000007",
+      "existencia": 5,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo A1 · Estante 07",
+      "fecha_actualizacion": "2026-12-03T17:05:28.767Z"
+    },
+    {
+      "_id": "inv_0007_0002",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000002",
+      "producto_id": "p00000000000000000000007",
+      "existencia": 7,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo B1 · Estante 07",
+      "fecha_actualizacion": "2026-12-03T16:05:28.767Z"
+    },
+    {
+      "_id": "inv_0007_0003",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000003",
+      "producto_id": "p00000000000000000000007",
+      "existencia": 2,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo C1 · Estante 07",
+      "fecha_actualizacion": "2026-12-03T15:05:28.767Z"
+    },
+    {
+      "_id": "inv_0007_0004",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000004",
+      "producto_id": "p00000000000000000000007",
+      "existencia": 24,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo D1 · Estante 07",
+      "fecha_actualizacion": "2026-12-03T14:05:28.767Z"
+    },
+    {
+      "_id": "inv_0008_0001",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000001",
+      "producto_id": "p00000000000000000000008",
+      "existencia": 16,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo A2 · Estante 08",
+      "fecha_actualizacion": "2026-12-03T16:05:28.767Z"
+    },
+    {
+      "_id": "inv_0008_0002",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000002",
+      "producto_id": "p00000000000000000000008",
+      "existencia": 9,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo B2 · Estante 08",
+      "fecha_actualizacion": "2026-12-03T15:05:28.767Z"
+    },
+    {
+      "_id": "inv_0008_0003",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000003",
+      "producto_id": "p00000000000000000000008",
+      "existencia": 20,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo C2 · Estante 08",
+      "fecha_actualizacion": "2026-12-03T14:05:28.767Z"
+    },
+    {
+      "_id": "inv_0008_0004",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000004",
+      "producto_id": "p00000000000000000000008",
+      "existencia": 110,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo D2 · Estante 08",
+      "fecha_actualizacion": "2026-12-03T13:05:28.767Z"
+    },
+    {
+      "_id": "inv_0009_0001",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000001",
+      "producto_id": "p00000000000000000000009",
+      "existencia": 9,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo A3 · Estante 09",
+      "fecha_actualizacion": "2026-12-03T15:05:28.767Z"
+    },
+    {
+      "_id": "inv_0009_0002",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000002",
+      "producto_id": "p00000000000000000000009",
+      "existencia": 11,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo B3 · Estante 09",
+      "fecha_actualizacion": "2026-12-03T14:05:28.767Z"
+    },
+    {
+      "_id": "inv_0009_0003",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000003",
+      "producto_id": "p00000000000000000000009",
+      "existencia": 8,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo C3 · Estante 09",
+      "fecha_actualizacion": "2026-12-03T13:05:28.767Z"
+    },
+    {
+      "_id": "inv_0009_0004",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000004",
+      "producto_id": "p00000000000000000000009",
+      "existencia": 40,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo D3 · Estante 09",
+      "fecha_actualizacion": "2026-12-03T12:05:28.767Z"
+    },
+    {
+      "_id": "inv_0010_0001",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000001",
+      "producto_id": "p00000000000000000000010",
+      "existencia": 24,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo A1 · Estante 10",
+      "fecha_actualizacion": "2026-12-03T14:05:28.767Z"
+    },
+    {
+      "_id": "inv_0010_0002",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000002",
+      "producto_id": "p00000000000000000000010",
+      "existencia": 30,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo B1 · Estante 10",
+      "fecha_actualizacion": "2026-12-03T13:05:28.767Z"
+    },
+    {
+      "_id": "inv_0010_0003",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000003",
+      "producto_id": "p00000000000000000000010",
+      "existencia": 12,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo C1 · Estante 10",
+      "fecha_actualizacion": "2026-12-03T12:05:28.767Z"
+    },
+    {
+      "_id": "inv_0010_0004",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000004",
+      "producto_id": "p00000000000000000000010",
+      "existencia": 150,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo D1 · Estante 10",
+      "fecha_actualizacion": "2026-12-03T11:05:28.767Z"
+    },
+    {
+      "_id": "inv_0011_0001",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000001",
+      "producto_id": "p00000000000000000000011",
+      "existencia": 6,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo A2 · Estante 11",
+      "fecha_actualizacion": "2026-12-03T13:05:28.767Z"
+    },
+    {
+      "_id": "inv_0011_0002",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000002",
+      "producto_id": "p00000000000000000000011",
+      "existencia": 5,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo B2 · Estante 11",
+      "fecha_actualizacion": "2026-12-03T12:05:28.767Z"
+    },
+    {
+      "_id": "inv_0011_0003",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000003",
+      "producto_id": "p00000000000000000000011",
+      "existencia": 4,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo C2 · Estante 11",
+      "fecha_actualizacion": "2026-12-03T11:05:28.767Z"
+    },
+    {
+      "_id": "inv_0011_0004",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000004",
+      "producto_id": "p00000000000000000000011",
+      "existencia": 18,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo D2 · Estante 11",
+      "fecha_actualizacion": "2026-12-03T10:05:28.767Z"
+    },
+    {
+      "_id": "inv_0012_0001",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000001",
+      "producto_id": "p00000000000000000000012",
+      "existencia": 38,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo A3 · Estante 12",
+      "fecha_actualizacion": "2026-12-03T12:05:28.767Z"
+    },
+    {
+      "_id": "inv_0012_0002",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000002",
+      "producto_id": "p00000000000000000000012",
+      "existencia": 42,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo B3 · Estante 12",
+      "fecha_actualizacion": "2026-12-03T11:05:28.767Z"
+    },
+    {
+      "_id": "inv_0012_0003",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000003",
+      "producto_id": "p00000000000000000000012",
+      "existencia": 19,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo C3 · Estante 12",
+      "fecha_actualizacion": "2026-12-03T10:05:28.767Z"
+    },
+    {
+      "_id": "inv_0012_0004",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000004",
+      "producto_id": "p00000000000000000000012",
+      "existencia": 180,
+      "cantidad_reservada": 0,
+      "ubicacion": "Pasillo D3 · Estante 12",
+      "fecha_actualizacion": "2026-12-03T09:05:28.767Z"
+    }
+  ],
+  "movimientos": [
+    {
+      "_id": "9754a4928d3bbb45c9b4770b",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000001",
+      "sucursal_nombre": "Sucursal Centro",
+      "producto_id": "p00000000000000000000002",
+      "producto_nombre": "Mouse inalámbrico",
+      "usuario_id": "u00000000000000000000002",
+      "usuario_nombre": "Giovanny Ramírez Huerta",
+      "tipo": "salida",
+      "cantidad": 4,
+      "motivo": "Despacho mostrador Sucursal Centro",
+      "observaciones": "Registrado desde Plataforma Web principal",
+      "origen": "web",
+      "referencia_id": null,
+      "stock_anterior": 7,
+      "stock_actual": 3,
+      "fecha": "2026-12-03T22:35:28.767Z"
+    },
+    {
+      "_id": "80681c4cc019d7393ac0ccbd",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000001",
+      "sucursal_nombre": "Sucursal Centro",
+      "producto_id": "p00000000000000000000001",
+      "producto_nombre": "Teclado inalámbrico",
+      "usuario_id": "u00000000000000000000002",
+      "usuario_nombre": "Giovanny Ramírez Huerta",
+      "tipo": "entrada",
+      "cantidad": 5,
+      "motivo": "Reposición de anaquel en almacén",
+      "observaciones": "Visible al instante en App Móvil y Smartwatch",
+      "origen": "web",
+      "referencia_id": null,
+      "stock_anterior": 7,
+      "stock_actual": 12,
+      "fecha": "2026-12-03T21:05:28.768Z"
+    },
+    {
+      "_id": "43ef804b0502071498ef7e3d",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000002",
+      "sucursal_nombre": "Sucursal Norte",
+      "producto_id": "p00000000000000000000003",
+      "producto_nombre": "Cable HDMI 2 m",
+      "usuario_id": "u00000000000000000000003",
+      "usuario_nombre": "Laura Méndez García",
+      "tipo": "salida",
+      "cantidad": 8,
+      "motivo": "Pedido empresarial sucursal Norte",
+      "observaciones": "Generó alerta automática de stock bajo",
+      "origen": "web",
+      "referencia_id": null,
+      "stock_anterior": 12,
+      "stock_actual": 4,
+      "fecha": "2026-12-03T19:05:28.768Z"
+    },
+    {
+      "_id": "f1474c2f8650edd736cb7bdb",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000004",
+      "sucursal_nombre": "Bodega Central",
+      "producto_id": "p00000000000000000000006",
+      "producto_nombre": "SSD NVMe 1 TB",
+      "usuario_id": "u00000000000000000000002",
+      "usuario_nombre": "Giovanny Ramírez Huerta",
+      "tipo": "entrada",
+      "cantidad": 20,
+      "motivo": "Recepción de orden de compra OC-0001",
+      "observaciones": "Lote verificado en Bodega Central",
+      "origen": "web",
+      "referencia_id": "comp00000000000000000001",
+      "stock_anterior": 15,
+      "stock_actual": 35,
+      "fecha": "2026-12-03T12:05:28.768Z"
+    },
+    {
+      "_id": "7922e99ebe86a84d6a4a80d3",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000003",
+      "sucursal_nombre": "Sucursal Sur",
+      "producto_id": "p00000000000000000000007",
+      "producto_nombre": "Router Wi-Fi 6 Dual Band",
+      "usuario_id": "u00000000000000000000002",
+      "usuario_nombre": "Giovanny Ramírez Huerta",
+      "tipo": "salida",
+      "cantidad": 3,
+      "motivo": "Venta VTA-0002",
+      "observaciones": "Entrega en mostrador Sucursal Sur",
+      "origen": "web",
+      "referencia_id": "vta00000000000000000002",
+      "stock_anterior": 5,
+      "stock_actual": 2,
+      "fecha": "2026-12-03T02:05:28.768Z"
+    },
+    {
+      "_id": "93d9f9756eafb0587ab909b7",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000001",
+      "sucursal_nombre": "Sucursal Centro",
+      "producto_id": "p00000000000000000000004",
+      "producto_nombre": "Cuaderno profesional",
+      "usuario_id": "u00000000000000000000004",
+      "usuario_nombre": "Ana Torres Vega",
+      "tipo": "transferencia",
+      "cantidad": 15,
+      "motivo": "Recepción transferencia TRF-0001 desde Bodega Central",
+      "observaciones": "Abasto semanal",
+      "origen": "web",
+      "referencia_id": "trf00000000000000000001",
+      "stock_anterior": 25,
+      "stock_actual": 40,
+      "fecha": "2026-12-03T00:05:28.768Z"
+    },
+    {
+      "_id": "d7641849a351029d91737c26",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000001",
+      "sucursal_nombre": "Sucursal Centro",
+      "producto_id": "p00000000000000000000001",
+      "producto_nombre": "Teclado inalámbrico",
+      "producto_codigo": "TEC-001",
+      "usuario_id": "u00000000000000000000001",
+      "usuario_nombre": "Juan Pérez López",
+      "tipo": "entrada",
+      "cantidad": 1,
+      "motivo": "Verificación app móvil",
+      "observaciones": null,
+      "origen": "app-movil",
+      "referencia_id": null,
+      "stock_anterior": 12,
+      "stock_actual": 13,
+      "fecha": "2026-12-04T00:16:46.798Z"
+    },
+    {
+      "_id": "29753afcd95f059b69084649",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000001",
+      "sucursal_nombre": "Sucursal Centro",
+      "producto_id": "p00000000000000000000001",
+      "producto_nombre": "Teclado inalámbrico",
+      "producto_codigo": "TEC-001",
+      "usuario_id": "u00000000000000000000001",
+      "usuario_nombre": "Juan Pérez López",
+      "tipo": "salida",
+      "cantidad": 1,
+      "motivo": "Verificación smartwatch",
+      "observaciones": null,
+      "origen": "smartwatch",
+      "referencia_id": null,
+      "stock_anterior": 13,
+      "stock_actual": 12,
+      "fecha": "2026-12-04T00:16:46.802Z"
+    }
+  ],
+  "notificaciones": [
+    {
+      "_id": "ba515f0bd26be25e83bc13f6",
+      "empresa_id": "e00000000000000000000001",
+      "usuario_id": null,
+      "tipo": "inventario",
+      "titulo": "Stock bajo",
+      "mensaje": "Mouse inalámbrico tiene 3 pieza(s) en Sucursal Centro; mínimo 5.",
+      "referencia_id": "p00000000000000000000002",
+      "producto_nombre": "Mouse inalámbrico",
+      "existencia": 3,
+      "stock_minimo": 5,
+      "sucursal_id": "s00000000000000000000001",
+      "sucursal_nombre": "Sucursal Centro",
+      "ruta": "/inventario/productos",
+      "leida": false,
+      "fecha_creacion": "2026-12-03T22:05:28.768Z"
+    },
+    {
+      "_id": "f0c9ad127ed3e7690acdfcbb",
+      "empresa_id": "e00000000000000000000001",
+      "usuario_id": null,
+      "tipo": "inventario",
+      "titulo": "Stock bajo",
+      "mensaje": "Cable HDMI 2 m tiene 4 pieza(s) en Sucursal Norte; mínimo 10.",
+      "referencia_id": "p00000000000000000000003",
+      "producto_nombre": "Cable HDMI 2 m",
+      "existencia": 4,
+      "stock_minimo": 10,
+      "sucursal_id": "s00000000000000000000002",
+      "sucursal_nombre": "Sucursal Norte",
+      "ruta": "/inventario/productos",
+      "leida": false,
+      "fecha_creacion": "2026-12-03T22:05:28.768Z"
+    },
+    {
+      "_id": "5ac7c80ad957b5574a883888",
+      "empresa_id": "e00000000000000000000001",
+      "usuario_id": null,
+      "tipo": "inventario",
+      "titulo": "Stock bajo",
+      "mensaje": "Cuaderno profesional tiene 18 pieza(s) en Sucursal Norte; mínimo 20.",
+      "referencia_id": "p00000000000000000000004",
+      "producto_nombre": "Cuaderno profesional",
+      "existencia": 18,
+      "stock_minimo": 20,
+      "sucursal_id": "s00000000000000000000002",
+      "sucursal_nombre": "Sucursal Norte",
+      "ruta": "/inventario/productos",
+      "leida": false,
+      "fecha_creacion": "2026-12-03T22:05:28.768Z"
+    },
+    {
+      "_id": "9abab506465ba540cc7969a4",
+      "empresa_id": "e00000000000000000000001",
+      "usuario_id": null,
+      "tipo": "inventario",
+      "titulo": "Stock bajo",
+      "mensaje": "Bolígrafo azul (caja) tiene 6 caja(s) en Sucursal Centro; mínimo 8.",
+      "referencia_id": "p00000000000000000000005",
+      "producto_nombre": "Bolígrafo azul (caja)",
+      "existencia": 6,
+      "stock_minimo": 8,
+      "sucursal_id": "s00000000000000000000001",
+      "sucursal_nombre": "Sucursal Centro",
+      "ruta": "/inventario/productos",
+      "leida": false,
+      "fecha_creacion": "2026-12-03T22:05:28.768Z"
+    },
+    {
+      "_id": "9d04159fbf55c406ba5f76bc",
+      "empresa_id": "e00000000000000000000001",
+      "usuario_id": null,
+      "tipo": "inventario",
+      "titulo": "Stock bajo",
+      "mensaje": "SSD NVMe 1 TB tiene 3 pieza(s) en Sucursal Sur; mínimo 6.",
+      "referencia_id": "p00000000000000000000006",
+      "producto_nombre": "SSD NVMe 1 TB",
+      "existencia": 3,
+      "stock_minimo": 6,
+      "sucursal_id": "s00000000000000000000003",
+      "sucursal_nombre": "Sucursal Sur",
+      "ruta": "/inventario/productos",
+      "leida": false,
+      "fecha_creacion": "2026-12-03T22:05:28.768Z"
+    },
+    {
+      "_id": "4afb3840140c8462004e978a",
+      "empresa_id": "e00000000000000000000001",
+      "usuario_id": null,
+      "tipo": "inventario",
+      "titulo": "Stock bajo",
+      "mensaje": "Router Wi-Fi 6 Dual Band tiene 2 pieza(s) en Sucursal Sur; mínimo 4.",
+      "referencia_id": "p00000000000000000000007",
+      "producto_nombre": "Router Wi-Fi 6 Dual Band",
+      "existencia": 2,
+      "stock_minimo": 4,
+      "sucursal_id": "s00000000000000000000003",
+      "sucursal_nombre": "Sucursal Sur",
+      "ruta": "/inventario/productos",
+      "leida": false,
+      "fecha_creacion": "2026-12-03T22:05:28.768Z"
+    },
+    {
+      "_id": "9f25ee1be197b080bdc3e7fb",
+      "empresa_id": "e00000000000000000000001",
+      "usuario_id": null,
+      "tipo": "inventario",
+      "titulo": "Stock bajo",
+      "mensaje": "Rollo etiquetas térmicas 50x25 tiene 9 rollo(s) en Sucursal Norte; mínimo 12.",
+      "referencia_id": "p00000000000000000000008",
+      "producto_nombre": "Rollo etiquetas térmicas 50x25",
+      "existencia": 9,
+      "stock_minimo": 12,
+      "sucursal_id": "s00000000000000000000002",
+      "sucursal_nombre": "Sucursal Norte",
+      "ruta": "/inventario/productos",
+      "leida": false,
+      "fecha_creacion": "2026-12-03T22:05:28.768Z"
+    },
+    {
+      "_id": "9e229b839b1476bac11c1e77",
+      "empresa_id": "e00000000000000000000001",
+      "usuario_id": null,
+      "tipo": "inventario",
+      "titulo": "Stock bajo",
+      "mensaje": "Resma papel bond carta tiene 12 paquete(s) en Sucursal Sur; mínimo 15.",
+      "referencia_id": "p00000000000000000000010",
+      "producto_nombre": "Resma papel bond carta",
+      "existencia": 12,
+      "stock_minimo": 15,
+      "sucursal_id": "s00000000000000000000003",
+      "sucursal_nombre": "Sucursal Sur",
+      "ruta": "/inventario/productos",
+      "leida": false,
+      "fecha_creacion": "2026-12-03T22:05:28.768Z"
+    },
+    {
+      "_id": "512ef1b049a8eda87a07e749",
+      "empresa_id": "e00000000000000000000001",
+      "usuario_id": null,
+      "tipo": "inventario",
+      "titulo": "Stock bajo",
+      "mensaje": "Lector código de barras USB tiene 4 pieza(s) en Sucursal Sur; mínimo 4.",
+      "referencia_id": "p00000000000000000000011",
+      "producto_nombre": "Lector código de barras USB",
+      "existencia": 4,
+      "stock_minimo": 4,
+      "sucursal_id": "s00000000000000000000003",
+      "sucursal_nombre": "Sucursal Sur",
+      "ruta": "/inventario/productos",
+      "leida": false,
+      "fecha_creacion": "2026-12-03T22:05:28.768Z"
+    },
+    {
+      "_id": "4cd2e69021e494b9a6255379",
+      "empresa_id": "e00000000000000000000001",
+      "usuario_id": null,
+      "tipo": "inventario",
+      "titulo": "Stock bajo",
+      "mensaje": "Cinta canela empaque 48mm tiene 19 rollo(s) en Sucursal Sur; mínimo 25.",
+      "referencia_id": "p00000000000000000000012",
+      "producto_nombre": "Cinta canela empaque 48mm",
+      "existencia": 19,
+      "stock_minimo": 25,
+      "sucursal_id": "s00000000000000000000003",
+      "sucursal_nombre": "Sucursal Sur",
+      "ruta": "/inventario/productos",
+      "leida": false,
+      "fecha_creacion": "2026-12-03T22:05:28.768Z"
+    }
+  ],
+  "permisos": [
+    {
+      "_id": "perm00000000000000000001",
+      "nombre": "Consultar productos",
+      "codigo": "productos.consultar",
+      "descripcion": "Ver catálogo de productos y existencias",
+      "modulo": "Productos",
+      "accion": "Consultar",
+      "fecha_creacion": "2026-09-05T00:05:28.567Z"
+    },
+    {
+      "_id": "perm00000000000000000002",
+      "nombre": "Gestionar productos",
+      "codigo": "productos.gestionar",
+      "descripcion": "Crear, editar y desactivar productos (Web)",
+      "modulo": "Productos",
+      "accion": "Editar",
+      "fecha_creacion": "2026-09-05T00:05:28.567Z"
+    },
+    {
+      "_id": "perm00000000000000000003",
+      "nombre": "Movimientos de inventario",
+      "codigo": "inventario.movimientos",
+      "descripcion": "Registrar entradas, salidas y ajustes (Web)",
+      "modulo": "Inventario",
+      "accion": "Registrar",
+      "fecha_creacion": "2026-09-05T00:05:28.567Z"
+    },
+    {
+      "_id": "perm00000000000000000004",
+      "nombre": "Transferencias entre sucursales",
+      "codigo": "inventario.transferencias",
+      "descripcion": "Crear, enviar y recibir transferencias (Web)",
+      "modulo": "Inventario",
+      "accion": "Transferir",
+      "fecha_creacion": "2026-09-05T00:05:28.567Z"
+    },
+    {
+      "_id": "perm00000000000000000005",
+      "nombre": "Conteos físicos",
+      "codigo": "inventario.conteos",
+      "descripcion": "Ejecutar auditorías físicas de inventario (Web)",
+      "modulo": "Inventario",
+      "accion": "Auditar",
+      "fecha_creacion": "2026-09-05T00:05:28.567Z"
+    },
+    {
+      "_id": "perm00000000000000000006",
+      "nombre": "Gestionar compras",
+      "codigo": "compras.gestionar",
+      "descripcion": "Crear y recibir órdenes de compra (Web)",
+      "modulo": "Compras",
+      "accion": "Registrar",
+      "fecha_creacion": "2026-09-05T00:05:28.567Z"
+    },
+    {
+      "_id": "perm00000000000000000007",
+      "nombre": "Gestionar ventas",
+      "codigo": "ventas.gestionar",
+      "descripcion": "Registrar ventas, tickets y devoluciones (Web)",
+      "modulo": "Ventas",
+      "accion": "Registrar",
+      "fecha_creacion": "2026-09-05T00:05:28.567Z"
+    },
+    {
+      "_id": "perm00000000000000000008",
+      "nombre": "Reportes y exportación",
+      "codigo": "reportes.consultar",
+      "descripcion": "Consultar y exportar reportes ejecutivos",
+      "modulo": "Reportes",
+      "accion": "Consultar",
+      "fecha_creacion": "2026-09-05T00:05:28.567Z"
+    },
+    {
+      "_id": "perm00000000000000000009",
+      "nombre": "Administrar usuarios y roles",
+      "codigo": "usuarios.administrar",
+      "descripcion": "Crear cuentas, asignar roles y cerrar sesiones",
+      "modulo": "Usuarios",
+      "accion": "Administrar",
+      "fecha_creacion": "2026-09-05T00:05:28.567Z"
+    },
+    {
+      "_id": "perm00000000000000000010",
+      "nombre": "MongoDB, Auditoría y SaaS",
+      "codigo": "sistema.configurar",
+      "descripcion": "Respaldos MongoDB, bitácora y configuración SaaS",
+      "modulo": "Configuración",
+      "accion": "Administrar",
+      "fecha_creacion": "2026-09-05T00:05:28.567Z"
+    }
+  ],
+  "planes": [
+    {
+      "_id": "plan00000000000000000001",
+      "nombre": "Plan Básico",
+      "descripcion": "Ideal para comercios con una sola sucursal.",
+      "precio": 199,
+      "moneda": "MXN",
+      "periodo": "mensual",
+      "limite_usuarios": 3,
+      "limite_sucursales": 1,
+      "limite_productos": 500,
+      "funcionalidades": [
+        "Gestión de productos",
+        "Control de inventario",
+        "Alertas de stock bajo",
+        "Reportes básicos"
+      ],
+      "estado": true,
+      "fecha_creacion": "2026-08-06T00:05:28.768Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "plan00000000000000000002",
+      "nombre": "Plan Profesional Multi-Sucursal",
+      "descripcion": "Plataforma Web principal conectada a MongoDB + App Móvil Android y Smartwatch Wear OS de consulta.",
+      "precio": 599,
+      "moneda": "MXN",
+      "periodo": "mensual",
+      "limite_usuarios": 25,
+      "limite_sucursales": 20,
+      "limite_productos": 5000,
+      "funcionalidades": [
+        "Sucursales interconectadas en MongoDB",
+        "Transferencias entre sucursales",
+        "App Móvil + Wear OS en tiempo real",
+        "Compras, Ventas y Tickets",
+        "Respaldos MongoDB JSON desde el panel",
+        "Auditoría y exportación CSV"
+      ],
+      "estado": true,
+      "fecha_creacion": "2026-08-06T00:05:28.768Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "plan00000000000000000003",
+      "nombre": "Plan Empresarial SaaS",
+      "descripcion": "Operación ilimitada con MongoDB Atlas dedicado y SLA prioritario.",
+      "precio": 1499,
+      "moneda": "MXN",
+      "periodo": "mensual",
+      "limite_usuarios": 200,
+      "limite_sucursales": 100,
+      "limite_productos": 50000,
+      "funcionalidades": [
+        "Sucursales y usuarios ilimitados",
+        "Sincronización SSE en vivo",
+        "Respaldos automáticos en la nube",
+        "Soporte dedicado 24/7"
+      ],
+      "estado": true,
+      "fecha_creacion": "2026-08-06T00:05:28.768Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    }
+  ],
+  "productos": [
+    {
+      "_id": "p00000000000000000000001",
+      "empresa_id": "e00000000000000000000001",
+      "categoria_id": "c00000000000000000000001",
+      "proveedor_id": "prov00000000000000000001",
+      "nombre": "Teclado inalámbrico",
+      "descripcion": "Teclado inalámbrico USB 2.4 GHz ergonómico",
+      "codigo": "TEC-001",
+      "codigo_barras": "7501234567890",
+      "precio_venta": 450,
+      "costo": 300,
+      "unidad_medida": "Pieza",
+      "stock_minimo": 5,
+      "estado": true,
+      "fecha_creacion": "2026-09-15T00:05:28.767Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "p00000000000000000000002",
+      "empresa_id": "e00000000000000000000001",
+      "categoria_id": "c00000000000000000000001",
+      "proveedor_id": "prov00000000000000000001",
+      "nombre": "Mouse inalámbrico",
+      "descripcion": "Mouse óptico 2.4 GHz 1600 DPI",
+      "codigo": "MOU-001",
+      "codigo_barras": "7501234567891",
+      "precio_venta": 180,
+      "costo": 110,
+      "unidad_medida": "Pieza",
+      "stock_minimo": 5,
+      "estado": true,
+      "fecha_creacion": "2026-09-15T00:05:28.767Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "p00000000000000000000003",
+      "empresa_id": "e00000000000000000000001",
+      "categoria_id": "c00000000000000000000001",
+      "proveedor_id": "prov00000000000000000001",
+      "nombre": "Cable HDMI 2 m",
+      "descripcion": "Cable HDMI 2.0 alta velocidad 4K",
+      "codigo": "HDM-002",
+      "codigo_barras": "7501234567892",
+      "precio_venta": 120,
+      "costo": 60,
+      "unidad_medida": "Pieza",
+      "stock_minimo": 10,
+      "estado": true,
+      "fecha_creacion": "2026-09-15T00:05:28.767Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "p00000000000000000000004",
+      "empresa_id": "e00000000000000000000001",
+      "categoria_id": "c00000000000000000000002",
+      "proveedor_id": "prov00000000000000000002",
+      "nombre": "Cuaderno profesional",
+      "descripcion": "Cuaderno profesional 100 hojas raya pasta dura",
+      "codigo": "CUA-100",
+      "codigo_barras": "7501234567893",
+      "precio_venta": 45,
+      "costo": 25,
+      "unidad_medida": "Pieza",
+      "stock_minimo": 20,
+      "estado": true,
+      "fecha_creacion": "2026-09-15T00:05:28.767Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "p00000000000000000000005",
+      "empresa_id": "e00000000000000000000001",
+      "categoria_id": "c00000000000000000000002",
+      "proveedor_id": "prov00000000000000000002",
+      "nombre": "Bolígrafo azul (caja)",
+      "descripcion": "Caja con 12 piezas punto mediano",
+      "codigo": "BOL-012",
+      "codigo_barras": "7501234567894",
+      "precio_venta": 60,
+      "costo": 35,
+      "unidad_medida": "Caja",
+      "stock_minimo": 8,
+      "estado": true,
+      "fecha_creacion": "2026-09-15T00:05:28.767Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "p00000000000000000000006",
+      "empresa_id": "e00000000000000000000001",
+      "categoria_id": "c00000000000000000000003",
+      "proveedor_id": "prov00000000000000000001",
+      "nombre": "SSD NVMe 1 TB",
+      "descripcion": "Unidad de estado sólido M.2 PCIe Gen4",
+      "codigo": "SSD-1TB",
+      "codigo_barras": "7501234567895",
+      "precio_venta": 1490,
+      "costo": 980,
+      "unidad_medida": "Pieza",
+      "stock_minimo": 6,
+      "estado": true,
+      "fecha_creacion": "2026-10-05T00:05:28.767Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "p00000000000000000000007",
+      "empresa_id": "e00000000000000000000001",
+      "categoria_id": "c00000000000000000000003",
+      "proveedor_id": "prov00000000000000000001",
+      "nombre": "Router Wi-Fi 6 Dual Band",
+      "descripcion": "Enrutador AX1800 4 antenas Gigabit",
+      "codigo": "RTR-AX6",
+      "codigo_barras": "7501234567896",
+      "precio_venta": 1250,
+      "costo": 820,
+      "unidad_medida": "Pieza",
+      "stock_minimo": 4,
+      "estado": true,
+      "fecha_creacion": "2026-10-10T00:05:28.767Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "p00000000000000000000008",
+      "empresa_id": "e00000000000000000000001",
+      "categoria_id": "c00000000000000000000005",
+      "proveedor_id": "prov00000000000000000002",
+      "nombre": "Rollo etiquetas térmicas 50x25",
+      "descripcion": "Rollo con 1000 etiquetas autoadheribles para código de barras",
+      "codigo": "ETQ-050",
+      "codigo_barras": "7501234567897",
+      "precio_venta": 135,
+      "costo": 75,
+      "unidad_medida": "Rollo",
+      "stock_minimo": 12,
+      "estado": true,
+      "fecha_creacion": "2026-10-15T00:05:28.767Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "p00000000000000000000009",
+      "empresa_id": "e00000000000000000000001",
+      "categoria_id": "c00000000000000000000004",
+      "proveedor_id": "prov00000000000000000003",
+      "nombre": "Kit destornilladores precisión",
+      "descripcion": "Estuche magnético con 32 puntas para electrónica",
+      "codigo": "HER-032",
+      "codigo_barras": "7501234567898",
+      "precio_venta": 295,
+      "costo": 170,
+      "unidad_medida": "Kit",
+      "stock_minimo": 6,
+      "estado": true,
+      "fecha_creacion": "2026-10-20T00:05:28.767Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "p00000000000000000000010",
+      "empresa_id": "e00000000000000000000001",
+      "categoria_id": "c00000000000000000000005",
+      "proveedor_id": "prov00000000000000000002",
+      "nombre": "Resma papel bond carta",
+      "descripcion": "Paquete con 500 hojas 75 g/m² alta blancura",
+      "codigo": "PAP-500",
+      "codigo_barras": "7501234567899",
+      "precio_venta": 115,
+      "costo": 78,
+      "unidad_medida": "Paquete",
+      "stock_minimo": 15,
+      "estado": true,
+      "fecha_creacion": "2026-10-25T00:05:28.767Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "p00000000000000000000011",
+      "empresa_id": "e00000000000000000000001",
+      "categoria_id": "c00000000000000000000001",
+      "proveedor_id": "prov00000000000000000001",
+      "nombre": "Lector código de barras USB",
+      "descripcion": "Escáner láser 1D/2D plug & play con base",
+      "codigo": "ESC-2D1",
+      "codigo_barras": "7501234567900",
+      "precio_venta": 890,
+      "costo": 540,
+      "unidad_medida": "Pieza",
+      "stock_minimo": 4,
+      "estado": true,
+      "fecha_creacion": "2026-10-30T00:05:28.767Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "p00000000000000000000012",
+      "empresa_id": "e00000000000000000000001",
+      "categoria_id": "c00000000000000000000004",
+      "proveedor_id": "prov00000000000000000003",
+      "nombre": "Cinta canela empaque 48mm",
+      "descripcion": "Cinta adhesiva industrial de 150 metros",
+      "codigo": "CIN-150",
+      "codigo_barras": "7501234567901",
+      "precio_venta": 42,
+      "costo": 22,
+      "unidad_medida": "Rollo",
+      "stock_minimo": 25,
+      "estado": true,
+      "fecha_creacion": "2026-11-04T00:05:28.767Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    }
+  ],
+  "proveedores": [
+    {
+      "_id": "prov00000000000000000001",
+      "empresa_id": "e00000000000000000000001",
+      "nombre": "Distribuidora Tecnológica de Occidente",
+      "rfc": "DTO980412KL9",
+      "correo": "ventas@dto-tech.mx",
+      "telefono": "3336124500",
+      "direccion": "Av. Vallarta 2440, Guadalajara, Jal.",
+      "contacto": "Ing. Marcos Delgado",
+      "estado": true,
+      "fecha_creacion": "2026-09-07T00:05:28.767Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "prov00000000000000000002",
+      "empresa_id": "e00000000000000000000001",
+      "nombre": "Papelera Mayorista Jalisco S.A.",
+      "rfc": "PMJ050920RT4",
+      "correo": "pedidos@papelerajalisco.com",
+      "telefono": "3338109200",
+      "direccion": "Calz. Independencia Sur 890, Guadalajara, Jal.",
+      "contacto": "Lic. Patricia Herrera",
+      "estado": true,
+      "fecha_creacion": "2026-09-13T00:05:28.767Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "prov00000000000000000003",
+      "empresa_id": "e00000000000000000000001",
+      "nombre": "Suministros Industriales del Bajío",
+      "rfc": "SIB110218MN2",
+      "correo": "atencion@sibajio.mx",
+      "telefono": "3331207788",
+      "direccion": "Periférico Sur 5100, Tlaquepaque, Jal.",
+      "contacto": "Fernando Castañeda",
+      "estado": true,
+      "fecha_creacion": "2026-09-30T00:05:28.767Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    }
+  ],
+  "roles": [
+    {
+      "_id": "r00000000000000000000001",
+      "empresa_id": "e00000000000000000000001",
+      "nombre": "Administrador",
+      "descripcion": "Control total en la plataforma Web principal (MongoDB): sucursales, inventario, compras, ventas, reportes, auditoría y respaldos.",
+      "permisos": [
+        "perm00000000000000000001",
+        "perm00000000000000000002",
+        "perm00000000000000000003",
+        "perm00000000000000000004",
+        "perm00000000000000000005",
+        "perm00000000000000000006",
+        "perm00000000000000000007",
+        "perm00000000000000000008",
+        "perm00000000000000000009",
+        "perm00000000000000000010"
+      ],
+      "estado": true,
+      "fecha_creacion": "2026-09-05T00:05:28.567Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "r00000000000000000000002",
+      "empresa_id": "e00000000000000000000001",
+      "nombre": "Encargado de Sucursal",
+      "descripcion": "Gestión de inventario, transferencias, conteos, compras y ventas de su sucursal desde la plataforma Web.",
+      "permisos": [
+        "perm00000000000000000001",
+        "perm00000000000000000002",
+        "perm00000000000000000003",
+        "perm00000000000000000004",
+        "perm00000000000000000005",
+        "perm00000000000000000006",
+        "perm00000000000000000007",
+        "perm00000000000000000008"
+      ],
+      "estado": true,
+      "fecha_creacion": "2026-09-05T00:05:28.567Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "r00000000000000000000003",
+      "empresa_id": "e00000000000000000000001",
+      "nombre": "Operario (Solo Consulta Móvil/Reloj)",
+      "descripcion": "Consulta en tiempo real de stock, códigos de barras, kardex, historial y alertas en la app móvil Android y smartwatch Wear OS.",
+      "permisos": [
+        "perm00000000000000000001",
+        "perm00000000000000000008"
+      ],
+      "estado": true,
+      "fecha_creacion": "2026-09-05T00:05:28.567Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    }
+  ],
+  "sucursales": [
+    {
+      "_id": "s00000000000000000000001",
+      "empresa_id": "e00000000000000000000001",
+      "nombre": "Sucursal Centro",
+      "codigo": "SUC-001",
+      "telefono": "3312345678",
+      "correo": "centro@mistock.com",
+      "direccion": "Av. Juárez 123, Centro, Guadalajara, Jal.",
+      "encargado": "Carlos Ramírez",
+      "es_matriz": true,
+      "estado": true,
+      "fecha_creacion": "2026-09-05T00:05:28.567Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "s00000000000000000000002",
+      "empresa_id": "e00000000000000000000001",
+      "nombre": "Sucursal Norte",
+      "codigo": "SUC-002",
+      "telefono": "3319876543",
+      "correo": "norte@mistock.com",
+      "direccion": "Blvd. Norte 456, Zapopan, Jal.",
+      "encargado": "Laura Méndez",
+      "es_matriz": false,
+      "estado": true,
+      "fecha_creacion": "2026-09-20T00:05:28.567Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "s00000000000000000000003",
+      "empresa_id": "e00000000000000000000001",
+      "nombre": "Sucursal Sur",
+      "codigo": "SUC-003",
+      "telefono": "3315558899",
+      "correo": "sur@mistock.com",
+      "direccion": "Av. López Mateos Sur 1840, Tlajomulco, Jal.",
+      "encargado": "Roberto Silva",
+      "es_matriz": false,
+      "estado": true,
+      "fecha_creacion": "2026-10-05T00:05:28.567Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "s00000000000000000000004",
+      "empresa_id": "e00000000000000000000001",
+      "nombre": "Bodega Central",
+      "codigo": "BOD-004",
+      "telefono": "3314442211",
+      "correo": "bodega@mistock.com",
+      "direccion": "Parque Industrial El Salto Nave 12, Jalisco",
+      "encargado": "Ana Torres",
+      "es_matriz": false,
+      "estado": true,
+      "fecha_creacion": "2026-09-10T00:05:28.567Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    }
+  ],
+  "suscripciones": [
+    {
+      "_id": "sub000000000000000000001",
+      "empresa_id": "e00000000000000000000001",
+      "plan_id": "plan00000000000000000002",
+      "fecha_inicio": "2026-11-14T00:05:28.768Z",
+      "fecha_fin": "2026-12-14T00:05:28.768Z",
+      "estado": "activa",
+      "metodo_pago": "Tarjeta",
+      "precio_contratado": 599,
+      "renovacion_automatica": true,
+      "fecha_ultimo_pago": "2026-11-14T00:05:28.768Z",
+      "fecha_creacion": "2026-11-14T00:05:28.768Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    }
+  ],
+  "tickets": [
+    {
+      "_id": "tck00000000000000000001",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000001",
+      "venta_id": "vta00000000000000000001",
+      "folio": "TCK-0001",
+      "contenido": "Comprobante digital de venta VTA-0001",
+      "subtotal": 1890,
+      "impuestos": 302.4,
+      "descuento": 0,
+      "total": 2192.4,
+      "fecha_emision": "2026-12-03T00:05:28.768Z",
+      "formato": "HTML/PDF",
+      "archivo_url": "/api/v1/ventas/vta00000000000000000001/ticket"
+    },
+    {
+      "_id": "tck00000000000000000002",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000003",
+      "venta_id": "vta00000000000000000002",
+      "folio": "TCK-0002",
+      "contenido": "Comprobante digital de venta VTA-0002",
+      "subtotal": 4350,
+      "impuestos": 696,
+      "descuento": 0,
+      "total": 5046,
+      "fecha_emision": "2026-12-03T02:05:28.768Z",
+      "formato": "HTML/PDF",
+      "archivo_url": "/api/v1/ventas/vta00000000000000000002/ticket"
+    }
+  ],
+  "transferencias": [
+    {
+      "_id": "trf00000000000000000001",
+      "folio": "TRF-0001",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_origen_id": "s00000000000000000000004",
+      "sucursal_destino_id": "s00000000000000000000001",
+      "usuario_id": "u00000000000000000000002",
+      "usuario_nombre": "Giovanny Ramírez Huerta",
+      "productos": [
+        {
+          "producto_id": "p00000000000000000000004",
+          "nombre": "Cuaderno profesional",
+          "codigo": "CUA-100",
+          "cantidad": 15
+        }
+      ],
+      "estado": "recibida",
+      "observaciones": "Abasto semanal de papelería desde Bodega Central",
+      "fecha_creacion": "2026-12-02T00:05:28.768Z",
+      "fecha_envio": "2026-12-02T00:05:28.768Z",
+      "fecha_recepcion": "2026-12-03T00:05:28.768Z"
+    },
+    {
+      "_id": "trf00000000000000000002",
+      "folio": "TRF-0002",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_origen_id": "s00000000000000000000004",
+      "sucursal_destino_id": "s00000000000000000000002",
+      "usuario_id": "u00000000000000000000004",
+      "usuario_nombre": "Ana Torres Vega",
+      "productos": [
+        {
+          "producto_id": "p00000000000000000000003",
+          "nombre": "Cable HDMI 2 m",
+          "codigo": "HDM-002",
+          "cantidad": 20
+        },
+        {
+          "producto_id": "p00000000000000000000008",
+          "nombre": "Rollo etiquetas térmicas 50x25",
+          "codigo": "ETQ-050",
+          "cantidad": 15
+        }
+      ],
+      "estado": "enviada",
+      "observaciones": "En tránsito por mensajería interna hacia Sucursal Norte (alerta de stock bajo)",
+      "fecha_creacion": "2026-12-03T18:05:28.768Z",
+      "fecha_envio": "2026-12-03T20:05:28.768Z",
+      "fecha_recepcion": null
+    },
+    {
+      "_id": "trf00000000000000000003",
+      "folio": "TRF-0003",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_origen_id": "s00000000000000000000004",
+      "sucursal_destino_id": "s00000000000000000000001",
+      "usuario_id": "u00000000000000000000002",
+      "usuario_nombre": "Giovanny Ramírez Huerta",
+      "productos": [
+        {
+          "producto_id": "p00000000000000000000002",
+          "nombre": "Mouse inalámbrico",
+          "codigo": "MOU-001",
+          "cantidad": 15
+        },
+        {
+          "producto_id": "p00000000000000000000005",
+          "nombre": "Bolígrafo azul (caja)",
+          "codigo": "BOL-012",
+          "cantidad": 10
+        }
+      ],
+      "estado": "pendiente",
+      "observaciones": "Reposición urgente por alertas en Sucursal Centro",
+      "fecha_creacion": "2026-12-03T23:05:28.768Z",
+      "fecha_envio": null,
+      "fecha_recepcion": null
+    }
+  ],
+  "usuarios": [
+    {
+      "_id": "u00000000000000000000001",
+      "nombre": "Juan",
+      "apellidos": "Pérez López",
+      "correo": "operario@mistock.com",
+      "password": "scrypt$6df39fa7bd214a0c913a0f0c768a52d5$3414793a4527293d58c61ec832fd2c5d9a5a1179f17d724d2d9a090713c3b886",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000001",
+      "rol_id": "r00000000000000000000003",
+      "rol": "operario",
+      "estado": true,
+      "fecha_creacion": "2026-09-15T00:05:28.618Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "u00000000000000000000002",
+      "nombre": "Giovanny",
+      "apellidos": "Ramírez Huerta",
+      "correo": "admin@mistock.com",
+      "password": "scrypt$ea23f15f0d0c7d1beae84b2c1ac4d500$b8e24cf351643775e7f90d9f0ac51f6ee3f5c00d3843027840a0f7d80337582a",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000001",
+      "rol_id": "r00000000000000000000001",
+      "rol": "administrador",
+      "estado": true,
+      "fecha_creacion": "2026-09-05T00:05:28.669Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "u00000000000000000000003",
+      "nombre": "Laura",
+      "apellidos": "Méndez García",
+      "correo": "encargado@mistock.com",
+      "password": "scrypt$050b8389adb01c55aaaffb91ad166a6c$5b5c9f7b793e4824afe823b299df072e13431a7fd52cd12f5085b7987cf74eb7",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000002",
+      "rol_id": "r00000000000000000000002",
+      "rol": "encargado",
+      "estado": true,
+      "fecha_creacion": "2026-09-25T00:05:28.717Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    },
+    {
+      "_id": "u00000000000000000000004",
+      "nombre": "Ana",
+      "apellidos": "Torres Vega",
+      "correo": "bodega@mistock.com",
+      "password": "scrypt$45b7ddd90aa2d454ea987494d68a0c95$47365e1fab582894d04db1e3d7be20ea96ebf7c428953b793b63f1bc697e46b7",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000004",
+      "rol_id": "r00000000000000000000002",
+      "rol": "encargado",
+      "estado": true,
+      "fecha_creacion": "2026-09-30T00:05:28.767Z",
+      "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+    }
+  ],
+  "ventas": [
+    {
+      "_id": "vta00000000000000000001",
+      "folio": "VTA-0001",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000001",
+      "cliente_id": "cli000000000000000000001",
+      "usuario_id": "u00000000000000000000002",
+      "productos": [
+        {
+          "producto_id": "p00000000000000000000001",
+          "nombre": "Teclado inalámbrico",
+          "cantidad": 3,
+          "precio_unitario": 450,
+          "descuento": 0,
+          "subtotal": 1350
+        },
+        {
+          "producto_id": "p00000000000000000000002",
+          "nombre": "Mouse inalámbrico",
+          "cantidad": 3,
+          "precio_unitario": 180,
+          "descuento": 0,
+          "subtotal": 540
+        }
+      ],
+      "subtotal": 1890,
+      "impuestos": 302.4,
+      "descuento_total": 0,
+      "total": 2192.4,
+      "metodo_pago": "Tarjeta",
+      "estado": "completada",
+      "fecha_venta": "2026-12-03T00:05:28.768Z"
+    },
+    {
+      "_id": "vta00000000000000000002",
+      "folio": "VTA-0002",
+      "empresa_id": "e00000000000000000000001",
+      "sucursal_id": "s00000000000000000000003",
+      "cliente_id": "cli000000000000000000002",
+      "usuario_id": "u00000000000000000000002",
+      "productos": [
+        {
+          "producto_id": "p00000000000000000000007",
+          "nombre": "Router Wi-Fi 6 Dual Band",
+          "cantidad": 3,
+          "precio_unitario": 1250,
+          "descuento": 0,
+          "subtotal": 3750
+        },
+        {
+          "producto_id": "p00000000000000000000003",
+          "nombre": "Cable HDMI 2 m",
+          "cantidad": 5,
+          "precio_unitario": 120,
+          "descuento": 0,
+          "subtotal": 600
+        }
+      ],
+      "subtotal": 4350,
+      "impuestos": 696,
+      "descuento_total": 0,
+      "total": 5046,
+      "metodo_pago": "Transferencia",
+      "estado": "completada",
+      "fecha_venta": "2026-12-03T02:05:28.768Z"
+    }
+  ]
+}

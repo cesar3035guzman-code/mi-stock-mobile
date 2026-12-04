@@ -1,0 +1,80 @@
+[
+  {
+    "_id": "trf00000000000000000001",
+    "folio": "TRF-0001",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_origen_id": "s00000000000000000000004",
+    "sucursal_destino_id": "s00000000000000000000001",
+    "usuario_id": "u00000000000000000000002",
+    "usuario_nombre": "Giovanny Ramírez Huerta",
+    "productos": [
+      {
+        "producto_id": "p00000000000000000000004",
+        "nombre": "Cuaderno profesional",
+        "codigo": "CUA-100",
+        "cantidad": 15
+      }
+    ],
+    "estado": "recibida",
+    "observaciones": "Abasto semanal de papelería desde Bodega Central",
+    "fecha_creacion": "2026-12-02T00:05:28.768Z",
+    "fecha_envio": "2026-12-02T00:05:28.768Z",
+    "fecha_recepcion": "2026-12-03T00:05:28.768Z"
+  },
+  {
+    "_id": "trf00000000000000000002",
+    "folio": "TRF-0002",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_origen_id": "s00000000000000000000004",
+    "sucursal_destino_id": "s00000000000000000000002",
+    "usuario_id": "u00000000000000000000004",
+    "usuario_nombre": "Ana Torres Vega",
+    "productos": [
+      {
+        "producto_id": "p00000000000000000000003",
+        "nombre": "Cable HDMI 2 m",
+        "codigo": "HDM-002",
+        "cantidad": 20
+      },
+      {
+        "producto_id": "p00000000000000000000008",
+        "nombre": "Rollo etiquetas térmicas 50x25",
+        "codigo": "ETQ-050",
+        "cantidad": 15
+      }
+    ],
+    "estado": "enviada",
+    "observaciones": "En tránsito por mensajería interna hacia Sucursal Norte (alerta de stock bajo)",
+    "fecha_creacion": "2026-12-03T18:05:28.768Z",
+    "fecha_envio": "2026-12-03T20:05:28.768Z",
+    "fecha_recepcion": null
+  },
+  {
+    "_id": "trf00000000000000000003",
+    "folio": "TRF-0003",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_origen_id": "s00000000000000000000004",
+    "sucursal_destino_id": "s00000000000000000000001",
+    "usuario_id": "u00000000000000000000002",
+    "usuario_nombre": "Giovanny Ramírez Huerta",
+    "productos": [
+      {
+        "producto_id": "p00000000000000000000002",
+        "nombre": "Mouse inalámbrico",
+        "codigo": "MOU-001",
+        "cantidad": 15
+      },
+      {
+        "producto_id": "p00000000000000000000005",
+        "nombre": "Bolígrafo azul (caja)",
+        "codigo": "BOL-012",
+        "cantidad": 10
+      }
+    ],
+    "estado": "pendiente",
+    "observaciones": "Reposición urgente por alertas en Sucursal Centro",
+    "fecha_creacion": "2026-12-03T23:05:28.768Z",
+    "fecha_envio": null,
+    "fecha_recepcion": null
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "_id": "cli000000000000000000001",
+    "empresa_id": "e00000000000000000000001",
+    "nombre": "Sofía",
+    "apellidos": "Castellanos Ruiz",
+    "correo": "sofia.castellanos@despacho.mx",
+    "telefono": "3314567890",
+    "direccion": "Av. Américas 1450, Guadalajara, Jal.",
+    "rfc": "CARS920514AB1",
+    "estado": true,
+    "fecha_creacion": "2026-10-05T00:05:28.768Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  },
+  {
+    "_id": "cli000000000000000000002",
+    "empresa_id": "e00000000000000000000001",
+    "nombre": "Alejandro",
+    "apellidos": "Navarro Paredes",
+    "correo": "compras@colegiohorizonte.edu.mx",
+    "telefono": "3318902345",
+    "direccion": "Av. Patria 880, Zapopan, Jal.",
+    "rfc": "CHOR081103DF8",
+    "estado": true,
+    "fecha_creacion": "2026-10-20T00:05:28.768Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  },
+  {
+    "_id": "cli000000000000000000003",
+    "empresa_id": "e00000000000000000000001",
+    "nombre": "Público",
+    "apellidos": "General Mostrador",
+    "correo": "mostrador@mistock.com",
+    "telefono": "3312345678",
+    "direccion": "Guadalajara, Jalisco",
+    "rfc": "XAXX010101000",
+    "estado": true,
+    "fecha_creacion": "2026-09-05T00:05:28.768Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  }
+]

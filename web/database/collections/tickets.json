@@ -1,0 +1,32 @@
+[
+  {
+    "_id": "tck00000000000000000001",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000001",
+    "venta_id": "vta00000000000000000001",
+    "folio": "TCK-0001",
+    "contenido": "Comprobante digital de venta VTA-0001",
+    "subtotal": 1890,
+    "impuestos": 302.4,
+    "descuento": 0,
+    "total": 2192.4,
+    "fecha_emision": "2026-12-03T00:05:28.768Z",
+    "formato": "HTML/PDF",
+    "archivo_url": "/api/v1/ventas/vta00000000000000000001/ticket"
+  },
+  {
+    "_id": "tck00000000000000000002",
+    "empresa_id": "e00000000000000000000001",
+    "sucursal_id": "s00000000000000000000003",
+    "venta_id": "vta00000000000000000002",
+    "folio": "TCK-0002",
+    "contenido": "Comprobante digital de venta VTA-0002",
+    "subtotal": 4350,
+    "impuestos": 696,
+    "descuento": 0,
+    "total": 5046,
+    "fecha_emision": "2026-12-03T02:05:28.768Z",
+    "formato": "HTML/PDF",
+    "archivo_url": "/api/v1/ventas/vta00000000000000000002/ticket"
+  }
+]

@@ -1,0 +1,55 @@
+[
+  {
+    "_id": "r00000000000000000000001",
+    "empresa_id": "e00000000000000000000001",
+    "nombre": "Administrador",
+    "descripcion": "Control total en la plataforma Web principal (MongoDB): sucursales, inventario, compras, ventas, reportes, auditoría y respaldos.",
+    "permisos": [
+      "perm00000000000000000001",
+      "perm00000000000000000002",
+      "perm00000000000000000003",
+      "perm00000000000000000004",
+      "perm00000000000000000005",
+      "perm00000000000000000006",
+      "perm00000000000000000007",
+      "perm00000000000000000008",
+      "perm00000000000000000009",
+      "perm00000000000000000010"
+    ],
+    "estado": true,
+    "fecha_creacion": "2026-09-05T00:05:28.567Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  },
+  {
+    "_id": "r00000000000000000000002",
+    "empresa_id": "e00000000000000000000001",
+    "nombre": "Encargado de Sucursal",
+    "descripcion": "Gestión de inventario, transferencias, conteos, compras y ventas de su sucursal desde la plataforma Web.",
+    "permisos": [
+      "perm00000000000000000001",
+      "perm00000000000000000002",
+      "perm00000000000000000003",
+      "perm00000000000000000004",
+      "perm00000000000000000005",
+      "perm00000000000000000006",
+      "perm00000000000000000007",
+      "perm00000000000000000008"
+    ],
+    "estado": true,
+    "fecha_creacion": "2026-09-05T00:05:28.567Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  },
+  {
+    "_id": "r00000000000000000000003",
+    "empresa_id": "e00000000000000000000001",
+    "nombre": "Operario (Solo Consulta Móvil/Reloj)",
+    "descripcion": "Consulta en tiempo real de stock, códigos de barras, kardex, historial y alertas en la app móvil Android y smartwatch Wear OS.",
+    "permisos": [
+      "perm00000000000000000001",
+      "perm00000000000000000008"
+    ],
+    "estado": true,
+    "fecha_creacion": "2026-09-05T00:05:28.567Z",
+    "fecha_actualizacion": "2026-12-04T00:05:28.561Z"
+  }
+]
