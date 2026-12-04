@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, reactive, ref, watch } from 'vue';
 import BaseModal from '../components/BaseModal.vue';
+import IonIcon from '../components/IonIcon.vue';
 import { api, fmtDate } from '../services/api';
 import { useStore } from '../composables/useStore';
 
@@ -46,7 +47,7 @@ function openNew() {
 async function saveUser() {
   try {
     await api.post('/usuarios', { ...form });
-    toast('Usuario creado; ya puede iniciar sesión en Web y en la App Móvil', 'success');
+    toast('Usuario creado correctamente', 'success');
     modalOpen.value = false;
     triggerRefresh();
   } catch (err) {
@@ -79,11 +80,14 @@ async function killSession(id) {
   <div>
     <div class="page-header">
       <div>
-        <h1>Usuarios, Roles y Sesiones Activas</h1>
-        <p>Control de acceso RBAC por empresa y sucursal (Web Vue 3, App Móvil Android y Smartwatch)</p>
+        <h1>Usuarios</h1>
+        <p>Cuentas, roles y sesiones activas</p>
       </div>
       <div class="header-actions">
-        <button class="btn btn-primary" @click="openNew">＋ Nuevo usuario</button>
+        <button class="btn btn-primary" @click="openNew">
+          <IonIcon name="add" :size="15" />
+          <span>Nuevo usuario</span>
+        </button>
       </div>
     </div>
 

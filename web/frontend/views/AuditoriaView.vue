@@ -31,8 +31,8 @@ const filtered = computed(() => {
   <div>
     <div class="page-header">
       <div>
-        <h1>Bitácora de Auditoría</h1>
-        <p>Registro inmutable de todas las acciones críticas realizadas en Web, App Móvil y Smartwatch</p>
+        <h1>Auditoría</h1>
+        <p>Historial de actividad del sistema</p>
       </div>
     </div>
 

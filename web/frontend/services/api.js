@@ -177,9 +177,9 @@ export function statusMeta(estado) {
 }
 
 export function originMeta(origen) {
-  if (origen === 'app-movil') return { cls: 'badge-info', label: '📱 App Móvil' };
-  if (origen === 'smartwatch') return { cls: 'badge-purple', label: '⌚ Smartwatch' };
-  return { cls: 'badge-muted', label: '💻 Web' };
+  if (origen === 'app-movil') return { cls: 'badge-info', label: 'App Móvil' };
+  if (origen === 'smartwatch') return { cls: 'badge-info', label: 'Smartwatch' };
+  return { cls: 'badge-muted', label: 'Web' };
 }
 
 export function buildBarcodeBars(code = '7501234567890') {

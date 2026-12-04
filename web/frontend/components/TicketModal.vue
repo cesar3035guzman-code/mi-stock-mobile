@@ -1,5 +1,6 @@
 <script setup>
 import BaseModal from './BaseModal.vue';
+import IonIcon from './IonIcon.vue';
 import { fmtMoney, fmtDate } from '../services/api';
 
 defineProps({
@@ -15,10 +16,10 @@ function printTicket() {
 </script>
 
 <template>
-  <BaseModal :open="open && !!data" :title="`Comprobante Digital · ${data?.ticket?.folio || data?.venta?.folio || ''}`" @close="emit('close')">
+  <BaseModal :open="open && !!data" :title="`Comprobante · ${data?.ticket?.folio || data?.venta?.folio || ''}`" @close="emit('close')">
     <div v-if="data" class="ticket-paper">
       <div style="text-align: center;">
-        <strong style="font-size: 16px;">{{ data.empresa?.nombre || 'MI-STOCK' }}</strong><br />
+        <strong style="font-size: 16px;">{{ data.empresa?.nombre || 'Mi-Stock' }}</strong><br />
         <span>{{ data.empresa?.razon_social }}</span><br />
         <span>RFC: {{ data.empresa?.rfc }}</span><br />
         <span>{{ data.sucursal?.nombre }} ({{ data.sucursal?.codigo }})</span>
@@ -42,11 +43,14 @@ function printTicket() {
       <div class="ticket-row"><span>IVA (16%):</span><span>{{ fmtMoney(data.venta?.impuestos) }}</span></div>
       <div class="ticket-row" style="font-size: 15px;"><strong>TOTAL:</strong><strong>{{ fmtMoney(data.venta?.total) }}</strong></div>
       <hr />
-      <div style="text-align: center; font-size: 11px;">¡Gracias por su compra!<br />Emitido por Mi-Stock SaaS (Vue 3)</div>
+      <div style="text-align: center; font-size: 11px;">Gracias por su compra<br />Mi-Stock</div>
     </div>
 
     <div style="display: flex; justify-content: center; gap: 10px; margin-top: 16px;">
-      <button class="btn btn-primary" @click="printTicket">🖨️ Imprimir Ticket</button>
+      <button class="btn btn-primary" @click="printTicket">
+        <IonIcon name="printer" :size="15" />
+        <span>Imprimir ticket</span>
+      </button>
       <button class="btn btn-secondary" @click="emit('close')">Cerrar</button>
     </div>
   </BaseModal>

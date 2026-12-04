@@ -2,6 +2,7 @@
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import BaseModal from '../components/BaseModal.vue';
 import TicketModal from '../components/TicketModal.vue';
+import IonIcon from '../components/IonIcon.vue';
 import { api, downloadCsv, fmtMoney, fmtDate, statusMeta } from '../services/api';
 import { useStore } from '../composables/useStore';
 
@@ -126,13 +127,19 @@ async function saveClient() {
   <div>
     <div class="page-header">
       <div>
-        <h1>Ventas, Tickets y Clientes</h1>
-        <p>Punto de venta multi-sucursal con descuento automático de inventario, generación de ticket y devoluciones</p>
+        <h1>Ventas</h1>
+        <p>Registro de ventas, tickets y clientes</p>
       </div>
       <div class="header-actions">
-        <button class="btn btn-secondary" @click="downloadCsv('/reportes/exportar', 'mi-stock-ventas.csv', { tipo: 'ventas' })">⬇ Exportar CSV</button>
-        <button class="btn btn-secondary" @click="cliModal = true">＋ Nuevo cliente</button>
-        <button class="btn btn-mint" @click="openSaleModal">🧾 Registrar venta</button>
+        <button class="btn btn-secondary" @click="downloadCsv('/reportes/exportar', 'mi-stock-ventas.csv', { tipo: 'ventas' })">
+          <IonIcon name="download" :size="15" />
+          <span>Exportar CSV</span>
+        </button>
+        <button class="btn btn-secondary" @click="cliModal = true">Nuevo cliente</button>
+        <button class="btn btn-primary" @click="openSaleModal">
+          <IonIcon name="receipt" :size="15" />
+          <span>Nueva venta</span>
+        </button>
       </div>
     </div>
 
@@ -154,11 +161,11 @@ async function saveClient() {
               <td>{{ v.cliente_nombre }}</td>
               <td><div v-for="p in v.productos" :key="p.producto_id" style="font-size: 12px;">• {{ p.nombre }} ×{{ p.cantidad }}</div></td>
               <td><span class="badge badge-muted">{{ v.metodo_pago }}</span></td>
-              <td class="num"><strong style="color: var(--mint);">{{ fmtMoney(v.total) }}</strong></td>
+              <td class="num"><strong style="color: var(--primary-light);">{{ fmtMoney(v.total) }}</strong></td>
               <td><span class="badge" :class="statusMeta(v.estado).cls">{{ statusMeta(v.estado).label }}</span></td>
               <td>
                 <div style="display: flex; gap: 5px; flex-wrap: wrap;">
-                  <button class="btn btn-secondary btn-xs" @click="openTicket(v._id)">🧾 Ticket</button>
+                  <button class="btn btn-secondary btn-xs" @click="openTicket(v._id)">Ticket</button>
                   <button v-if="v.estado === 'completada'" class="btn btn-warning btn-xs" @click="returnSale(v._id)">Devolución</button>
                   <button v-if="v.estado === 'completada'" class="btn btn-danger btn-xs" @click="cancelSale(v._id)">Cancelar</button>
                 </div>
@@ -216,7 +223,7 @@ async function saveClient() {
           <option v-for="p in productos" :key="p._id" :value="p._id">{{ p.nombre }} · {{ fmtMoney(p.precio_venta) }}</option>
         </select>
         <input v-model.number="addQty" class="input" type="number" min="1" style="width: 90px;" />
-        <button type="button" class="btn btn-primary" @click="addToCart">＋ Agregar</button>
+        <button type="button" class="btn btn-primary" @click="addToCart">Agregar</button>
       </div>
 
       <div class="table-wrap" style="margin-bottom: 14px;">
@@ -228,7 +235,7 @@ async function saveClient() {
               <td class="num">{{ item.cantidad }}</td>
               <td class="num">{{ fmtMoney(item.precio_unitario) }}</td>
               <td class="num"><strong>{{ fmtMoney(item.cantidad * item.precio_unitario) }}</strong></td>
-              <td><button class="btn btn-danger btn-xs" @click="cart.splice(idx, 1)">✕</button></td>
+              <td><button class="btn btn-danger btn-xs" @click="cart.splice(idx, 1)">Quitar</button></td>
             </tr>
             <tr v-if="!cart.length"><td colspan="5" class="empty-state" style="padding: 18px;">Agrega productos al carrito</td></tr>
           </tbody>
@@ -237,12 +244,12 @@ async function saveClient() {
 
       <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--bg-deep); border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px;">
         <div style="font-size: 13px; color: var(--text-2);">Subtotal: {{ fmtMoney(subtotal) }} · IVA (16%): {{ fmtMoney(iva) }}</div>
-        <div class="num" style="font-size: 20px; font-weight: 800; color: var(--mint);">{{ fmtMoney(grandTotal) }}</div>
+        <div class="num" style="font-size: 20px; font-weight: 800; color: var(--primary-light);">{{ fmtMoney(grandTotal) }}</div>
       </div>
 
       <div style="display: flex; justify-content: flex-end; gap: 10px;">
         <button type="button" class="btn btn-secondary" @click="saleModal = false">Cancelar</button>
-        <button type="button" class="btn btn-mint" @click="submitSale">✓ Completar venta y emitir ticket</button>
+        <button type="button" class="btn btn-primary" @click="submitSale">Completar venta</button>
       </div>
     </BaseModal>
 

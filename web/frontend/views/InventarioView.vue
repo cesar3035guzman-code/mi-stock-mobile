@@ -2,7 +2,8 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import BaseModal from '../components/BaseModal.vue';
 import BarcodeLabel from '../components/BarcodeLabel.vue';
-import { api, fmtMoney, fmtNum, fmtDate, originMeta } from '../services/api';
+import IonIcon from '../components/IonIcon.vue';
+import { api, fmtMoney, fmtNum, fmtDate } from '../services/api';
 import { useStore } from '../composables/useStore';
 
 const { state } = useStore();
@@ -12,7 +13,6 @@ const items = ref([]);
 const movs = ref([]);
 const search = ref('');
 const onlyLow = ref(false);
-const originFilter = ref('');
 const typeFilter = ref('');
 
 const kardexOpen = ref(false);
@@ -49,7 +49,7 @@ const filteredStock = computed(() => {
 });
 
 const filteredMovs = computed(() =>
-  movs.value.filter((m) => (!originFilter.value || (m.origen || 'web') === originFilter.value) && (!typeFilter.value || m.tipo === typeFilter.value))
+  movs.value.filter((m) => !typeFilter.value || m.tipo === typeFilter.value)
 );
 
 async function openKardex(productoId, nombre) {
@@ -83,14 +83,17 @@ function openBarcodeModal() {
   <div>
     <div class="page-header">
       <div>
-        <h1>Inventario y Kardex</h1>
-        <p>Control de existencias por sucursal, entradas, salidas, ajustes y trazabilidad por dispositivo</p>
+        <h1>Inventario</h1>
+        <p>Existencias por sucursal, entradas, salidas y ajustes</p>
       </div>
       <div class="header-actions">
-        <button class="btn btn-secondary" @click="openBarcodeModal">📷 Buscar por código de barras</button>
-        <button class="btn btn-success" @click="state.quickModal = { type: 'movement', payload: { tipo: 'entrada' } }">＋ Entrada</button>
-        <button class="btn btn-warning" @click="state.quickModal = { type: 'movement', payload: { tipo: 'salida' } }">－ Salida</button>
-        <button class="btn btn-secondary" @click="state.quickModal = { type: 'movement', payload: { tipo: 'ajuste' } }">⚖ Ajuste</button>
+        <button class="btn btn-secondary" @click="openBarcodeModal">
+          <IonIcon name="barcode" :size="15" />
+          <span>Buscar código</span>
+        </button>
+        <button class="btn btn-success" @click="state.quickModal = { type: 'movement', payload: { tipo: 'entrada' } }">Entrada</button>
+        <button class="btn btn-danger" @click="state.quickModal = { type: 'movement', payload: { tipo: 'salida' } }">Salida</button>
+        <button class="btn btn-secondary" @click="state.quickModal = { type: 'movement', payload: { tipo: 'ajuste' } }">Ajuste</button>
       </div>
     </div>
 
@@ -128,7 +131,7 @@ function openBarcodeModal() {
               <td>{{ i.sucursal_nombre }}</td>
               <td style="font-size: 12px; color: var(--text-2);">{{ i.ubicacion || '—' }}</td>
               <td class="num">
-                <strong :style="{ fontSize: '16px', color: i.existencia <= i.stock_minimo ? '#FF8A80' : '#69F0AE' }">{{ fmtNum(i.existencia) }}</strong>
+                <strong :style="{ fontSize: '16px', color: i.existencia <= i.stock_minimo ? 'var(--danger)' : 'var(--success)' }">{{ fmtNum(i.existencia) }}</strong>
                 <small style="margin-left: 4px;">{{ i.unidad_medida }}</small>
               </td>
               <td class="num">{{ i.stock_minimo }}</td>
@@ -139,8 +142,8 @@ function openBarcodeModal() {
               </td>
               <td>
                 <div style="display: flex; gap: 5px;">
-                  <button class="btn btn-success btn-xs" @click="state.quickModal = { type: 'movement', payload: { tipo: 'entrada', producto_id: i.producto_id, sucursal_id: i.sucursal_id } }">＋</button>
-                  <button class="btn btn-warning btn-xs" @click="state.quickModal = { type: 'movement', payload: { tipo: 'salida', producto_id: i.producto_id, sucursal_id: i.sucursal_id } }">－</button>
+                  <button class="btn btn-success btn-xs" @click="state.quickModal = { type: 'movement', payload: { tipo: 'entrada', producto_id: i.producto_id, sucursal_id: i.sucursal_id } }">+</button>
+                  <button class="btn btn-danger btn-xs" @click="state.quickModal = { type: 'movement', payload: { tipo: 'salida', producto_id: i.producto_id, sucursal_id: i.sucursal_id } }">-</button>
                   <button class="btn btn-secondary btn-xs" @click="openKardex(i.producto_id, i.producto_nombre)">Kardex</button>
                 </div>
               </td>
@@ -155,13 +158,7 @@ function openBarcodeModal() {
 
     <div v-else class="card">
       <div class="toolbar">
-        <select v-model="originFilter" class="input" style="max-width: 200px;">
-          <option value="">Todos los orígenes</option>
-          <option value="web">💻 Web</option>
-          <option value="app-movil">📱 App Móvil</option>
-          <option value="smartwatch">⌚ Smartwatch</option>
-        </select>
-        <select v-model="typeFilter" class="input" style="max-width: 180px;">
+        <select v-model="typeFilter" class="input" style="max-width: 190px;">
           <option value="">Todos los tipos</option>
           <option value="entrada">Entradas</option>
           <option value="salida">Salidas</option>
@@ -179,7 +176,6 @@ function openBarcodeModal() {
               <th>Tipo</th>
               <th>Cant.</th>
               <th>Anterior → Actual</th>
-              <th>Origen</th>
               <th>Responsable / Motivo</th>
             </tr>
           </thead>
@@ -191,14 +187,13 @@ function openBarcodeModal() {
               <td><span class="badge" :class="m.tipo === 'entrada' ? 'badge-success' : m.tipo === 'salida' ? 'badge-danger' : 'badge-info'">{{ m.tipo }}</span></td>
               <td class="num"><strong>{{ fmtNum(m.cantidad) }}</strong></td>
               <td class="num">{{ fmtNum(m.stock_anterior) }} → <strong>{{ fmtNum(m.stock_actual) }}</strong></td>
-              <td><span class="badge" :class="originMeta(m.origen).cls">{{ originMeta(m.origen).label }}</span></td>
               <td>
                 <div style="font-size: 12px;"><strong>{{ m.usuario_nombre }}</strong></div>
-                <div style="font-size: 11.5px; color: var(--text-2);">{{ m.motivo }}</div>
+                <div style="font-size: 11.5px; color: var(--text2);">{{ m.motivo }}</div>
               </td>
             </tr>
             <tr v-if="!filteredMovs.length">
-              <td colspan="8" class="empty-state">Sin movimientos</td>
+              <td colspan="7" class="empty-state">Sin movimientos</td>
             </tr>
           </tbody>
         </table>
@@ -210,7 +205,7 @@ function openBarcodeModal() {
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Fecha</th><th>Sucursal</th><th>Tipo</th><th>Cant.</th><th>Anterior → Actual</th><th>Origen</th><th>Usuario / Motivo</th></tr>
+            <tr><th>Fecha</th><th>Sucursal</th><th>Tipo</th><th>Cant.</th><th>Anterior → Actual</th><th>Usuario / Motivo</th></tr>
           </thead>
           <tbody>
             <tr v-for="m in kardexList" :key="m._id">
@@ -219,11 +214,10 @@ function openBarcodeModal() {
               <td><span class="badge" :class="m.tipo === 'entrada' ? 'badge-success' : m.tipo === 'salida' ? 'badge-danger' : 'badge-info'">{{ m.tipo }}</span></td>
               <td class="num"><strong>{{ fmtNum(m.cantidad) }}</strong></td>
               <td class="num">{{ fmtNum(m.stock_anterior) }} → <strong>{{ fmtNum(m.stock_actual) }}</strong></td>
-              <td><span class="badge" :class="originMeta(m.origen).cls">{{ originMeta(m.origen).label }}</span></td>
-              <td><div>{{ m.usuario_nombre }}</div><small style="color: var(--text-2);">{{ m.motivo }}</small></td>
+              <td><div>{{ m.usuario_nombre }}</div><small style="color: var(--text2);">{{ m.motivo }}</small></td>
             </tr>
             <tr v-if="!kardexList.length">
-              <td colspan="7" class="empty-state">Este producto no tiene movimientos registrados aún.</td>
+              <td colspan="6" class="empty-state">Este producto no tiene movimientos registrados aún.</td>
             </tr>
           </tbody>
         </table>
@@ -231,7 +225,7 @@ function openBarcodeModal() {
     </BaseModal>
 
     <!-- Modal Código de Barras -->
-    <BaseModal :open="barcodeOpen" title="Consulta rápida por código de barras (Compatible App Móvil)" @close="barcodeOpen = false">
+    <BaseModal :open="barcodeOpen" title="Buscar por código de barras" @close="barcodeOpen = false">
       <div class="form-group">
         <label class="field-label">Escanea o escribe el código de barras (EAN-13)</label>
         <div style="display: flex; gap: 8px;">
@@ -259,8 +253,8 @@ function openBarcodeModal() {
           <BarcodeLabel :code="barcodeResult.codigo_barras" />
         </div>
         <div style="display: flex; gap: 8px; margin-top: 14px;">
-          <button class="btn btn-success btn-sm" @click="barcodeOpen = false; state.quickModal = { type: 'movement', payload: { tipo: 'entrada', producto_id: barcodeResult._id } }">＋ Entrada</button>
-          <button class="btn btn-warning btn-sm" @click="barcodeOpen = false; state.quickModal = { type: 'movement', payload: { tipo: 'salida', producto_id: barcodeResult._id } }">－ Salida</button>
+          <button class="btn btn-success btn-sm" @click="barcodeOpen = false; state.quickModal = { type: 'movement', payload: { tipo: 'entrada', producto_id: barcodeResult._id } }">Entrada</button>
+          <button class="btn btn-danger btn-sm" @click="barcodeOpen = false; state.quickModal = { type: 'movement', payload: { tipo: 'salida', producto_id: barcodeResult._id } }">Salida</button>
         </div>
       </div>
     </BaseModal>

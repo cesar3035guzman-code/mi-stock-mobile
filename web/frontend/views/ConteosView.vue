@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, ref, watch } from 'vue';
 import BaseModal from '../components/BaseModal.vue';
+import IonIcon from '../components/IonIcon.vue';
 import { api, fmtNum, fmtDate, statusMeta } from '../services/api';
 import { useStore } from '../composables/useStore';
 
@@ -64,11 +65,14 @@ async function submitCount() {
   <div>
     <div class="page-header">
       <div>
-        <h1>Conteos Físicos de Inventario</h1>
-        <p>Audita existencias físicas contra el sistema, detecta mermas o sobrantes y ajusta el stock con trazabilidad</p>
+        <h1>Conteos físicos</h1>
+        <p>Verificación de existencias físicas contra sistema</p>
       </div>
       <div class="header-actions">
-        <button class="btn btn-primary" @click="openNew">📋 Nuevo conteo físico</button>
+        <button class="btn btn-primary" @click="openNew">
+          <IonIcon name="clipboard" :size="15" />
+          <span>Nuevo conteo</span>
+        </button>
       </div>
     </div>
 
@@ -150,7 +154,7 @@ async function submitCount() {
 
         <div style="display: flex; justify-content: flex-end; gap: 10px;">
           <button type="button" class="btn btn-secondary" @click="modalOpen = false">Cancelar</button>
-          <button type="submit" class="btn btn-mint">Finalizar y guardar conteo</button>
+          <button type="submit" class="btn btn-primary">Guardar conteo</button>
         </div>
       </form>
     </BaseModal>

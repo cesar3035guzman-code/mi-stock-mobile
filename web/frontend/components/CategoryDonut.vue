@@ -6,7 +6,7 @@ const props = defineProps({
   categories: { type: Array, default: () => [] },
 });
 
-const PALETTE = ['#1E88E5', '#14D3A2', '#29B6F6', '#9C6BFF', '#FFB300', '#F44336'];
+const PALETTE = ['#1E88E5', '#42A5F5', '#29B6F6', '#00C853', '#FFB300', '#F44336'];
 const radius = 56;
 const circumference = 2 * Math.PI * radius;
 
@@ -48,7 +48,7 @@ const slices = computed(() => {
         transform="rotate(-90 75 75)"
       />
       <text x="75" y="71" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">{{ fmtNum(total) }}</text>
-      <text x="75" y="88" text-anchor="middle" fill="#94A3B8" font-size="10">UNIDADES</text>
+      <text x="75" y="88" text-anchor="middle" fill="#90A4AE" font-size="10">UNIDADES</text>
     </svg>
     <div style="flex: 1; min-width: 160px; display: flex; flex-direction: column; gap: 8px;">
       <div

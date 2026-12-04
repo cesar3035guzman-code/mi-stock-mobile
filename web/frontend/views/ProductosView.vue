@@ -2,6 +2,7 @@
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import BaseModal from '../components/BaseModal.vue';
 import BarcodeLabel from '../components/BarcodeLabel.vue';
+import IonIcon from '../components/IonIcon.vue';
 import { api, downloadCsv, fmtMoney, fmtNum } from '../services/api';
 import { useStore } from '../composables/useStore';
 
@@ -148,13 +149,19 @@ function marginOf(p) {
   <div>
     <div class="page-header">
       <div>
-        <h1>Productos y Categorías</h1>
-        <p>Catálogo maestro compartido con la app Android (escaneo de códigos de barras) y el smartwatch</p>
+        <h1>Productos</h1>
+        <p>Catálogo de productos y categorías</p>
       </div>
       <div class="header-actions">
-        <button class="btn btn-secondary" @click="downloadCsv('/productos/exportar', 'mi-stock-productos.csv')">⬇ Exportar CSV</button>
-        <button class="btn btn-secondary" @click="catModalOpen = true">＋ Categoría</button>
-        <button class="btn btn-primary" @click="openCreateProduct">＋ Nuevo producto</button>
+        <button class="btn btn-secondary" @click="downloadCsv('/productos/exportar', 'mi-stock-productos.csv')">
+          <IonIcon name="download" :size="15" />
+          <span>Exportar CSV</span>
+        </button>
+        <button class="btn btn-secondary" @click="catModalOpen = true">Nueva categoría</button>
+        <button class="btn btn-primary" @click="openCreateProduct">
+          <IonIcon name="add" :size="15" />
+          <span>Nuevo producto</span>
+        </button>
       </div>
     </div>
 
@@ -197,12 +204,14 @@ function marginOf(p) {
                 <small style="color: var(--text-2);">Costo {{ fmtMoney(p.costo) }} · {{ marginOf(p) }}% mg</small>
               </td>
               <td class="num">
-                <strong :style="{ fontSize: '15px', color: p.stock <= p.stock_minimo ? '#FF8A80' : '#69F0AE' }">{{ fmtNum(p.stock) }}</strong>
+                <strong :style="{ fontSize: '15px', color: p.stock <= p.stock_minimo ? 'var(--danger)' : 'var(--success)' }">{{ fmtNum(p.stock) }}</strong>
               </td>
               <td class="num">{{ p.stock_minimo }}</td>
               <td>
                 <div style="display: flex; gap: 5px;">
-                  <button class="btn btn-secondary btn-xs" title="Ver código de barras" @click="barcodeProduct = p">🏷️</button>
+                  <button class="btn btn-secondary btn-xs" title="Ver código de barras" @click="barcodeProduct = p">
+                    <IonIcon name="barcode" :size="13" />
+                  </button>
                   <button class="btn btn-secondary btn-xs" @click="openEditProduct(p)">Editar</button>
                   <button class="btn btn-danger btn-xs" @click="deactivateProduct(p._id)">Baja</button>
                 </div>
@@ -310,8 +319,8 @@ function marginOf(p) {
         <h3 style="margin-bottom: 6px;">{{ barcodeProduct.nombre }}</h3>
         <p style="color: var(--text-2); margin-bottom: 16px;">{{ barcodeProduct.descripcion }} · <strong>{{ fmtMoney(barcodeProduct.precio_venta) }}</strong></p>
         <BarcodeLabel :code="barcodeProduct.codigo_barras" />
-        <p style="font-size: 12px; color: var(--text-2); margin-top: 16px;">
-          Escanea este código desde la app <strong>mi-stock-mobile</strong> para consultar stock o registrar movimientos al instante.
+        <p style="font-size: 12px; color: var(--text2); margin-top: 16px;">
+          Código EAN-13 listo para impresión y escaneo.
         </p>
       </div>
     </BaseModal>

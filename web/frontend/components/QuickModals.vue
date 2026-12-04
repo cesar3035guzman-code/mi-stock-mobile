@@ -155,7 +155,7 @@ async function submitTransfer() {
         <button
           type="submit"
           class="btn"
-          :class="movForm.tipo === 'entrada' ? 'btn-mint' : movForm.tipo === 'salida' ? 'btn-warning' : 'btn-primary'"
+          :class="movForm.tipo === 'salida' ? 'btn-danger' : 'btn-primary'"
           :disabled="busy"
         >
           Confirmar {{ movForm.tipo }}
@@ -199,7 +199,7 @@ async function submitTransfer() {
       </div>
       <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;">
         <button type="button" class="btn btn-secondary" @click="close">Cancelar</button>
-        <button type="submit" class="btn btn-mint" :disabled="busy">Crear transferencia</button>
+        <button type="submit" class="btn btn-primary" :disabled="busy">Crear transferencia</button>
       </div>
     </form>
   </BaseModal>

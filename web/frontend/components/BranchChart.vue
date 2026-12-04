@@ -6,7 +6,7 @@ const props = defineProps({
   branches: { type: Array, default: () => [] },
 });
 
-const PALETTE = ['#1E88E5', '#14D3A2', '#29B6F6', '#9C6BFF', '#FFB300', '#F44336'];
+const PALETTE = ['#1E88E5', '#42A5F5', '#29B6F6', '#00C853', '#FFB300', '#F44336'];
 const maxUnits = computed(() => Math.max(...props.branches.map((b) => b.unidades || 0), 1));
 </script>
 

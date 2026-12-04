@@ -10,7 +10,7 @@ const state = reactive({
   activeTransfers: 0,
   sseOnline: false,
   mongo: { connected: false, engine: 'MongoDB', db_name: 'mi_stock', total_documentos: 0 },
-  soloLecturaMovil: true,
+  soloLecturaMovil: false,
   pendingSearch: '',
   refreshTick: 0,
   toasts: [],
@@ -77,11 +77,8 @@ export async function enterApp(user) {
     },
     onEvent: (ev, payload) => {
       if (ev === 'movement' && payload.origen && payload.origen !== 'web') {
-        const dev = payload.origen === 'smartwatch' ? '⌚ Smartwatch' : '📱 App Móvil';
         const m = payload.movimiento;
-        toast(`${dev}: ${m.tipo} ×${m.cantidad} de ${m.producto_nombre} (${m.sucursal_nombre})`, 'mint', 5000);
-      } else if (ev === 'session' && payload.dispositivo && !/web/i.test(payload.dispositivo)) {
-        toast(`🔗 ${payload.usuario} conectado desde ${payload.dispositivo}`, 'info', 4500);
+        toast(`${m.tipo === 'entrada' ? 'Entrada' : 'Salida'} x${m.cantidad} · ${m.producto_nombre} (${m.sucursal_nombre})`, 'info', 4000);
       }
       clearTimeout(timer);
       timer = setTimeout(() => {

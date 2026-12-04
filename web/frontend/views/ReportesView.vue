@@ -2,6 +2,7 @@
 import { onMounted, ref, watch } from 'vue';
 import BranchChart from '../components/BranchChart.vue';
 import CategoryDonut from '../components/CategoryDonut.vue';
+import IonIcon from '../components/IonIcon.vue';
 import { api, downloadCsv, fmtMoney, fmtNum } from '../services/api';
 import { useStore } from '../composables/useStore';
 
@@ -25,14 +26,14 @@ function exp(tipo) {
   <div v-if="r">
     <div class="page-header">
       <div>
-        <h1>Reportes y Analítica Operativa</h1>
-        <p>Indicadores financieros, comparativa entre sucursales y exportación directa a CSV para Excel</p>
+        <h1>Reportes</h1>
+        <p>Resumen financiero y exportación a CSV</p>
       </div>
       <div class="header-actions">
-        <button class="btn btn-secondary" @click="exp('inventario')">⬇ CSV Inventario</button>
-        <button class="btn btn-secondary" @click="exp('movimientos')">⬇ CSV Movimientos</button>
-        <button class="btn btn-secondary" @click="exp('ventas')">⬇ CSV Ventas</button>
-        <button class="btn btn-mint" @click="exp('transferencias')">⬇ CSV Transferencias</button>
+        <button class="btn btn-secondary" @click="exp('inventario')"><IonIcon name="download" :size="14" /><span>Inventario</span></button>
+        <button class="btn btn-secondary" @click="exp('movimientos')"><IonIcon name="download" :size="14" /><span>Movimientos</span></button>
+        <button class="btn btn-secondary" @click="exp('ventas')"><IonIcon name="download" :size="14" /><span>Ventas</span></button>
+        <button class="btn btn-primary" @click="exp('transferencias')"><IonIcon name="download" :size="14" /><span>Transferencias</span></button>
       </div>
     </div>
 
@@ -61,11 +62,11 @@ function exp(tipo) {
 
     <div class="grid grid-2">
       <div class="card">
-        <div class="card-header"><div class="card-title">🏢 Comparativa de Inventario por Sucursal</div></div>
+        <div class="card-header"><div class="card-title">Inventario por sucursal</div></div>
         <BranchChart :branches="r.por_sucursal" />
       </div>
       <div class="card">
-        <div class="card-header"><div class="card-title">🏷️ Distribución por Categoría</div></div>
+        <div class="card-header"><div class="card-title">Distribución por categoría</div></div>
         <CategoryDonut :categories="r.por_categoria" />
       </div>
     </div>

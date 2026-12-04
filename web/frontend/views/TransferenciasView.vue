@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue';
 import { api, downloadCsv, fmtDate, statusMeta } from '../services/api';
+import IonIcon from '../components/IonIcon.vue';
 import { useStore } from '../composables/useStore';
 
 const { state, toast, refreshBadges, triggerRefresh } = useStore();
@@ -38,12 +39,18 @@ function exportCsv() {
   <div>
     <div class="page-header">
       <div>
-        <h1>Transferencias entre Sucursales</h1>
-        <p>Flujo completo de traslado de mercancía: <strong>Pendiente → Enviada (descuenta origen) → Recibida (suma destino)</strong></p>
+        <h1>Transferencias</h1>
+        <p>Traslado de mercancía entre sucursales</p>
       </div>
       <div class="header-actions">
-        <button class="btn btn-secondary" @click="exportCsv">⬇ Exportar CSV</button>
-        <button class="btn btn-mint" @click="state.quickModal = { type: 'transfer', payload: {} }">🔁 Nueva transferencia</button>
+        <button class="btn btn-secondary" @click="exportCsv">
+          <IonIcon name="download" :size="15" />
+          <span>Exportar CSV</span>
+        </button>
+        <button class="btn btn-primary" @click="state.quickModal = { type: 'transfer', payload: {} }">
+          <IonIcon name="swap" :size="15" />
+          <span>Nueva transferencia</span>
+        </button>
       </div>
     </div>
 
@@ -91,8 +98,8 @@ function exportCsv() {
               <td style="font-size: 12px;">{{ t.usuario_nombre || '—' }}</td>
               <td>
                 <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                  <button v-if="t.estado === 'pendiente'" class="btn btn-primary btn-xs" @click="act(t._id, 'enviar')">🚚 Despachar</button>
-                  <button v-if="t.estado === 'enviada'" class="btn btn-mint btn-xs" @click="act(t._id, 'recibir')">✓ Confirmar recepción</button>
+                  <button v-if="t.estado === 'pendiente'" class="btn btn-primary btn-xs" @click="act(t._id, 'enviar')">Despachar</button>
+                  <button v-if="t.estado === 'enviada'" class="btn btn-success btn-xs" @click="act(t._id, 'recibir')">Confirmar recepción</button>
                   <button v-if="t.estado === 'pendiente' || t.estado === 'enviada'" class="btn btn-danger btn-xs" @click="act(t._id, 'cancelar')">Cancelar</button>
                 </div>
               </td>

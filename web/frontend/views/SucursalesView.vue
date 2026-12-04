@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import BaseModal from '../components/BaseModal.vue';
+import IonIcon from '../components/IonIcon.vue';
 import { api, fmtMoney, fmtNum } from '../services/api';
 import { useStore } from '../composables/useStore';
 
@@ -71,12 +72,18 @@ async function createBranch() {
   <div>
     <div class="page-header">
       <div>
-        <h1>Red de Sucursales Interconectadas</h1>
-        <p>Visibilidad unificada de existencias entre todos los almacenes con sugerencias automáticas de traspaso</p>
+        <h1>Sucursales</h1>
+        <p>Existencias por almacén y sugerencias de traslado</p>
       </div>
       <div class="header-actions">
-        <button class="btn btn-mint" @click="state.quickModal = { type: 'transfer', payload: {} }">🔁 Transferir entre sucursales</button>
-        <button class="btn btn-primary" @click="modalOpen = true">＋ Nueva sucursal</button>
+        <button class="btn btn-secondary" @click="state.quickModal = { type: 'transfer', payload: {} }">
+          <IonIcon name="swap" :size="15" />
+          <span>Transferir</span>
+        </button>
+        <button class="btn btn-primary" @click="modalOpen = true">
+          <IonIcon name="add" :size="15" />
+          <span>Nueva sucursal</span>
+        </button>
       </div>
     </div>
 
@@ -85,33 +92,33 @@ async function createBranch() {
         v-for="s in sucursales"
         :key="s._id"
         class="card"
-        :style="{ padding: '16px', borderTop: `3px solid ${s.es_matriz ? 'var(--mint)' : 'var(--primary)'}` }"
+        :style="{ padding: '16px', borderTop: `3px solid ${s.es_matriz ? 'var(--primary)' : 'var(--border)'}` }"
       >
         <div style="display: flex; justify-content: space-between; align-items: start; gap: 8px;">
           <div>
             <strong style="font-size: 15px;">{{ s.nombre }}</strong>
-            <div class="mono" style="font-size: 11px; color: var(--cyan);">{{ s.codigo }} {{ s.es_matriz ? '· MATRIZ' : '' }}</div>
+            <div class="mono" style="font-size: 11px; color: var(--primary-light);">{{ s.codigo }} {{ s.es_matriz ? '· MATRIZ' : '' }}</div>
           </div>
           <span class="badge" :class="s.estado ? 'badge-success' : 'badge-danger'">{{ s.estado ? 'Activa' : 'Inactiva' }}</span>
         </div>
-        <div style="font-size: 12px; color: var(--text-2); margin: 10px 0;">
-          📍 {{ s.direccion || 'Sin dirección' }}<br />
-          👤 Encargado: {{ s.encargado || 'No asignado' }}
+        <div style="font-size: 12px; color: var(--text2); margin: 10px 0;">
+          <div>{{ s.direccion || 'Sin dirección' }}</div>
+          <div>Encargado: {{ s.encargado || 'No asignado' }}</div>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border);">
           <div>
-            <small style="color: var(--text-2); font-size: 11px;">Existencias</small>
+            <small style="color: var(--text2); font-size: 11px;">Existencias</small>
             <div class="num" style="font-weight: 800; font-size: 16px;">{{ fmtNum(s.total_unidades) }} u.</div>
           </div>
           <div>
-            <small style="color: var(--text-2); font-size: 11px;">Valor Costo</small>
-            <div class="num" style="font-weight: 800; font-size: 15px; color: var(--mint);">{{ fmtMoney(s.valor_inventario) }}</div>
+            <small style="color: var(--text2); font-size: 11px;">Valor costo</small>
+            <div class="num" style="font-weight: 800; font-size: 15px; color: var(--primary-light);">{{ fmtMoney(s.valor_inventario) }}</div>
           </div>
         </div>
         <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center;">
-          <span v-if="s.alertas_bajo_stock > 0" class="badge badge-danger">⚠️ {{ s.alertas_bajo_stock }} stock bajo</span>
-          <span v-else class="badge badge-success">✓ Stock saludable</span>
-          <button class="btn btn-secondary btn-xs" @click="navigate('inventario', { branchId: s._id })">Filtrar</button>
+          <span v-if="s.alertas_bajo_stock > 0" class="badge badge-danger">{{ s.alertas_bajo_stock }} stock bajo</span>
+          <span v-else class="badge badge-success">Stock óptimo</span>
+          <button class="btn btn-secondary btn-xs" @click="navigate('inventario', { branchId: s._id })">Ver inventario</button>
         </div>
       </div>
     </div>
@@ -119,8 +126,8 @@ async function createBranch() {
     <div class="card">
       <div class="card-header">
         <div>
-          <div class="card-title">🌐 Matriz Global de Stock entre Sucursales</div>
-          <div class="card-subtitle">Compara existencias en tiempo real y equilibra faltantes con un clic</div>
+          <div class="card-title">Matriz de stock por sucursal</div>
+          <div class="card-subtitle">Comparación de existencias y reposición rápida</div>
         </div>
         <div class="toolbar" style="margin: 0;">
           <input v-model="search" class="input" placeholder="Filtrar producto o SKU..." style="width: 240px;" />
@@ -159,8 +166,8 @@ async function createBranch() {
               </td>
               <td style="text-align: center;" class="num"><strong>{{ fmtNum(row.total) }}</strong></td>
               <td>
-                <button v-if="row.sugerencia" class="btn btn-mint btn-xs" @click="openSuggestedTransfer(row)">
-                  🔁 Enviar {{ row.sugerencia.cantidad_sugerida }} ({{ row.sugerencia.origen_nombre.split(' ')[0] }} → {{ row.sugerencia.destino_nombre.split(' ')[0] }})
+                <button v-if="row.sugerencia" class="btn btn-primary btn-xs" @click="openSuggestedTransfer(row)">
+                  Enviar {{ row.sugerencia.cantidad_sugerida }} ({{ row.sugerencia.origen_nombre.split(' ')[0] }} → {{ row.sugerencia.destino_nombre.split(' ')[0] }})
                 </button>
                 <span v-else style="font-size: 12px; color: var(--text-2);">Equilibrado</span>
               </td>

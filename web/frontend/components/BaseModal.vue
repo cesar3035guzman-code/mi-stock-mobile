@@ -1,5 +1,6 @@
 <script setup>
 import { onMounted, onUnmounted } from 'vue';
+import IonIcon from './IonIcon.vue';
 
 const props = defineProps({
   open: Boolean,
@@ -23,7 +24,9 @@ onUnmounted(() => document.removeEventListener('keydown', onKey));
       <div class="modal-box" :class="{ wide }">
         <div class="modal-header">
           <h3>{{ title }}</h3>
-          <button class="icon-btn" style="width: 32px; height: 32px;" @click="emit('close')" title="Cerrar">✕</button>
+          <button class="icon-btn" style="width: 32px; height: 32px;" @click="emit('close')" title="Cerrar">
+            <IonIcon name="close" :size="16" />
+          </button>
         </div>
         <div class="modal-body">
           <slot />

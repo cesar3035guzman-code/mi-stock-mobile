@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, reactive, ref, watch } from 'vue';
 import BaseModal from '../components/BaseModal.vue';
+import IonIcon from '../components/IonIcon.vue';
 import { api, fmtMoney, fmtDate, statusMeta } from '../services/api';
 import { useStore } from '../composables/useStore';
 
@@ -102,12 +103,15 @@ async function submitProv() {
   <div>
     <div class="page-header">
       <div>
-        <h1>Compras y Proveedores</h1>
-        <p>Órdenes de compra que abastecen automáticamente el inventario de la sucursal destino al recibirse</p>
+        <h1>Compras</h1>
+        <p>Órdenes de compra y proveedores</p>
       </div>
       <div class="header-actions">
-        <button class="btn btn-secondary" @click="provModal = true">＋ Nuevo proveedor</button>
-        <button class="btn btn-primary" @click="openCompraModal">🚚 Nueva orden de compra</button>
+        <button class="btn btn-secondary" @click="provModal = true">Nuevo proveedor</button>
+        <button class="btn btn-primary" @click="openCompraModal">
+          <IonIcon name="add" :size="15" />
+          <span>Nueva compra</span>
+        </button>
       </div>
     </div>
 
@@ -137,7 +141,7 @@ async function submitProv() {
               <td style="font-size: 12px;">{{ fmtDate(c.fecha_compra) }}</td>
               <td>
                 <div v-if="c.estado === 'pendiente'" style="display: flex; gap: 5px;">
-                  <button class="btn btn-mint btn-xs" @click="compraAct(c._id, 'recibir')">✓ Recibir</button>
+                  <button class="btn btn-success btn-xs" @click="compraAct(c._id, 'recibir')">Recibir</button>
                   <button class="btn btn-danger btn-xs" @click="compraAct(c._id, 'cancelar')">Cancelar</button>
                 </div>
                 <span v-else style="font-size: 11.5px; color: var(--text-2);">Finalizada</span>
